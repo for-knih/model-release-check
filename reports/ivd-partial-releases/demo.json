@@ -1,0 +1,326 @@
+{
+  "watermark": "가상 제품 · 검토용 예시",
+  "external_transmissions": 0,
+  "hiv": {
+    "hold_id": "ccc7b8b8-8647-4d1c-a00a-6c723144b581",
+    "lot_id": "83a3ec22-37ba-4e36-98a0-f8fc3639dd66",
+    "unit_id": "95f5624c-455c-4773-a40c-84c407ec2bc2",
+    "unconfirmed_unit_id": "a909564b-f11c-4fc7-9a4e-340fe8d32a38",
+    "correction_id": "8837ae62-dbf8-4f00-b6a0-0dd764d695c6",
+    "execution_id": "973c60c2-96a6-4baa-92f0-92438b0da959",
+    "release_id": "e2746156-359e-4833-8b70-cc5e4434d562",
+    "shipping_request_id": "e511f66b-2867-4c62-a422-3f8f3cef82d5",
+    "shipment_id": "c7503a80-755a-41fe-873c-8989da3beb26",
+    "initial_after_destroy": 15,
+    "destroyed_history": 10,
+    "old_shipped_history": 75,
+    "recall_target": 75,
+    "confirmed_work_scope": 12,
+    "approved_release": 12,
+    "shipped": 8,
+    "available": 4,
+    "quarantined": 3,
+    "book": 7,
+    "old_slip_basis_preserved": true,
+    "old_zip_preserved": true,
+    "packages": [
+      "1cde51e9-6bfa-4202-848d-136c1453e059",
+      "7eec0e26-e9a3-4edf-915d-2045fdef1d05"
+    ]
+  },
+  "covid": {
+    "lot_number": "PARTIAL-COVID-554f389b",
+    "kr_lot_id": "62edd8ce-9a2a-444c-a340-ec228094f0f6",
+    "eu_lot_id": "0a2b5980-e6ca-4695-83a7-503f56cd650a",
+    "kr_release_id": "7e901cf2-795d-4dfa-a647-444b8f788b37",
+    "eu_release_id": "1b4985bc-1b1c-4ed7-821f-434382756a10",
+    "kr_request_id": "d583d592-e296-4ac2-a02d-0a10b50b92ed",
+    "eu_request_id": "61606d30-b0a0-4144-b728-9703fbfbf4b9",
+    "eu_shipment_id": "50c71a9e-a250-40ea-ad49-e0e5da0e1ea2",
+    "original_kr_document_revision": 6,
+    "new_kr_document_revision": 10,
+    "eu_document_revision": 9,
+    "new_effective_on": "2026-11-27",
+    "kr_state": "needs_review",
+    "kr_available": 0,
+    "kr_requarantined_release": 12,
+    "eu_available": 4,
+    "eu_basis_preserved": true,
+    "old_zip_preserved": true,
+    "changes": [
+      {
+        "kind": "labeling",
+        "before": {
+          "document_type": "labeling",
+          "status": "matched",
+          "status_label": "일치",
+          "expected_document": {
+            "id": "48c21ec7-7476-4ead-bd91-dc2140752b7d",
+            "product_id": "IVD-COVID-DEMO",
+            "section": "labeling",
+            "revision": 6,
+            "content": "가상 제품 · 검토용 예시 / COVID KR 현재 표시사항 91b8a30c",
+            "citation": "가상://출고문서/COVID KR 현재 표시사항/91b8a30c"
+          },
+          "actual_application": {
+            "id": "7e41768f-c1ad-4ab5-9f04-1205f9a1524b",
+            "version": 2,
+            "plan_id": "a42db6f4-9aa9-49cb-ba97-9271bfb44785",
+            "snapshot": {
+              "reviewer": "가상 재출고 확인자",
+              "plan_id": "a42db6f4-9aa9-49cb-ba97-9271bfb44785",
+              "lot_id": "62edd8ce-9a2a-444c-a340-ec228094f0f6",
+              "document_id": "48c21ec7-7476-4ead-bd91-dc2140752b7d",
+              "work_date": "2026-11-26",
+              "evidence_ids": [
+                "6a845cfa-1e9f-4266-8f39-37235085bd6a"
+              ],
+              "previous_id": "0228812e-9314-49da-a7b7-a0ad2a98bc51",
+              "reason": "가상 실물 표시 교체 확인",
+              "product_id": "IVD-COVID-DEMO",
+              "market": "KR",
+              "lot_number": "PARTIAL-COVID-554f389b",
+              "plan_version": 1,
+              "expected_document": {
+                "id": "48c21ec7-7476-4ead-bd91-dc2140752b7d",
+                "product_id": "IVD-COVID-DEMO",
+                "section": "labeling",
+                "revision": 6,
+                "content": "가상 제품 · 검토용 예시 / COVID KR 현재 표시사항 91b8a30c",
+                "citation": "가상://출고문서/COVID KR 현재 표시사항/91b8a30c"
+              },
+              "actual_document": {
+                "id": "48c21ec7-7476-4ead-bd91-dc2140752b7d",
+                "product_id": "IVD-COVID-DEMO",
+                "section": "labeling",
+                "revision": 6,
+                "content": "가상 제품 · 검토용 예시 / COVID KR 현재 표시사항 91b8a30c",
+                "citation": "가상://출고문서/COVID KR 현재 표시사항/91b8a30c"
+              },
+              "status": "matched",
+              "status_label": "일치",
+              "confirmed_at": "2026-11-26T06:16:39.451807+00:00"
+            }
+          },
+          "plans": [
+            {
+              "id": "a42db6f4-9aa9-49cb-ba97-9271bfb44785",
+              "version": 1,
+              "state": "ready",
+              "document_id": "48c21ec7-7476-4ead-bd91-dc2140752b7d",
+              "definition": {
+                "reviewer": "가상 재출고 확인자",
+                "product_id": "IVD-COVID-DEMO",
+                "market": "KR",
+                "document_type": "labeling",
+                "document_id": "48c21ec7-7476-4ead-bd91-dc2140752b7d",
+                "package_id": "1a885daf-a8f0-4102-9bc1-853ad247e926",
+                "change_id": null,
+                "effective_from": "2026-11-25",
+                "effective_until": "2026-11-26",
+                "lot_ids": [
+                  "62edd8ce-9a2a-444c-a340-ec228094f0f6"
+                ],
+                "departments": [
+                  "생산",
+                  "품질"
+                ],
+                "reason": "가상 시장별 발효 기준",
+                "document": {
+                  "id": "48c21ec7-7476-4ead-bd91-dc2140752b7d",
+                  "product_id": "IVD-COVID-DEMO",
+                  "section": "labeling",
+                  "revision": 6,
+                  "content": "가상 제품 · 검토용 예시 / COVID KR 현재 표시사항 91b8a30c",
+                  "citation": "가상://출고문서/COVID KR 현재 표시사항/91b8a30c"
+                },
+                "package_version": 3,
+                "product_revision_id": "3fa819e0-16d9-4e29-a421-db8a0836cb97",
+                "watermark": "가상 제품 · 검토용 예시"
+              },
+              "confirmations": [
+                {
+                  "id": "e9e47631-f5d7-4486-a9ef-dd9987760716",
+                  "department": "생산",
+                  "snapshot": {
+                    "reviewer": "가상 재출고 확인자",
+                    "department": "생산",
+                    "document_id": "48c21ec7-7476-4ead-bd91-dc2140752b7d",
+                    "confirmed_at": "2026-11-26T15:16:39.056436+09:00"
+                  }
+                },
+                {
+                  "id": "b43ea627-cfc0-4dff-90fa-637a4740efd5",
+                  "department": "품질",
+                  "snapshot": {
+                    "reviewer": "가상 재출고 확인자",
+                    "department": "품질",
+                    "document_id": "48c21ec7-7476-4ead-bd91-dc2140752b7d",
+                    "confirmed_at": "2026-11-26T15:16:39.074927+09:00"
+                  }
+                }
+              ],
+              "missing_departments": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "6a845cfa-1e9f-4266-8f39-37235085bd6a",
+              "record": {
+                "id": "6a845cfa-1e9f-4266-8f39-37235085bd6a",
+                "product_id": "IVD-COVID-DEMO",
+                "key": "partial-release-KR-554f389b",
+                "revision": 1,
+                "title": "가상 표찰·문서 교체·실물 확인",
+                "summary": "가상 제품 · 검토용 예시",
+                "citation": "가상://부분해제/554f389b",
+                "previous_id": null
+              },
+              "latest_revision_id": "6a845cfa-1e9f-4266-8f39-37235085bd6a",
+              "latest_revision": 1
+            }
+          ],
+          "reasons": []
+        },
+        "after": {
+          "document_type": "labeling",
+          "status": "mismatch",
+          "status_label": "버전 불일치",
+          "expected_document": {
+            "id": "14a0d4ea-e412-409b-8ce0-542d12dc96e3",
+            "product_id": "IVD-COVID-DEMO",
+            "section": "labeling",
+            "revision": 10,
+            "content": "가상 제품 · 검토용 예시. 국내 표시사항 새 발효 개정 554f389b",
+            "citation": "가상://국내/발효/554f389b"
+          },
+          "actual_application": {
+            "id": "7e41768f-c1ad-4ab5-9f04-1205f9a1524b",
+            "version": 2,
+            "plan_id": "a42db6f4-9aa9-49cb-ba97-9271bfb44785",
+            "snapshot": {
+              "reviewer": "가상 재출고 확인자",
+              "plan_id": "a42db6f4-9aa9-49cb-ba97-9271bfb44785",
+              "lot_id": "62edd8ce-9a2a-444c-a340-ec228094f0f6",
+              "document_id": "48c21ec7-7476-4ead-bd91-dc2140752b7d",
+              "work_date": "2026-11-26",
+              "evidence_ids": [
+                "6a845cfa-1e9f-4266-8f39-37235085bd6a"
+              ],
+              "previous_id": "0228812e-9314-49da-a7b7-a0ad2a98bc51",
+              "reason": "가상 실물 표시 교체 확인",
+              "product_id": "IVD-COVID-DEMO",
+              "market": "KR",
+              "lot_number": "PARTIAL-COVID-554f389b",
+              "plan_version": 1,
+              "expected_document": {
+                "id": "48c21ec7-7476-4ead-bd91-dc2140752b7d",
+                "product_id": "IVD-COVID-DEMO",
+                "section": "labeling",
+                "revision": 6,
+                "content": "가상 제품 · 검토용 예시 / COVID KR 현재 표시사항 91b8a30c",
+                "citation": "가상://출고문서/COVID KR 현재 표시사항/91b8a30c"
+              },
+              "actual_document": {
+                "id": "48c21ec7-7476-4ead-bd91-dc2140752b7d",
+                "product_id": "IVD-COVID-DEMO",
+                "section": "labeling",
+                "revision": 6,
+                "content": "가상 제품 · 검토용 예시 / COVID KR 현재 표시사항 91b8a30c",
+                "citation": "가상://출고문서/COVID KR 현재 표시사항/91b8a30c"
+              },
+              "status": "matched",
+              "status_label": "일치",
+              "confirmed_at": "2026-11-26T06:16:39.451807+00:00"
+            }
+          },
+          "plans": [
+            {
+              "id": "ddb86f0b-d13a-4b01-9cac-dd3d430029d1",
+              "version": 1,
+              "state": "ready",
+              "document_id": "14a0d4ea-e412-409b-8ce0-542d12dc96e3",
+              "definition": {
+                "reviewer": "가상 재출고 확인자",
+                "product_id": "IVD-COVID-DEMO",
+                "market": "KR",
+                "document_type": "labeling",
+                "document_id": "14a0d4ea-e412-409b-8ce0-542d12dc96e3",
+                "package_id": "48cdf1e2-0bb5-466b-912c-89bf37090d33",
+                "change_id": null,
+                "effective_from": "2026-11-27",
+                "effective_until": "2026-12-27",
+                "lot_ids": [
+                  "62edd8ce-9a2a-444c-a340-ec228094f0f6"
+                ],
+                "departments": [
+                  "생산",
+                  "품질"
+                ],
+                "reason": "가상 시장별 발효 기준",
+                "document": {
+                  "id": "14a0d4ea-e412-409b-8ce0-542d12dc96e3",
+                  "product_id": "IVD-COVID-DEMO",
+                  "section": "labeling",
+                  "revision": 10,
+                  "content": "가상 제품 · 검토용 예시. 국내 표시사항 새 발효 개정 554f389b",
+                  "citation": "가상://국내/발효/554f389b"
+                },
+                "package_version": 4,
+                "product_revision_id": "3fa819e0-16d9-4e29-a421-db8a0836cb97",
+                "watermark": "가상 제품 · 검토용 예시"
+              },
+              "confirmations": [
+                {
+                  "id": "10c1e108-3107-447c-9edd-37389fb268b7",
+                  "department": "생산",
+                  "snapshot": {
+                    "reviewer": "가상 재출고 확인자",
+                    "department": "생산",
+                    "document_id": "14a0d4ea-e412-409b-8ce0-542d12dc96e3",
+                    "confirmed_at": "2026-11-26T15:16:42.010280+09:00"
+                  }
+                },
+                {
+                  "id": "f189f319-7ab8-4aeb-9035-033ea9f8cb88",
+                  "department": "품질",
+                  "snapshot": {
+                    "reviewer": "가상 재출고 확인자",
+                    "department": "품질",
+                    "document_id": "14a0d4ea-e412-409b-8ce0-542d12dc96e3",
+                    "confirmed_at": "2026-11-26T15:16:42.030874+09:00"
+                  }
+                }
+              ],
+              "missing_departments": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "6a845cfa-1e9f-4266-8f39-37235085bd6a",
+              "record": {
+                "id": "6a845cfa-1e9f-4266-8f39-37235085bd6a",
+                "product_id": "IVD-COVID-DEMO",
+                "key": "partial-release-KR-554f389b",
+                "revision": 1,
+                "title": "가상 표찰·문서 교체·실물 확인",
+                "summary": "가상 제품 · 검토용 예시",
+                "citation": "가상://부분해제/554f389b",
+                "previous_id": null
+              },
+              "latest_revision_id": "6a845cfa-1e9f-4266-8f39-37235085bd6a",
+              "latest_revision": 1
+            }
+          ],
+          "reasons": [
+            "예정 문서와 실제 적용 문서 개정본 불일치"
+          ]
+        }
+      }
+    ],
+    "packages": [
+      "2fcb38d5-fee2-45b8-b4a9-da79fdff80a0",
+      "e382f18b-65ec-4577-b516-64171055fd3b"
+    ]
+  }
+}

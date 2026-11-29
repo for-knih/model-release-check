@@ -1,0 +1,14 @@
+{
+  "watermark": "가상 제품 · 검토용 예시",
+  "hiv_available": 4,
+  "hiv_quarantined": 3,
+  "source_disposition_id": "df5d75b2-7338-4c19-a260-194caa8c9fc5",
+  "source_execution_id": "973c60c2-96a6-4baa-92f0-92438b0da959",
+  "frozen_zip_byte_matches": {
+    "hiv-before-release": true,
+    "hiv-released12-shipped8": true,
+    "covid-before-boundary": true,
+    "covid-kr-review-eu-preserved": true
+  },
+  "passed": true
+}

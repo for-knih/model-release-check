@@ -1,0 +1,18 @@
+........................................................................ [ 68%]
+................ssss.............                                        [100%]
+============================== warnings summary ===============================
+..\..\work\packages\starlette\testclient.py:45
+  C:\Users\정준하\Documents\Codex\2026-11-22\model-release-check-ai-ai-1\work\packages\starlette\testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+tests/test_extensions.py: 54 warnings
+tests/test_traceability.py: 6 warnings
+  C:\Users\정준하\Documents\Codex\2026-11-22\model-release-check-ai-ai-1\work\packages\starlette\testclient.py:439: DeprecationWarning: You should not use the 'timeout' argument with the TestClient. See https://github.com/Kludex/starlette/issues/1108 for more information.
+    warnings.warn(
+
+..\..\work\packages\_pytest\cacheprovider.py:475
+  C:\Users\정준하\Documents\Codex\2026-11-22\model-release-check-ai-ai-1\work\packages\_pytest\cacheprovider.py:475: PytestCacheWarning: could not create cache path C:\Users\정준하\Documents\Codex\2026-11-22\model-release-check-ai-ai-1\outputs\model-release-check\.pytest_cache\v\cache\nodeids: [WinError 5] 액세스가 거부되었습니다: 'C:\\Users\\정준하\\Documents\\Codex\\2026-11-22\\model-release-check-ai-ai-1\\outputs\\model-release-check\\pytest-cache-files-bgi17jsb'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+101 passed, 4 skipped, 62 warnings in 43.08s

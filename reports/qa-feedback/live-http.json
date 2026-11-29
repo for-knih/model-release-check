@@ -1,0 +1,31 @@
+{
+  "/ivd/qa-feedback-summary?product_id=IVD-HIV-DEMO&market=EU": {
+    "status": 200,
+    "result": {
+      "filters": {
+        "product_id": "IVD-HIV-DEMO",
+        "market": "EU",
+        "start": null,
+        "end": null,
+        "error_type": null
+      },
+      "overall": {
+        "reviewed_item_count": 0,
+        "modified_item_count": 0,
+        "insufficient_item_count": 0,
+        "modification_rate": null,
+        "status": "집계 데이터 없음"
+      },
+      "by_error_type": [],
+      "by_product_market_day": [],
+      "privacy": "집계에는 원문·수정문장·검토자 등 개인식별정보를 포함하지 않습니다",
+      "timezone": "UTC",
+      "human_review_status": "리뷰 미실시 · 합성 QA 기록만 있음"
+    }
+  },
+  "/ivd/qa-regression-datasets": {
+    "status": 200,
+    "result": []
+  },
+  "migration_head": "0019"
+}

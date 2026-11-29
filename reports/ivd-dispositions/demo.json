@@ -1,0 +1,43 @@
+{
+  "watermark": "가상 제품 · 검토용 예시",
+  "external_transmissions": 0,
+  "hiv": {
+    "hold_id": "ccc7b8b8-8647-4d1c-a00a-6c723144b581",
+    "position_id": "8cb19bf9-bc5f-4d20-a527-882dafa58c9a",
+    "capa_id": "cdd89c49-8a83-4d7b-9bca-0623bfcf0b07",
+    "destroy_request_id": "430bb98f-85a8-4897-894c-1253d8eedc44",
+    "execution_ids": [
+      "850a6056-f39b-49df-952f-fa6886982dca",
+      "dfdabc4d-ba76-454e-a388-c84a48956943"
+    ],
+    "initial_quarantine": 25,
+    "destroyed": 10,
+    "final_quarantine": 15,
+    "rework_request_id": "df5d75b2-7338-4c19-a260-194caa8c9fc5",
+    "rework_execution_id": "973c60c2-96a6-4baa-92f0-92438b0da959",
+    "document_revision": 3,
+    "application_id": "a4689f41-c8b5-4c86-acee-2ff8fa9e7b76",
+    "release_pending_shipping_blocked": [
+      "ccc7b8b8-8647-4d1c-a00a-6c723144b581"
+    ],
+    "recall_target": 75,
+    "old_zip_preserved": true,
+    "packages": [
+      "5c019b46-9c55-486c-818d-7c4d6d68ef72",
+      "474120eb-8eae-4a04-9c07-6082feef5954"
+    ]
+  },
+  "covid": {
+    "hold_id": "a3229360-52a5-4281-b09c-00d738a60282",
+    "position_id": "8acbbc5f-2712-46ee-b63b-8626b01b7c02",
+    "concurrent_status_codes": [
+      200,
+      409
+    ],
+    "reserved": 10,
+    "available_before_cancel": 5,
+    "available_after_cancel": 15,
+    "cancelled_request_id": "7bf6fb55-62a3-461b-8a89-bf2a6ba21e3c",
+    "package_id": "040222d4-7f97-42f8-9202-2e957df63dc4"
+  }
+}

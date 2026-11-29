@@ -1,0 +1,84 @@
+{
+  "watermark": "가상 제품 · 검토용 예시",
+  "external_transmissions": 0,
+  "hiv": {
+    "request_id": "fbd54bc4-745f-4d4b-b81c-100c2c47dee3",
+    "primary_balance": {
+      "approved_quantity": 100,
+      "effective_shipped_quantity": 75,
+      "cancelled_quantity": 25,
+      "remaining_quantity": 0,
+      "physical_return_quantity": 0,
+      "formula": "승인 수량 − 누적 유효 출고 수량 − 취소한 미출고 수량"
+    },
+    "shipments": {
+      "A": "84304ff8-7199-4db7-8d3c-45d8854c2efc",
+      "B": "3625723b-9442-49bc-817d-6a719d19d3cc"
+    },
+    "recall_id": "8715e132-a14e-42d0-bc79-459286c90c60",
+    "recall_v1_targets": [
+      {
+        "scope_key": "c0a23e847268be19e4cea237d22a1a4824bbd19c551d06aea9e14ffc880fd9c3",
+        "market": "EU",
+        "lot_id": "b1d3bb3c-e1fa-4b05-b357-02c90876f862",
+        "lot_number": "PART-HIV-48323e9a",
+        "customer": "거래처 B",
+        "product_name": "HIV 항원·항체 검사 가상 제품",
+        "product_revision_id": "e348a0a1-28f1-4cdd-a91c-b5e52a6e73af",
+        "package_id": "a3906c34-f197-4f86-ad9e-eaf3a9f61e69",
+        "target": 35
+      },
+      {
+        "scope_key": "defb838ba124ad3a3b2871cc5c279bfe55cbb9a70a71709b93f88041bd28403d",
+        "market": "EU",
+        "lot_id": "b1d3bb3c-e1fa-4b05-b357-02c90876f862",
+        "lot_number": "PART-HIV-48323e9a",
+        "customer": "거래처 A",
+        "product_name": "HIV 항원·항체 검사 가상 제품",
+        "product_revision_id": "e348a0a1-28f1-4cdd-a91c-b5e52a6e73af",
+        "package_id": "a3906c34-f197-4f86-ad9e-eaf3a9f61e69",
+        "target": 40
+      }
+    ],
+    "recall_v2_total": 70,
+    "correction_delta": -5,
+    "after_correction_and_return": {
+      "approved_quantity": 100,
+      "effective_shipped_quantity": 70,
+      "cancelled_quantity": 25,
+      "remaining_quantity": 5,
+      "physical_return_quantity": 5,
+      "formula": "승인 수량 − 누적 유효 출고 수량 − 취소한 미출고 수량"
+    },
+    "receipt_id": "dd743583-63ef-49be-89f0-aaf55916dee0",
+    "old_recall_preserved": true,
+    "old_zip_preserved": true,
+    "packages": {
+      "primary": "d6266c3a-54e9-4a68-a32d-216db709ee4e",
+      "corrected": "77f19088-704b-4097-ab5b-77d4a89efff6"
+    }
+  },
+  "covid": {
+    "request_id": "1f6078a2-e2b8-42ad-ba28-c47dac1d7b9d",
+    "first_date": "2026-11-25",
+    "second_date": "2026-11-26",
+    "old_document_revision": 8,
+    "new_document_revision": 9,
+    "first_shipment_id": "477f7ad0-506b-4c8f-961f-ee100f912390",
+    "second_shipment_id": "53824d2c-1ff8-4b3b-bbad-fb130cfef44d",
+    "remaining_hold_observed": true,
+    "final_balance": {
+      "approved_quantity": 100,
+      "effective_shipped_quantity": 100,
+      "cancelled_quantity": 0,
+      "remaining_quantity": 0,
+      "physical_return_quantity": 0,
+      "formula": "승인 수량 − 누적 유효 출고 수량 − 취소한 미출고 수량"
+    },
+    "first_basis_preserved": true,
+    "packages": {
+      "hold": "2a1244d1-5349-4ad3-b217-475638e6e05f",
+      "completed": "49ed7e2f-74c8-4ad3-a87c-0b152c607f67"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "directory": "C:\\Users\\정준하\\Documents\\Codex\\2026-11-22\\model-release-check-ai-ai-1\\outputs\\model-release-check\\reports\\shadow\\demo-3a864e64",
+  "normal_groups": [
+    {
+      "baseline_version_id": "fefea04e-3a61-4806-995a-6e52f533c260",
+      "candidate_version_id": "14a8de7c-c020-4c55-9d7f-27d9bfda97dd",
+      "market": "EU",
+      "registered_requests": 2,
+      "target_count": 2,
+      "comparison_completed_count": 2,
+      "comparison_metric_denominator": 2,
+      "candidate_failed_count": 0,
+      "candidate_executed_denominator": 2,
+      "candidate_failure_rate": 0.0,
+      "qa_completed_count": 1,
+      "not_executed_count": 0,
+      "cancelled_count": 0,
+      "candidate_pending_count": 0,
+      "candidate_missing_item_count": 2,
+      "candidate_extra_item_count": 0,
+      "candidate_invalid_evidence_count": 0,
+      "candidate_mandatory_missing_count": 2,
+      "candidate_average_processing_ms": 5.897349998122081,
+      "quality_status": "내부 검토 필요",
+      "quality_reason": "고정 후보·근거 ID 기준의 내부 검토 지표",
+      "failure_rate_status": "기준 충족"
+    }
+  ],
+  "timeout_groups": [
+    {
+      "baseline_version_id": "e9ffc0e5-4d3c-4ef5-8f5a-c4db35c29ff4",
+      "candidate_version_id": "14a8de7c-c020-4c55-9d7f-27d9bfda97dd",
+      "market": "EU",
+      "registered_requests": 1,
+      "target_count": 1,
+      "comparison_completed_count": 0,
+      "comparison_metric_denominator": 0,
+      "candidate_failed_count": 1,
+      "candidate_executed_denominator": 1,
+      "candidate_failure_rate": 1.0,
+      "qa_completed_count": 0,
+      "not_executed_count": 0,
+      "cancelled_count": 0,
+      "candidate_pending_count": 0,
+      "candidate_missing_item_count": 0,
+      "candidate_extra_item_count": 0,
+      "candidate_invalid_evidence_count": 0,
+      "candidate_mandatory_missing_count": 0,
+      "candidate_average_processing_ms": null,
+      "quality_status": "판정 보류",
+      "quality_reason": "최소 비교 표본 1건 미달",
+      "failure_rate_status": "내부 검토 필요"
+    },
+    {
+      "baseline_version_id": "fefea04e-3a61-4806-995a-6e52f533c260",
+      "candidate_version_id": "14a8de7c-c020-4c55-9d7f-27d9bfda97dd",
+      "market": "EU",
+      "registered_requests": 2,
+      "target_count": 2,
+      "comparison_completed_count": 0,
+      "comparison_metric_denominator": 0,
+      "candidate_failed_count": 2,
+      "candidate_executed_denominator": 2,
+      "candidate_failure_rate": 1.0,
+      "qa_completed_count": 0,
+      "not_executed_count": 0,
+      "cancelled_count": 0,
+      "candidate_pending_count": 0,
+      "candidate_missing_item_count": 0,
+      "candidate_extra_item_count": 0,
+      "candidate_invalid_evidence_count": 0,
+      "candidate_mandatory_missing_count": 0,
+      "candidate_average_processing_ms": null,
+      "quality_status": "판정 보류",
+      "quality_reason": "최소 비교 표본 1건 미달",
+      "failure_rate_status": "내부 검토 필요"
+    }
+  ],
+  "model_processing_ms": {
+    "baseline": 80.67140000639483,
+    "candidate": 5.851800029631704,
+    "candidate_wall_ms": 2992.579100013245
+  },
+  "work_versions": [
+    "fefea04e-3a61-4806-995a-6e52f533c260",
+    "e9ffc0e5-4d3c-4ef5-8f5a-c4db35c29ff4",
+    "fefea04e-3a61-4806-995a-6e52f533c260"
+  ]
+}

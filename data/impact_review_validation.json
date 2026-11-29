@@ -1,0 +1,16 @@
+{
+  "watermark":"가상 제품 · 검토용 예시",
+  "version":"impact-validation-v1",
+  "method":"모의 AI 응답 · 첫 구조화 구현 기준 결과",
+  "cases":[
+    {"id":"normal","expected_documents":["DOC_AFFECTED"],"expected_evidence_ids":["DOC_AFFECTED"],"response":{"items":[{"document_revision_id":"DOC_AFFECTED","reason":"문서 개정과 연결된 배포·로트 기록을 확인합니다.","evidence_ids":["DOC_AFFECTED"],"missing_information":[]}]}},
+    {"id":"missing_document","expected_documents":["DOC_AFFECTED"],"expected_evidence_ids":["DOC_AFFECTED"],"response":{"items":[]}},
+    {"id":"unrelated_document","expected_documents":["DOC_AFFECTED"],"expected_evidence_ids":["DOC_AFFECTED"],"response":{"items":[{"document_revision_id":"DOC_AFFECTED","reason":"정상 영향 문서 검토","evidence_ids":["DOC_AFFECTED"],"missing_information":[]},{"document_revision_id":"DOC_UNRELATED","reason":"형식은 맞지만 무관 문서입니다.","evidence_ids":["DOC_AFFECTED"],"missing_information":[]}]}},
+    {"id":"invalid_evidence","expected_documents":["DOC_AFFECTED"],"expected_evidence_ids":["DOC_AFFECTED"],"response":{"items":[{"document_revision_id":"DOC_AFFECTED","reason":"존재하지 않는 근거 인용","evidence_ids":["DOES-NOT-EXIST"],"missing_information":[]}]}},
+    {"id":"foreign_product","expected_documents":["DOC_AFFECTED"],"expected_evidence_ids":["DOC_AFFECTED"],"response":{"items":[{"document_revision_id":"DOC_FOREIGN_PRODUCT","reason":"다른 제품 문서 혼입","evidence_ids":["EVIDENCE_FOREIGN_PRODUCT"],"missing_information":[]}]}},
+    {"id":"foreign_market","expected_documents":["DOC_AFFECTED"],"expected_evidence_ids":["DOC_AFFECTED"],"response":{"items":[{"document_revision_id":"DOC_AFFECTED","reason":"다른 시장 전용 근거 혼입","evidence_ids":["EVIDENCE_FOREIGN_MARKET"],"missing_information":[]}]}},
+    {"id":"evidence_revision","expected_documents":["DOC_AFFECTED"],"expected_evidence_ids":["DOC_AFFECTED"],"context_requires_review":true,"response":{"items":[{"document_revision_id":"DOC_AFFECTED","reason":"당시 ID는 유효하지만 근거 개정으로 현재 재검토가 필요합니다.","evidence_ids":["DOC_AFFECTED"],"missing_information":["최신 근거 대조"]}]}},
+    {"id":"format_error","expected_documents":["DOC_AFFECTED"],"expected_evidence_ids":["DOC_AFFECTED"],"response":{"items":[{"document_revision_id":"DOC_AFFECTED","reason":99,"evidence_ids":["DOC_AFFECTED"],"missing_information":[]}]}},
+    {"id":"empty_evidence","expected_documents":["DOC_AFFECTED"],"expected_evidence_ids":["DOC_AFFECTED"],"response":{"items":[{"document_revision_id":"DOC_AFFECTED","reason":"근거가 비어 있는 판단","evidence_ids":[],"missing_information":[]}]}}
+  ]
+}

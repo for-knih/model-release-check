@@ -1,3 +1,13 @@
+import {ShadowWorkspace,AIVersionWorkspace} from './ShadowWorkspace';
+import {QAFeedbackWorkspace} from './QAFeedbackWorkspace';
+import {SecurityGate} from './SecurityGate';
+import {ImpactReviewWorkspace} from './ImpactReviewWorkspace';
+import {PartialReleaseWorkspace} from './PartialReleaseWorkspace';
+import {DispositionWorkspace} from './DispositionWorkspace';
+import {HoldWorkspace} from './HoldWorkspace';
+import {ShippingWorkspace} from './ShippingWorkspace';
+import {DistributionWorkspace} from './DistributionWorkspace';
+import {AuditWorkspace} from './AuditWorkspace';
 import React, {useState, useEffect} from 'react';
 import {createRoot} from 'react-dom/client';
 import './style.css';
@@ -6,6 +16,9 @@ import {TraceWorkspace} from './TraceWorkspace';
 import {IVDWorkspace} from './IVDWorkspace';
 import {IVDChangesWorkspace} from './IVDChangesWorkspace';
 import {PMSWorkspace} from './PMSWorkspace';
+import {RecallWorkspace} from './RecallWorkspace';
+import {TrendsWorkspace} from './TrendsWorkspace';
+import {MarketReportingWorkspace} from './MarketReportingWorkspace';
 const API='http://localhost:8000';
 type Row={case_id:string;text:string;expected_label:string;baseline:string;candidate:string};
 type Metric={accuracy:number;macro_f1:number;classes:Record<string,{recall:number|null;support:number}>};
@@ -37,4 +50,4 @@ function App(){
  {r&&run&&<AnalysisPanel key={run.id} runId={run.id} datasetId={run.snapshot.dataset_id} cases={r.cases} onDataset={(id,version)=>{setDataset(id);setDatasetName('새 평가 세트 · '+version.slice(0,12));setMode('local');setPending(null);window.scrollTo({top:0,behavior:'smooth'})}}/>}
  <footer>MODEL RELEASE CHECK · 합성 데이터 / 외부 API 없이 로컬 평가 가능</footer></main>
 }
-createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).has('pms')?<PMSWorkspace/>:new URLSearchParams(location.search).has('ivd_changes')?<IVDChangesWorkspace/>:new URLSearchParams(location.search).has('ivd')?<IVDWorkspace/>:<App/>);
+createRoot(document.getElementById('root')!).render(<SecurityGate>{new URLSearchParams(location.search).has('shadow')?<ShadowWorkspace/>:new URLSearchParams(location.search).has('ai_versions')?<AIVersionWorkspace/>:new URLSearchParams(location.search).has('qa_feedback')?<QAFeedbackWorkspace/>:new URLSearchParams(location.search).has('impact_reviews')?<ImpactReviewWorkspace/>:new URLSearchParams(location.search).has('partial_releases')?<PartialReleaseWorkspace/>:new URLSearchParams(location.search).has('dispositions')?<DispositionWorkspace/>:new URLSearchParams(location.search).has('holds')?<HoldWorkspace/>:new URLSearchParams(location.search).has('shipping')?<ShippingWorkspace/>:new URLSearchParams(location.search).has('distribution')?<DistributionWorkspace/>:new URLSearchParams(location.search).has('audit')?<AuditWorkspace/>:new URLSearchParams(location.search).has('reporting')?<MarketReportingWorkspace/>:new URLSearchParams(location.search).has('trends')?<TrendsWorkspace/>:new URLSearchParams(location.search).has('recall')?<RecallWorkspace/>:new URLSearchParams(location.search).has('pms')?<PMSWorkspace/>:new URLSearchParams(location.search).has('ivd_changes')?<IVDChangesWorkspace/>:new URLSearchParams(location.search).has('ivd')?<IVDWorkspace/>:<App/>}</SecurityGate>);

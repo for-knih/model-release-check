@@ -1,0 +1,12 @@
+{
+  "live_shadow_request_status": 200,
+  "business_state": "succeeded",
+  "candidate_state": "succeeded",
+  "authorized_report_status": 200,
+  "live_report_matches_frozen_file": true,
+  "other_market_report_status": 404,
+  "anonymous_status": 401,
+  "frontend_http_status": 200,
+  "browser_click_automation": "not_performed",
+  "watermark": "합성 데이터 · 모의 평가"
+}

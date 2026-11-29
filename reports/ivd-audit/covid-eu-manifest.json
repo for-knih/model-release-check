@@ -1,0 +1,25 @@
+{
+  "audit_id": "63ce3782-64d6-4c07-ba57-4998095e0d34",
+  "files": [
+    {
+      "bytes": 1890,
+      "path": "summary.md",
+      "sha256": "5da1d9c51535dd521a9ae09d506d55ad80c28e3369b2ece18fd094b039ee8537"
+    },
+    {
+      "bytes": 50780,
+      "path": "trace.json",
+      "sha256": "e94d07b056c1ea9a155585b971e29b5b78262e8c46f089808ffdb90dac040527"
+    },
+    {
+      "bytes": 2,
+      "path": "unavailable.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "note": "manifest 자체는 해시 목록에서 제외. 전자서명 아님. 원본성·규제 적합성 판단 아님.",
+  "package_id": "c8dec5e8-44d9-4400-aeae-9a22415a28b6",
+  "schema_version": 1,
+  "unavailable": [],
+  "version": 1
+}

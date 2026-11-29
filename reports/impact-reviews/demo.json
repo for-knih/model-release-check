@@ -1,0 +1,41 @@
+{
+  "watermark": "가상 제품 · 검토용 예시",
+  "change_id": "4a079972-ede1-4836-a363-98c1da677e63",
+  "review_ids": {
+    "EU": "af2ec9eb-3b2d-4024-96ef-085c095e8107",
+    "KR": "04e30fda-1612-4699-b342-317cec9389ae"
+  },
+  "final_ids": {
+    "EU": "a82327c9-5b2e-4aae-a42a-a2decdb8fee3",
+    "KR": "bfdcf237-cb16-44d7-ac1e-89345de675e7"
+  },
+  "document_revision_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+  "document_revision": 3,
+  "rule_ids": [
+    "5cb7a10e-8348-4107-b7d1-1cfbf8118c18"
+  ],
+  "own_plan_id": "0858bc93-40a9-44bd-94cc-7185b94fccbc",
+  "own_lot_application_id": "afc84d7e-6991-4575-b6c3-9a0e4edf7f8e",
+  "candidate_count": 1,
+  "linked_record_count": 17,
+  "invalid_mock_evidence_count": 1,
+  "current_eu_needs_review": true,
+  "kr_independent": true,
+  "duplicate_confirmation_reused": true,
+  "past_exports_preserved": true,
+  "evidence_revisions": [
+    1,
+    2
+  ],
+  "evaluation_metrics": {
+    "schema_pass_rate": 0.7777777777777778,
+    "schema_pass_cases": 7,
+    "case_count": 9,
+    "missing_document_count": 2,
+    "extra_document_count": 2,
+    "invalid_evidence_count": 3,
+    "context_requires_review_count": 1
+  },
+  "actual_external_ai_calls": 0,
+  "method": "mock / manual; 실제 모델 호출 미검증"
+}

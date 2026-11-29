@@ -1,0 +1,62 @@
+{
+  "watermark": "가상 제품 · 검토용 예시",
+  "packages": {
+    "hiv-eu-audit": {
+      "package_id": "d4c8946d-43ee-437f-a086-0b4d59920d0d",
+      "version": 1,
+      "zip_files": 19,
+      "timeline_records": 72,
+      "unresolved": 0,
+      "cli_exit_code": 0,
+      "matches_stored_zip": true
+    },
+    "covid-before": {
+      "package_id": "1a8a138b-3cf4-4b61-a414-ee94feddd703",
+      "version": 1,
+      "zip_files": 16,
+      "timeline_records": 65,
+      "unresolved": 2,
+      "cli_exit_code": 0,
+      "matches_stored_zip": true
+    },
+    "covid-after": {
+      "package_id": "4921021a-7ca5-476a-ac9e-89e6d1324aa9",
+      "version": 2,
+      "zip_files": 16,
+      "timeline_records": 68,
+      "unresolved": 0,
+      "cli_exit_code": 0,
+      "matches_stored_zip": true
+    },
+    "covid-kr": {
+      "package_id": "dd759336-41db-43f4-9428-8c51b1694593",
+      "version": 1,
+      "zip_files": 15,
+      "timeline_records": 47,
+      "unresolved": 0,
+      "cli_exit_code": 0,
+      "matches_stored_zip": true
+    },
+    "covid-eu": {
+      "package_id": "c8dec5e8-44d9-4400-aeae-9a22415a28b6",
+      "version": 1,
+      "zip_files": 4,
+      "timeline_records": 8,
+      "unresolved": 5,
+      "cli_exit_code": 0,
+      "matches_stored_zip": true
+    }
+  },
+  "tamper_detection": {
+    "missing": {
+      "path": "summary.md",
+      "cli_exit_code": 1
+    },
+    "changed": {
+      "path": "trace.json",
+      "cli_exit_code": 1
+    }
+  },
+  "frontend_http_status": 200,
+  "browser_interaction_verified": false
+}

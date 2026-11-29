@@ -1,0 +1,33 @@
+{
+  "watermark": "가상 제품 · 검토용 예시",
+  "hiv": {
+    "destroyed_history": 10,
+    "old_shipped_history": 75,
+    "approved_release": 12,
+    "shipped": 8,
+    "available": 4,
+    "quarantined": 3,
+    "book": 7
+  },
+  "covid_kr_state": "needs_review",
+  "covid_eu_available": 4,
+  "zip_checks": [
+    {
+      "zip": "hiv-before-release.zip",
+      "matches": true
+    },
+    {
+      "zip": "hiv-released12-shipped8.zip",
+      "matches": true
+    },
+    {
+      "zip": "covid-before-boundary.zip",
+      "matches": true
+    },
+    {
+      "zip": "covid-kr-review-eu-preserved.zip",
+      "matches": true
+    }
+  ],
+  "passed": true
+}

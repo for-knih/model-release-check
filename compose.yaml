@@ -24,6 +24,7 @@ services:
       HF_MODEL_ID: ${HF_MODEL_ID:-}
       HF_TOKEN: ${HF_TOKEN:-}
       HF_ANALYSIS_MODEL_ID: ${HF_ANALYSIS_MODEL_ID:-}
+      IVD_QA_TOKENS: ${IVD_QA_TOKENS}
     command: alembic upgrade head
     depends_on:
       postgres: {condition: service_healthy}

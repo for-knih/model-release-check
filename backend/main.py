@@ -351,3 +351,36 @@ from .ivd_changes import router as ivd_changes_router
 app.include_router(ivd_changes_router)
 from .ivd_pms import router as ivd_pms_router
 app.include_router(ivd_pms_router)
+from .ivd_recall import router as ivd_recall_router
+app.include_router(ivd_recall_router)
+from .ivd_trends import router as ivd_trends_router
+app.include_router(ivd_trends_router)
+from .ivd_reporting import router as ivd_reporting_router
+app.include_router(ivd_reporting_router)
+
+from .ivd_audit import router as ivd_audit_router
+app.include_router(ivd_audit_router)
+
+from .ivd_distribution import router as ivd_distribution_router
+app.include_router(ivd_distribution_router)
+
+from .ivd_shipping import router as ivd_shipping_router
+app.include_router(ivd_shipping_router)
+
+from .ivd_holds import router as ivd_holds_router
+app.include_router(ivd_holds_router)
+from .ivd_dispositions import router as ivd_dispositions_router
+app.include_router(ivd_dispositions_router)
+from .ivd_partial_releases import router as ivd_partial_releases_router
+app.include_router(ivd_partial_releases_router)
+from .ivd_impact_reviews import router as ivd_impact_reviews_router
+app.include_router(ivd_impact_reviews_router)
+from backend import security
+app.include_router(security.router)
+from .qa_feedback import router as qa_feedback_router
+app.include_router(qa_feedback_router)
+from .ai_versions import router as ai_versions_router
+app.include_router(ai_versions_router)
+from .shadow import router as shadow_router
+app.include_router(shadow_router)
+security.install(app)

@@ -1,0 +1,12 @@
+{
+  "hiv-kr-internal_matches_stored_record": true,
+  "hiv-eu-internal_matches_stored_record": true,
+  "covid-unconfirmed_matches_stored_record": true,
+  "covid-initial-mock_matches_stored_record": true,
+  "covid-followup-draft_matches_stored_record": true,
+  "mock_submission_preserved": true,
+  "followup_links_previous_submission": true,
+  "market_independence": true,
+  "alert_retry_created_zero": true,
+  "external_transmissions": 0
+}

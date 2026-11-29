@@ -1,0 +1,10 @@
+{
+  "frozen_exports_equal_persisted_reports": true,
+  "source_case_and_lot_traceable": true,
+  "hiv_rate_per_1000": 6,
+  "hiv_repeat_lots": 2,
+  "capa_link_preserved": true,
+  "covid_frozen_missing_quantity": true,
+  "covid_frozen_after_correction_rate": 1,
+  "covid_latest_after_reclassification_rate": 2
+}

@@ -1,0 +1,323 @@
+{
+  "watermark": "가상 제품 · 검토용 예시",
+  "external_transmissions": 0,
+  "hiv": {
+    "lot_id": "83a3ec22-37ba-4e36-98a0-f8fc3639dd66",
+    "request_id": "06465a0e-b247-4318-8f4c-56f295eebbc3",
+    "hold_id": "ccc7b8b8-8647-4d1c-a00a-6c723144b581",
+    "receipt": 100,
+    "shipped_by_customer": [
+      {
+        "customer": "거래처 A",
+        "quantity": 40
+      },
+      {
+        "customer": "거래처 B",
+        "quantity": 35
+      }
+    ],
+    "shipped_total": 75,
+    "book_quantity": 25,
+    "quarantine_quantity": 25,
+    "blocked_hold_ids": [
+      "ccc7b8b8-8647-4d1c-a00a-6c723144b581"
+    ],
+    "recall_id": "7ad00c16-af1f-452a-91b3-9250bebec81b",
+    "recall_target": 75,
+    "package_id": "eccb4984-9e63-4f64-8d69-0cece1b4176e",
+    "previous_zip_preserved": true,
+    "shipment_ids": [
+      "69f53869-2b3b-4527-b5c6-1b05f4f09427",
+      "c6e8de93-3db2-4d93-88ce-5207ba5b1c99"
+    ]
+  },
+  "covid": {
+    "same_lot_number": "HOLD-COVID-ff0fd7ac",
+    "kr_lot_id": "f0dcabeb-2df1-44c1-aade-3ea86c09fb3d",
+    "eu_lot_id": "fdd11485-202e-4170-bbfc-8f9f881935aa",
+    "kr_request_id": "73371bb2-9bd3-4506-9486-ed6430d74952",
+    "eu_request_id": "1968fce3-e4a3-4e7b-b747-9f983f7aa6d0",
+    "hold_ids": [
+      "ff81359c-0efe-43f5-b216-f9a24691d20e",
+      "73d21cb0-7644-4292-b6ff-d5138e428abd"
+    ],
+    "shared_quarantine_quantity": 20,
+    "remaining_hold_blocked": [
+      "73d21cb0-7644-4292-b6ff-d5138e428abd"
+    ],
+    "kr_final_inventory": {
+      "lot_id": "f0dcabeb-2df1-44c1-aade-3ea86c09fb3d",
+      "lot_number": "HOLD-COVID-ff0fd7ac",
+      "product_id": "IVD-COVID-DEMO",
+      "market": "KR",
+      "watermark": "가상 제품 · 검토용 예시",
+      "status": "재고 원장 있음",
+      "positions": [
+        {
+          "id": "8acbbc5f-2712-46ee-b63b-8626b01b7c02",
+          "warehouse": "가상 중앙 창고",
+          "location": "KR-01",
+          "book_quantity": 15,
+          "version": 2,
+          "physical_quantity": 20,
+          "confirmed_quarantine_quantity": 20,
+          "effective_quarantine_quantity": 0,
+          "difference": 5,
+          "current_confirmation": false,
+          "count_id": "a19da206-a3ee-41f8-9bbf-7aea71546d41",
+          "confirmation": {
+            "reviewer": "가상 품질 검토자",
+            "reason": "가상 창고 전량 실물 격리 확인",
+            "physical_quantity": 20,
+            "quarantine_quantity": 20,
+            "previous_id": null,
+            "confirmed_at": "2026-11-26T14:59:20.267905+09:00",
+            "evidence_ids": [
+              "e1a39a51-f141-4e32-a141-6366eb019df6"
+            ],
+            "investigation_reason": "",
+            "position_version": 1,
+            "book_quantity": 20,
+            "difference": 0,
+            "evidence": [
+              {
+                "id": "e1a39a51-f141-4e32-a141-6366eb019df6",
+                "product_id": "IVD-COVID-DEMO",
+                "key": "hold-KR-f779894a25bf45e889f681f0284645b6",
+                "revision": 1,
+                "title": "가상 입고·포장·격리 조사 증빙",
+                "summary": "가상 제품 · 검토용 예시. 합성 창고 확인 메타데이터",
+                "citation": "가상://격리/ff0fd7ac",
+                "previous_id": null
+              }
+            ]
+          },
+          "history": [
+            {
+              "id": "a19da206-a3ee-41f8-9bbf-7aea71546d41",
+              "version": 1,
+              "previous_id": null,
+              "snapshot": {
+                "reviewer": "가상 품질 검토자",
+                "reason": "가상 창고 전량 실물 격리 확인",
+                "physical_quantity": 20,
+                "quarantine_quantity": 20,
+                "previous_id": null,
+                "confirmed_at": "2026-11-26T14:59:20.267905+09:00",
+                "evidence_ids": [
+                  "e1a39a51-f141-4e32-a141-6366eb019df6"
+                ],
+                "investigation_reason": "",
+                "position_version": 1,
+                "book_quantity": 20,
+                "difference": 0,
+                "evidence": [
+                  {
+                    "id": "e1a39a51-f141-4e32-a141-6366eb019df6",
+                    "product_id": "IVD-COVID-DEMO",
+                    "key": "hold-KR-f779894a25bf45e889f681f0284645b6",
+                    "revision": 1,
+                    "title": "가상 입고·포장·격리 조사 증빙",
+                    "summary": "가상 제품 · 검토용 예시. 합성 창고 확인 메타데이터",
+                    "citation": "가상://격리/ff0fd7ac",
+                    "previous_id": null
+                  }
+                ]
+              },
+              "created_at": "2026-11-26T05:59:20.287246+00:00"
+            }
+          ]
+        }
+      ],
+      "book_total": 15,
+      "physical_total": 20,
+      "quarantine_total": 0,
+      "active_hold_ids": [],
+      "unshipped_cancelled_quantity": 0,
+      "cancel_note": "출고 요청 취소 수량은 창고 재고로 합산하지 않습니다",
+      "quality_generation": 4,
+      "shipped": {
+        "shipments": [
+          {
+            "id": "819fdec1-e0f0-451f-b5c8-5922612aca30",
+            "revision": 1,
+            "revision_id": "4bc0a1da-604e-4fdb-8184-5e52aa1c464b",
+            "customer": "국내 거래처",
+            "quantity": 5,
+            "market": "KR",
+            "shipped_on": "2026-11-26"
+          }
+        ],
+        "customers": [
+          {
+            "customer": "국내 거래처",
+            "quantity": 5
+          }
+        ],
+        "total": 5
+      },
+      "movements": [
+        {
+          "id": "ce925190-64a3-4db2-9282-ebdf7d21fdf7",
+          "position_id": "8acbbc5f-2712-46ee-b63b-8626b01b7c02",
+          "kind": "receipt",
+          "delta": 20,
+          "snapshot": {
+            "reviewer": "가상 품질 검토자",
+            "reason": "합성 입고 확인",
+            "kind": "receipt",
+            "lot_id": "f0dcabeb-2df1-44c1-aade-3ea86c09fb3d",
+            "warehouse": "가상 중앙 창고",
+            "location": "KR-01",
+            "quantity": 20,
+            "evidence_ids": [
+              "e1a39a51-f141-4e32-a141-6366eb019df6"
+            ],
+            "before": 0,
+            "after": 20,
+            "version": 1,
+            "evidence": [
+              {
+                "id": "e1a39a51-f141-4e32-a141-6366eb019df6",
+                "product_id": "IVD-COVID-DEMO",
+                "key": "hold-KR-f779894a25bf45e889f681f0284645b6",
+                "revision": 1,
+                "title": "가상 입고·포장·격리 조사 증빙",
+                "summary": "가상 제품 · 검토용 예시. 합성 창고 확인 메타데이터",
+                "citation": "가상://격리/ff0fd7ac",
+                "previous_id": null
+              }
+            ],
+            "confirmed_at": "2026-11-26T05:59:19.494219+00:00"
+          },
+          "created_at": "2026-11-26T05:59:19.494219+00:00"
+        },
+        {
+          "id": "7a42266c-7c4c-4216-a137-f4e2474dc836",
+          "position_id": "8acbbc5f-2712-46ee-b63b-8626b01b7c02",
+          "kind": "shipment",
+          "delta": -5,
+          "snapshot": {
+            "before": 20,
+            "after": 15,
+            "version": 2,
+            "request_id": "73371bb2-9bd3-4506-9486-ed6430d74952",
+            "reviewer": "가상 품질 검토자",
+            "created_at": "2026-11-26T05:59:20.884340+00:00"
+          },
+          "created_at": "2026-11-26T05:59:20.884340+00:00"
+        }
+      ]
+    },
+    "eu_final_inventory": {
+      "lot_id": "fdd11485-202e-4170-bbfc-8f9f881935aa",
+      "lot_number": "HOLD-COVID-ff0fd7ac",
+      "product_id": "IVD-COVID-DEMO",
+      "market": "EU",
+      "watermark": "가상 제품 · 검토용 예시",
+      "status": "재고 원장 있음",
+      "positions": [
+        {
+          "id": "08d31735-3d63-4629-88f3-911e0c6c55e5",
+          "warehouse": "가상 중앙 창고",
+          "location": "EU-01",
+          "book_quantity": 15,
+          "version": 2,
+          "physical_quantity": null,
+          "confirmed_quarantine_quantity": null,
+          "effective_quarantine_quantity": 0,
+          "difference": null,
+          "current_confirmation": false,
+          "count_id": null,
+          "confirmation": null,
+          "history": []
+        }
+      ],
+      "book_total": 15,
+      "physical_total": null,
+      "quarantine_total": 0,
+      "active_hold_ids": [],
+      "unshipped_cancelled_quantity": 0,
+      "cancel_note": "출고 요청 취소 수량은 창고 재고로 합산하지 않습니다",
+      "quality_generation": 0,
+      "shipped": {
+        "shipments": [
+          {
+            "id": "127ca3af-c0a3-42ff-9d14-f982cfe6b5c5",
+            "revision": 1,
+            "revision_id": "344a1b3e-bdb9-49c6-8dd7-a1cb23b0a2ed",
+            "customer": "EU 거래처",
+            "quantity": 5,
+            "market": "EU",
+            "shipped_on": "2026-11-26"
+          }
+        ],
+        "customers": [
+          {
+            "customer": "EU 거래처",
+            "quantity": 5
+          }
+        ],
+        "total": 5
+      },
+      "movements": [
+        {
+          "id": "a73f8505-e623-4508-8b88-5887b633417c",
+          "position_id": "08d31735-3d63-4629-88f3-911e0c6c55e5",
+          "kind": "receipt",
+          "delta": 20,
+          "snapshot": {
+            "reviewer": "가상 품질 검토자",
+            "reason": "합성 입고 확인",
+            "kind": "receipt",
+            "lot_id": "fdd11485-202e-4170-bbfc-8f9f881935aa",
+            "warehouse": "가상 중앙 창고",
+            "location": "EU-01",
+            "quantity": 20,
+            "evidence_ids": [
+              "22698267-8f48-403c-9679-fd225e90d845"
+            ],
+            "before": 0,
+            "after": 20,
+            "version": 1,
+            "evidence": [
+              {
+                "id": "22698267-8f48-403c-9679-fd225e90d845",
+                "product_id": "IVD-COVID-DEMO",
+                "key": "hold-EU-dcfe8615ea56463cbcae52ea0e260470",
+                "revision": 1,
+                "title": "가상 입고·포장·격리 조사 증빙",
+                "summary": "가상 제품 · 검토용 예시. 합성 창고 확인 메타데이터",
+                "citation": "가상://격리/ff0fd7ac",
+                "previous_id": null
+              }
+            ],
+            "confirmed_at": "2026-11-26T05:59:19.868013+00:00"
+          },
+          "created_at": "2026-11-26T05:59:19.868013+00:00"
+        },
+        {
+          "id": "6a12c00e-ea28-4436-94b7-165b4f685013",
+          "position_id": "08d31735-3d63-4629-88f3-911e0c6c55e5",
+          "kind": "shipment",
+          "delta": -5,
+          "snapshot": {
+            "before": 20,
+            "after": 15,
+            "version": 2,
+            "request_id": "1968fce3-e4a3-4e7b-b747-9f983f7aa6d0",
+            "reviewer": "가상 품질 검토자",
+            "created_at": "2026-11-26T05:59:20.253281+00:00"
+          },
+          "created_at": "2026-11-26T05:59:20.253281+00:00"
+        }
+      ]
+    },
+    "post_release_document_reverification": true,
+    "old_zip_preserved": true,
+    "packages": [
+      "6c2aa749-22c6-458a-83fb-873844441488",
+      "d105fe89-4102-4b65-9b81-13cf80818bc7"
+    ]
+  }
+}

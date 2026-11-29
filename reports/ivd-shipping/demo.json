@@ -1,0 +1,62 @@
+{
+  "watermark": "가상 제품 · 검토용 예시",
+  "external_transmissions": 0,
+  "hiv": {
+    "request_id": "645305d8-dd3d-42b8-9bc0-00fca104d117",
+    "expected_revision": 3,
+    "initial_actual_revision": 2,
+    "states": [
+      "hold",
+      "awaiting_approval",
+      "approved",
+      "shipped"
+    ],
+    "wrong_application_id": "7bf11a0c-51d1-4bbb-94c6-487bab4ef48d",
+    "corrected_application_id": "db1a6f70-b694-4250-a863-bdcf2a57f2ba",
+    "approval_id": "f48f1d9c-a9a9-42db-8903-937dad481030",
+    "shipment_id": "e3e46864-07bd-448b-ace5-a3322d3edec0",
+    "hold_package": {
+      "audit_id": "e2a3c796-bc53-46d7-b934-1c3487aee000",
+      "package_id": "1fcf30eb-6358-436e-9b22-ae3d640da7c4"
+    },
+    "shipped_package": {
+      "audit_id": "0e8f4c6e-7944-4d3e-aa21-3c08f13d6269",
+      "package_id": "1eee044c-edba-40f0-ba73-a552f36161e5"
+    },
+    "old_zip_preserved": true,
+    "retries_reused_ids": true
+  },
+  "covid": {
+    "KR": {
+      "request_id": "0d407b29-8533-4673-8951-2c6f5f13fbb7",
+      "lot_id": "3502bef5-01b8-46b2-95b1-4d28bb66966a",
+      "lot_number": "SHIP-COVID-91b8a30c",
+      "same_initial_scheduled_on": "2026-11-25",
+      "initial_expected_revision": 6,
+      "final_scheduled_on": "2026-11-25",
+      "final_expected_revision": 6,
+      "final_state": "awaiting_approval",
+      "prior_approval_id": null,
+      "audit_package": {
+        "audit_id": "8df24137-07bd-4afb-a305-6a5bd2d863e6",
+        "package_id": "fcfd887d-d0b8-4ca6-8f54-496b798cf1e1"
+      }
+    },
+    "EU": {
+      "request_id": "14c46f1e-6e4b-4c32-85a8-bb67e314fa84",
+      "lot_id": "2d82cca6-b149-496b-babd-01879d729ae9",
+      "lot_number": "SHIP-COVID-91b8a30c",
+      "same_initial_scheduled_on": "2026-11-25",
+      "initial_expected_revision": 7,
+      "final_scheduled_on": "2026-11-27",
+      "final_expected_revision": 8,
+      "final_state": "hold",
+      "prior_approval_id": "68a84daa-68fe-49dc-8cf7-7cc136fd4f92",
+      "audit_package": {
+        "audit_id": "70a5876e-1e44-47b0-912e-f8323771b7b2",
+        "package_id": "72144b1e-3926-4cb7-b7a0-9c6768208856"
+      }
+    }
+  },
+  "legacy_shipments_without_approval": 8
+}

@@ -1,0 +1,23 @@
+{
+  "watermark": "가상 제품 · 검토용 예시",
+  "hiv_shipped": 75,
+  "hiv_quarantine": 25,
+  "covid_shared_quarantine": 20,
+  "kr_stock": 15,
+  "eu_stock": 15,
+  "zip_checks": [
+    {
+      "zip": "hiv-isolated25-shipped75.zip",
+      "matches": true
+    },
+    {
+      "zip": "covid-one-hold-remains.zip",
+      "matches": true
+    },
+    {
+      "zip": "covid-released-reapproved.zip",
+      "matches": true
+    }
+  ],
+  "passed": true
+}

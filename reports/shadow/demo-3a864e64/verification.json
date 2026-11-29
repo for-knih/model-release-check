@@ -1,0 +1,11 @@
+{
+  "frozen_report_matches_db": true,
+  "sql_numerators_and_denominators_match": true,
+  "two_versions_used_same_frozen_input": true,
+  "missing_item_sets_match": true,
+  "hold_decision_link_matches": true,
+  "version_transitions_and_work_pins_match": true,
+  "foreign_key_errors": 0,
+  "external_model_calls": 0,
+  "watermark": "합성 데이터 · 모의 평가"
+}

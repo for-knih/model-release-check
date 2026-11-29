@@ -5,6 +5,7 @@ from uuid import uuid4
 from pathlib import Path
 import json
 import httpx
+import os
 class Clock:
     @staticmethod
     def today():return datetime.now(ZoneInfo('Asia/Seoul')).date()
@@ -50,8 +51,8 @@ def evaluate(c,ca,p,e,key='eval',**kwargs):
     return c.post(f"/ivd/capas/{ca['id']}/evaluations",json=body,headers={'Idempotency-Key':key})
 
 def main():
-    output=Path('reports/ivd-pms');output.mkdir(parents=True,exist_ok=True)
-    with httpx.Client(base_url='http://127.0.0.1:8000',timeout=45) as c:
+    output=Path(os.getenv('IVD_DEMO_REPORT_ROOT','reports'))/'ivd-pms';output.mkdir(parents=True,exist_ok=True)
+    with httpx.Client(base_url=os.getenv('IVD_API_URL','http://127.0.0.1:8000'),timeout=45) as c:
         c.post('/ivd/sample').raise_for_status()
         def export(cp,name):
             x=post(c,f"/complaints/{cp['id']}/exports",{},201)

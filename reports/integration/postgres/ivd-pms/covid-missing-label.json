@@ -1,0 +1,1154 @@
+{
+  "id": "38e68991-04cc-4dcf-a103-8887b247afef",
+  "watermark": "가상 제품 · 검토용 예시",
+  "product_id": "IVD-COVID-DEMO",
+  "market": "KR",
+  "received_on": "2026-11-23",
+  "claimed_lot": "LOT-35bcbe44",
+  "status": "investigating",
+  "status_label": "조사 중",
+  "lot": {
+    "id": "cc20ba4a-c3a3-41b1-b0cd-6e825ccabe9f",
+    "product_id": "IVD-COVID-DEMO",
+    "market": "KR",
+    "number": "LOT-35bcbe44",
+    "product_revision_id": "f9816334-e627-4ef7-b99e-de38d1949e6d",
+    "package_id": "62905d83-4461-48d3-b499-f6f512928d14",
+    "snapshot": {
+      "id": "62905d83-4461-48d3-b499-f6f512928d14",
+      "family_id": "053819dd-9cad-4f69-833f-2d7189e85346",
+      "product": {
+        "id": "IVD-COVID-DEMO",
+        "name": "COVID-19 항원 검사 가상 제품",
+        "fictional": true
+      },
+      "product_revision_id": "f9816334-e627-4ef7-b99e-de38d1949e6d",
+      "product_revision": 1,
+      "work_for_change_id": null,
+      "market": "KR",
+      "version": 1,
+      "parent_id": null,
+      "status": "internal_complete",
+      "watermark": "가상 제품 · 검토용 예시",
+      "regulatory_status": "규제 검토 필요",
+      "regulatory_review": {
+        "reviewer": "QA",
+        "classification": "가상 분류",
+        "submission_route": "가상 경로",
+        "rationale": "합성 자료의 내부 시연",
+        "source_ids": [
+          "KR-MFDS"
+        ],
+        "fictional_review": true,
+        "sources": [
+          {
+            "market": "KR",
+            "number": "식품의약품안전처고시 제2026-58호",
+            "title": "체외진단의료기기 허가ㆍ신고ㆍ심사 등에 관한 규정",
+            "url": "https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000283814",
+            "publisher_url": "https://www.mfds.go.kr/law/board/boardDetail.do?brdId=data0008&menuKey=28&seq=15186",
+            "version": "제2026-58호; 시행 2026-08-10",
+            "checked_on": "2026-11-24",
+            "verification": "partial",
+            "verified_scope": "국가법령정보센터의 제목·고시번호·시행일 및 식약처 개정 공고 확인. 공고의 제25~27조 변경 설명 확인",
+            "unverified": [
+              "첨부 전문의 조항별 원문·별표 대조",
+              "제품별 국내 품목·등급·제출 경로",
+              "개별 제출자료 면제 및 적용성"
+            ]
+          }
+        ],
+        "reviewed_at": "2026-11-25T05:17:24.105652+00:00"
+      },
+      "mappings": [
+        {
+          "key": "KR-OVERVIEW-001",
+          "market": "KR",
+          "mandatory": true,
+          "section": "overview",
+          "section_title": "제품 개요",
+          "document": {
+            "id": "01530cd0-162d-4a88-a6fe-69a7ad8cbc6a",
+            "product_id": "IVD-COVID-DEMO",
+            "section": "overview",
+            "revision": 1,
+            "content": "가상 제품 · 검토용 예시. COVID-19 항원 검사 가상 제품의 제품 개요 메타데이터 초안. 실제 기술·성능 자료 및 수치는 미제공.",
+            "citation": "가상 메타데이터 COVID/overview §1"
+          },
+          "evidence": [
+            {
+              "id": "906e5681-bbbf-4d7a-adbf-3d5a34e7fec5",
+              "product_id": "IVD-COVID-DEMO",
+              "key": "overview",
+              "revision": 1,
+              "title": "제품 개요 가상 등록 자료",
+              "summary": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+              "citation": "가상://COVID/overview/r1",
+              "previous_id": null
+            }
+          ],
+          "source": {
+            "market": "KR",
+            "number": "VIRTUAL-KR-001",
+            "title": "가상 검토 기준 · 국내 패키지 시연용",
+            "url": null,
+            "version": "demo-v1",
+            "checked_on": "2026-11-24",
+            "verification": "fictional",
+            "verified_scope": "법적 근거가 아닌 가상 제품·검토 절차 예시",
+            "official_candidate": "KR-MFDS",
+            "unverified": [
+              "실제 규제 적합성 전부"
+            ]
+          },
+          "clause": "가상-DEMO/overview",
+          "applicability": "applicable",
+          "state": "satisfied",
+          "state_label": "충족",
+          "reviewer": "QA",
+          "rationale": "합성 메타데이터 확인",
+          "re_review": false
+        },
+        {
+          "key": "KR-INTENDED_USE-001",
+          "market": "KR",
+          "mandatory": true,
+          "section": "intended_use",
+          "section_title": "사용 목적",
+          "document": {
+            "id": "ac50a311-c568-4356-a698-85cbc2db1058",
+            "product_id": "IVD-COVID-DEMO",
+            "section": "intended_use",
+            "revision": 1,
+            "content": "가상 제품 · 검토용 예시. COVID-19 항원 검사 가상 제품의 사용 목적 메타데이터 초안. 실제 기술·성능 자료 및 수치는 미제공.",
+            "citation": "가상 메타데이터 COVID/intended_use §1"
+          },
+          "evidence": [
+            {
+              "id": "eb547374-5a3c-4b67-aa9c-5345d60dd4f5",
+              "product_id": "IVD-COVID-DEMO",
+              "key": "intended_use",
+              "revision": 1,
+              "title": "사용 목적 가상 등록 자료",
+              "summary": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+              "citation": "가상://COVID/intended_use/r1",
+              "previous_id": null
+            }
+          ],
+          "source": {
+            "market": "KR",
+            "number": "VIRTUAL-KR-001",
+            "title": "가상 검토 기준 · 국내 패키지 시연용",
+            "url": null,
+            "version": "demo-v1",
+            "checked_on": "2026-11-24",
+            "verification": "fictional",
+            "verified_scope": "법적 근거가 아닌 가상 제품·검토 절차 예시",
+            "official_candidate": "KR-MFDS",
+            "unverified": [
+              "실제 규제 적합성 전부"
+            ]
+          },
+          "clause": "가상-DEMO/intended_use",
+          "applicability": "applicable",
+          "state": "satisfied",
+          "state_label": "충족",
+          "reviewer": "QA",
+          "rationale": "합성 메타데이터 확인",
+          "re_review": false
+        },
+        {
+          "key": "KR-PERFORMANCE-001",
+          "market": "KR",
+          "mandatory": true,
+          "section": "performance",
+          "section_title": "성능평가 요약",
+          "document": {
+            "id": "4d6f25ca-0821-4bfb-9acd-66b28625d862",
+            "product_id": "IVD-COVID-DEMO",
+            "section": "performance",
+            "revision": 1,
+            "content": "가상 제품 · 검토용 예시. COVID-19 항원 검사 가상 제품의 성능평가 요약 메타데이터 초안. 실제 기술·성능 자료 및 수치는 미제공.",
+            "citation": "가상 메타데이터 COVID/performance §1"
+          },
+          "evidence": [
+            {
+              "id": "906e5681-bbbf-4d7a-adbf-3d5a34e7fec5",
+              "product_id": "IVD-COVID-DEMO",
+              "key": "overview",
+              "revision": 1,
+              "title": "제품 개요 가상 등록 자료",
+              "summary": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+              "citation": "가상://COVID/overview/r1",
+              "previous_id": null
+            }
+          ],
+          "source": {
+            "market": "KR",
+            "number": "VIRTUAL-KR-001",
+            "title": "가상 검토 기준 · 국내 패키지 시연용",
+            "url": null,
+            "version": "demo-v1",
+            "checked_on": "2026-11-24",
+            "verification": "fictional",
+            "verified_scope": "법적 근거가 아닌 가상 제품·검토 절차 예시",
+            "official_candidate": "KR-MFDS",
+            "unverified": [
+              "실제 규제 적합성 전부"
+            ]
+          },
+          "clause": "가상-DEMO/performance",
+          "applicability": "applicable",
+          "state": "satisfied",
+          "state_label": "충족",
+          "reviewer": "QA",
+          "rationale": "합성 메타데이터 확인",
+          "re_review": false
+        },
+        {
+          "key": "KR-LABELING-001",
+          "market": "KR",
+          "mandatory": true,
+          "section": "labeling",
+          "section_title": "표시사항 초안",
+          "document": {
+            "id": "9e1a047d-c78f-46eb-8d93-1860bb0d089a",
+            "product_id": "IVD-COVID-DEMO",
+            "section": "labeling",
+            "revision": 1,
+            "content": "가상 제품 · 검토용 예시. COVID-19 항원 검사 가상 제품의 표시사항 초안 메타데이터 초안. 실제 기술·성능 자료 및 수치는 미제공.",
+            "citation": "가상 메타데이터 COVID/labeling §1"
+          },
+          "evidence": [
+            {
+              "id": "0cd55f4d-f1ba-4b53-97c5-ff7d5e3d7919",
+              "product_id": "IVD-COVID-DEMO",
+              "key": "labeling",
+              "revision": 1,
+              "title": "표시사항 초안 가상 등록 자료",
+              "summary": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+              "citation": "가상://COVID/labeling/r1",
+              "previous_id": null
+            }
+          ],
+          "source": {
+            "market": "KR",
+            "number": "VIRTUAL-KR-001",
+            "title": "가상 검토 기준 · 국내 패키지 시연용",
+            "url": null,
+            "version": "demo-v1",
+            "checked_on": "2026-11-24",
+            "verification": "fictional",
+            "verified_scope": "법적 근거가 아닌 가상 제품·검토 절차 예시",
+            "official_candidate": "KR-MFDS",
+            "unverified": [
+              "실제 규제 적합성 전부"
+            ]
+          },
+          "clause": "가상-DEMO/labeling",
+          "applicability": "applicable",
+          "state": "satisfied",
+          "state_label": "충족",
+          "reviewer": "QA",
+          "rationale": "합성 메타데이터 확인",
+          "re_review": false
+        },
+        {
+          "key": "KR-EVIDENCE_INDEX-001",
+          "market": "KR",
+          "mandatory": true,
+          "section": "evidence_index",
+          "section_title": "증빙 목록",
+          "document": {
+            "id": "4a9694e6-e30a-4fc7-aaf8-c53274e80465",
+            "product_id": "IVD-COVID-DEMO",
+            "section": "evidence_index",
+            "revision": 1,
+            "content": "가상 제품 · 검토용 예시. COVID-19 항원 검사 가상 제품의 증빙 목록 메타데이터 초안. 실제 기술·성능 자료 및 수치는 미제공.",
+            "citation": "가상 메타데이터 COVID/evidence_index §1"
+          },
+          "evidence": [
+            {
+              "id": "b2fb6d77-4866-4ace-bc2e-88e999a8fb46",
+              "product_id": "IVD-COVID-DEMO",
+              "key": "evidence_index",
+              "revision": 1,
+              "title": "증빙 목록 가상 등록 자료",
+              "summary": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+              "citation": "가상://COVID/evidence_index/r1",
+              "previous_id": null
+            }
+          ],
+          "source": {
+            "market": "KR",
+            "number": "VIRTUAL-KR-001",
+            "title": "가상 검토 기준 · 국내 패키지 시연용",
+            "url": null,
+            "version": "demo-v1",
+            "checked_on": "2026-11-24",
+            "verification": "fictional",
+            "verified_scope": "법적 근거가 아닌 가상 제품·검토 절차 예시",
+            "official_candidate": "KR-MFDS",
+            "unverified": [
+              "실제 규제 적합성 전부"
+            ]
+          },
+          "clause": "가상-DEMO/evidence_index",
+          "applicability": "applicable",
+          "state": "satisfied",
+          "state_label": "충족",
+          "reviewer": "QA",
+          "rationale": "합성 메타데이터 확인",
+          "re_review": false
+        }
+      ],
+      "evidence_list": [
+        {
+          "id": "906e5681-bbbf-4d7a-adbf-3d5a34e7fec5",
+          "product_id": "IVD-COVID-DEMO",
+          "key": "overview",
+          "revision": 1,
+          "title": "제품 개요 가상 등록 자료",
+          "summary": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+          "citation": "가상://COVID/overview/r1",
+          "previous_id": null
+        },
+        {
+          "id": "eb547374-5a3c-4b67-aa9c-5345d60dd4f5",
+          "product_id": "IVD-COVID-DEMO",
+          "key": "intended_use",
+          "revision": 1,
+          "title": "사용 목적 가상 등록 자료",
+          "summary": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+          "citation": "가상://COVID/intended_use/r1",
+          "previous_id": null
+        },
+        {
+          "id": "0cd55f4d-f1ba-4b53-97c5-ff7d5e3d7919",
+          "product_id": "IVD-COVID-DEMO",
+          "key": "labeling",
+          "revision": 1,
+          "title": "표시사항 초안 가상 등록 자료",
+          "summary": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+          "citation": "가상://COVID/labeling/r1",
+          "previous_id": null
+        },
+        {
+          "id": "b2fb6d77-4866-4ace-bc2e-88e999a8fb46",
+          "product_id": "IVD-COVID-DEMO",
+          "key": "evidence_index",
+          "revision": 1,
+          "title": "증빙 목록 가상 등록 자료",
+          "summary": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+          "citation": "가상://COVID/evidence_index/r1",
+          "previous_id": null
+        }
+      ],
+      "requests": [],
+      "can_complete": true,
+      "unresolved": [],
+      "unverified_sources": [
+        {
+          "requirement_key": "KR-OVERVIEW-001",
+          "source": {
+            "market": "KR",
+            "number": "VIRTUAL-KR-001",
+            "title": "가상 검토 기준 · 국내 패키지 시연용",
+            "url": null,
+            "version": "demo-v1",
+            "checked_on": "2026-11-24",
+            "verification": "fictional",
+            "verified_scope": "법적 근거가 아닌 가상 제품·검토 절차 예시",
+            "official_candidate": "KR-MFDS",
+            "unverified": [
+              "실제 규제 적합성 전부"
+            ]
+          }
+        },
+        {
+          "requirement_key": "KR-INTENDED_USE-001",
+          "source": {
+            "market": "KR",
+            "number": "VIRTUAL-KR-001",
+            "title": "가상 검토 기준 · 국내 패키지 시연용",
+            "url": null,
+            "version": "demo-v1",
+            "checked_on": "2026-11-24",
+            "verification": "fictional",
+            "verified_scope": "법적 근거가 아닌 가상 제품·검토 절차 예시",
+            "official_candidate": "KR-MFDS",
+            "unverified": [
+              "실제 규제 적합성 전부"
+            ]
+          }
+        },
+        {
+          "requirement_key": "KR-PERFORMANCE-001",
+          "source": {
+            "market": "KR",
+            "number": "VIRTUAL-KR-001",
+            "title": "가상 검토 기준 · 국내 패키지 시연용",
+            "url": null,
+            "version": "demo-v1",
+            "checked_on": "2026-11-24",
+            "verification": "fictional",
+            "verified_scope": "법적 근거가 아닌 가상 제품·검토 절차 예시",
+            "official_candidate": "KR-MFDS",
+            "unverified": [
+              "실제 규제 적합성 전부"
+            ]
+          }
+        },
+        {
+          "requirement_key": "KR-LABELING-001",
+          "source": {
+            "market": "KR",
+            "number": "VIRTUAL-KR-001",
+            "title": "가상 검토 기준 · 국내 패키지 시연용",
+            "url": null,
+            "version": "demo-v1",
+            "checked_on": "2026-11-24",
+            "verification": "fictional",
+            "verified_scope": "법적 근거가 아닌 가상 제품·검토 절차 예시",
+            "official_candidate": "KR-MFDS",
+            "unverified": [
+              "실제 규제 적합성 전부"
+            ]
+          }
+        },
+        {
+          "requirement_key": "KR-EVIDENCE_INDEX-001",
+          "source": {
+            "market": "KR",
+            "number": "VIRTUAL-KR-001",
+            "title": "가상 검토 기준 · 국내 패키지 시연용",
+            "url": null,
+            "version": "demo-v1",
+            "checked_on": "2026-11-24",
+            "verification": "fictional",
+            "verified_scope": "법적 근거가 아닌 가상 제품·검토 절차 예시",
+            "official_candidate": "KR-MFDS",
+            "unverified": [
+              "실제 규제 적합성 전부"
+            ]
+          }
+        }
+      ],
+      "history": [
+        {
+          "id": 11,
+          "package_id": "62905d83-4461-48d3-b499-f6f512928d14",
+          "actor": "system",
+          "action": "package_created",
+          "payload": {
+            "basis": "fictional"
+          },
+          "created_at": "2026-11-25T05:17:24.068307+00:00"
+        },
+        {
+          "id": 12,
+          "package_id": "62905d83-4461-48d3-b499-f6f512928d14",
+          "actor": "QA",
+          "action": "regulatory_review",
+          "payload": {
+            "reviewer": "QA",
+            "classification": "가상 분류",
+            "submission_route": "가상 경로",
+            "rationale": "합성 자료의 내부 시연",
+            "source_ids": [
+              "KR-MFDS"
+            ],
+            "fictional_review": true,
+            "sources": [
+              {
+                "market": "KR",
+                "number": "식품의약품안전처고시 제2026-58호",
+                "title": "체외진단의료기기 허가ㆍ신고ㆍ심사 등에 관한 규정",
+                "url": "https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000283814",
+                "publisher_url": "https://www.mfds.go.kr/law/board/boardDetail.do?brdId=data0008&menuKey=28&seq=15186",
+                "version": "제2026-58호; 시행 2026-08-10",
+                "checked_on": "2026-11-24",
+                "verification": "partial",
+                "verified_scope": "국가법령정보센터의 제목·고시번호·시행일 및 식약처 개정 공고 확인. 공고의 제25~27조 변경 설명 확인",
+                "unverified": [
+                  "첨부 전문의 조항별 원문·별표 대조",
+                  "제품별 국내 품목·등급·제출 경로",
+                  "개별 제출자료 면제 및 적용성"
+                ]
+              }
+            ],
+            "reviewed_at": "2026-11-25T05:17:24.105652+00:00"
+          },
+          "created_at": "2026-11-25T05:17:24.105652+00:00"
+        },
+        {
+          "id": 13,
+          "package_id": "62905d83-4461-48d3-b499-f6f512928d14",
+          "actor": "QA",
+          "action": "mapping_review",
+          "payload": {
+            "requirement_key": "KR-OVERVIEW-001",
+            "document_id": "01530cd0-162d-4a88-a6fe-69a7ad8cbc6a",
+            "evidence_ids": [
+              "906e5681-bbbf-4d7a-adbf-3d5a34e7fec5"
+            ],
+            "applicability": "applicable",
+            "state": "satisfied",
+            "reviewer": "QA",
+            "rationale": "합성 메타데이터 확인"
+          },
+          "created_at": "2026-11-25T05:17:24.135766+00:00"
+        },
+        {
+          "id": 14,
+          "package_id": "62905d83-4461-48d3-b499-f6f512928d14",
+          "actor": "QA",
+          "action": "mapping_review",
+          "payload": {
+            "requirement_key": "KR-INTENDED_USE-001",
+            "document_id": "ac50a311-c568-4356-a698-85cbc2db1058",
+            "evidence_ids": [
+              "eb547374-5a3c-4b67-aa9c-5345d60dd4f5"
+            ],
+            "applicability": "applicable",
+            "state": "satisfied",
+            "reviewer": "QA",
+            "rationale": "합성 메타데이터 확인"
+          },
+          "created_at": "2026-11-25T05:17:24.155682+00:00"
+        },
+        {
+          "id": 15,
+          "package_id": "62905d83-4461-48d3-b499-f6f512928d14",
+          "actor": "QA",
+          "action": "mapping_review",
+          "payload": {
+            "requirement_key": "KR-PERFORMANCE-001",
+            "document_id": "4d6f25ca-0821-4bfb-9acd-66b28625d862",
+            "evidence_ids": [
+              "906e5681-bbbf-4d7a-adbf-3d5a34e7fec5"
+            ],
+            "applicability": "applicable",
+            "state": "satisfied",
+            "reviewer": "QA",
+            "rationale": "합성 메타데이터 확인"
+          },
+          "created_at": "2026-11-25T05:17:24.185641+00:00"
+        },
+        {
+          "id": 16,
+          "package_id": "62905d83-4461-48d3-b499-f6f512928d14",
+          "actor": "QA",
+          "action": "mapping_review",
+          "payload": {
+            "requirement_key": "KR-LABELING-001",
+            "document_id": "9e1a047d-c78f-46eb-8d93-1860bb0d089a",
+            "evidence_ids": [
+              "0cd55f4d-f1ba-4b53-97c5-ff7d5e3d7919"
+            ],
+            "applicability": "applicable",
+            "state": "satisfied",
+            "reviewer": "QA",
+            "rationale": "합성 메타데이터 확인"
+          },
+          "created_at": "2026-11-25T05:17:24.209303+00:00"
+        },
+        {
+          "id": 17,
+          "package_id": "62905d83-4461-48d3-b499-f6f512928d14",
+          "actor": "QA",
+          "action": "mapping_review",
+          "payload": {
+            "requirement_key": "KR-EVIDENCE_INDEX-001",
+            "document_id": "4a9694e6-e30a-4fc7-aaf8-c53274e80465",
+            "evidence_ids": [
+              "b2fb6d77-4866-4ace-bc2e-88e999a8fb46"
+            ],
+            "applicability": "applicable",
+            "state": "satisfied",
+            "reviewer": "QA",
+            "rationale": "합성 메타데이터 확인"
+          },
+          "created_at": "2026-11-25T05:17:24.236801+00:00"
+        },
+        {
+          "id": 18,
+          "package_id": "62905d83-4461-48d3-b499-f6f512928d14",
+          "actor": "QA",
+          "action": "internal_complete",
+          "payload": {
+            "note": "규제기관 허가·인증을 의미하지 않음"
+          },
+          "created_at": "2026-11-25T05:17:24.264038+00:00"
+        }
+      ]
+    },
+    "registered_by": "QA",
+    "created_at": "2026-11-25T05:17:24.320362+00:00"
+  },
+  "problem_type": "missing_lot_label",
+  "description": "가상 외부 상자 로트 표기 누락",
+  "evidence_ids": [],
+  "owner": "조사자",
+  "due_date": "2026-12-25",
+  "observed_facts": "합성 사진 메타데이터",
+  "hypothesis": null,
+  "confirmed_cause": null,
+  "reporting_review": {
+    "status": "검토 필요",
+    "deadline": null,
+    "deadline_status": "미확정"
+  },
+  "duplicate_of": null,
+  "synthetic": true,
+  "related": {
+    "raw_receipts": 3,
+    "distinct_incidents": 2,
+    "items": [
+      {
+        "id": "38e68991-04cc-4dcf-a103-8887b247afef",
+        "received_on": "2026-11-23",
+        "duplicate_of": null,
+        "description": "가상 외부 상자 로트 표기 누락"
+      },
+      {
+        "id": "07c30c2f-55c2-4499-9276-13a0122bb51a",
+        "received_on": "2026-11-23",
+        "duplicate_of": "38e68991-04cc-4dcf-a103-8887b247afef",
+        "description": "가상 외부 상자 로트 표기 누락"
+      },
+      {
+        "id": "87e5fe41-d3fb-4e81-903d-be23d19a5c36",
+        "received_on": "2026-11-26",
+        "duplicate_of": null,
+        "description": "가상 외부 상자 로트 표기 누락"
+      }
+    ]
+  },
+  "capas": [
+    {
+      "id": "ad7ebdc7-f3c7-44ce-9097-eba73a77b678",
+      "product_id": "IVD-COVID-DEMO",
+      "market": "KR",
+      "problem_type": "missing_lot_label",
+      "title": "가상 CAPA",
+      "owner": "담당자",
+      "due_date": "2026-12-25",
+      "status": "closed",
+      "closed_review": {
+        "reviewer": "QA",
+        "confirmed": true,
+        "reason": "재조치 후 합성 관찰 기간 기준 충족",
+        "closed_at": "2026-11-25T05:17:24.590259+00:00"
+      },
+      "complaint_ids": [
+        "38e68991-04cc-4dcf-a103-8887b247afef"
+      ],
+      "recalls": [],
+      "actions": [
+        {
+          "id": "62fe7664-1757-465f-83d3-eb6057bd1942",
+          "kind": "corrective",
+          "description": "가상 포장 확인",
+          "owner": "담당자",
+          "due_date": "2026-12-25",
+          "mandatory": true,
+          "trigger_evaluation_id": null,
+          "execution": {
+            "reviewer": "QA",
+            "evidence_ids": [
+              "40a34fd7-769c-4bef-9111-1d92c04cd7a5"
+            ],
+            "note": "가상 실행 확인",
+            "completed_at": "2026-11-25T05:17:24.426625+00:00",
+            "plan_id": "7e2b3a97-d1f4-40c7-9971-3a80ba38a0dd"
+          }
+        },
+        {
+          "id": "a72e06ef-f9cc-4651-b98f-b8adf8a6497f",
+          "kind": "rework",
+          "description": "효과성 기준 미달에 따른 재조치 및 새 관찰 계획 필요",
+          "owner": "담당자",
+          "due_date": "2026-12-25",
+          "mandatory": true,
+          "trigger_evaluation_id": "6459d897-8c70-4e82-9415-bc9559155936",
+          "execution": {
+            "reviewer": "QA",
+            "evidence_ids": [
+              "40a34fd7-769c-4bef-9111-1d92c04cd7a5"
+            ],
+            "note": "가상 실행 확인",
+            "completed_at": "2026-11-25T05:17:24.519559+00:00",
+            "plan_id": "adc0762b-2eaa-4c0c-8cdc-f1a6e59c74f0"
+          }
+        }
+      ],
+      "plans": [
+        {
+          "id": "7e2b3a97-d1f4-40c7-9971-3a80ba38a0dd",
+          "version": 1,
+          "definition": {
+            "metric": "same_type_incidents_per_1000",
+            "before_start": "2026-11-15",
+            "before_end": "2026-11-24",
+            "after_start": "2026-11-25",
+            "after_end": "2026-12-05",
+            "before_lot_numbers": [
+              "LOT-35bcbe44"
+            ],
+            "after_lot_numbers": [
+              "LOT-35bcbe44"
+            ],
+            "data_source": "가상 제품 · 검토용 예시 합성 원장",
+            "max_after_rate": 0.5
+          },
+          "covered_action_ids": [
+            "62fe7664-1757-465f-83d3-eb6057bd1942"
+          ],
+          "registered_by": "QA",
+          "created_at": "2026-11-25T05:17:24.418006+00:00"
+        },
+        {
+          "id": "adc0762b-2eaa-4c0c-8cdc-f1a6e59c74f0",
+          "version": 2,
+          "definition": {
+            "metric": "same_type_incidents_per_1000",
+            "before_start": "2026-11-15",
+            "before_end": "2026-11-24",
+            "after_start": "2026-12-06",
+            "after_end": "2026-12-16",
+            "before_lot_numbers": [
+              "LOT-35bcbe44"
+            ],
+            "after_lot_numbers": [
+              "LOT-35bcbe44"
+            ],
+            "data_source": "가상 제품 · 검토용 예시 합성 원장",
+            "max_after_rate": 0.5
+          },
+          "covered_action_ids": [
+            "a72e06ef-f9cc-4651-b98f-b8adf8a6497f"
+          ],
+          "registered_by": "QA",
+          "created_at": "2026-11-25T05:17:24.510123+00:00"
+        }
+      ],
+      "distributions": [
+        {
+          "id": "8a2c874d-888b-460a-92a3-8990924b8116",
+          "lot_ids": [
+            "cc20ba4a-c3a3-41b1-b0cd-6e825ccabe9f"
+          ],
+          "period_start": "2026-11-15",
+          "period_end": "2026-11-24",
+          "quantity": 1000,
+          "source": "합성 유통 원장",
+          "evidence_ids": [
+            "40a34fd7-769c-4bef-9111-1d92c04cd7a5"
+          ]
+        },
+        {
+          "id": "1a48d17e-d4d9-4518-99c8-d2d956964807",
+          "lot_ids": [
+            "cc20ba4a-c3a3-41b1-b0cd-6e825ccabe9f"
+          ],
+          "period_start": "2026-11-25",
+          "period_end": "2026-12-05",
+          "quantity": 1000,
+          "source": "합성 유통 원장",
+          "evidence_ids": [
+            "40a34fd7-769c-4bef-9111-1d92c04cd7a5"
+          ]
+        },
+        {
+          "id": "2d4cfef9-9aa1-46eb-811b-9549c99bd5f5",
+          "lot_ids": [
+            "cc20ba4a-c3a3-41b1-b0cd-6e825ccabe9f"
+          ],
+          "period_start": "2026-11-15",
+          "period_end": "2026-11-24",
+          "quantity": 1000,
+          "source": "합성 유통 원장",
+          "evidence_ids": [
+            "40a34fd7-769c-4bef-9111-1d92c04cd7a5"
+          ]
+        },
+        {
+          "id": "001f4a64-f637-4db7-bc17-ae1db70c3430",
+          "lot_ids": [
+            "cc20ba4a-c3a3-41b1-b0cd-6e825ccabe9f"
+          ],
+          "period_start": "2026-12-06",
+          "period_end": "2026-12-16",
+          "quantity": 1000,
+          "source": "합성 유통 원장",
+          "evidence_ids": [
+            "40a34fd7-769c-4bef-9111-1d92c04cd7a5"
+          ]
+        }
+      ],
+      "evaluations": [
+        {
+          "id": "6459d897-8c70-4e82-9415-bc9559155936",
+          "plan_id": "7e2b3a97-d1f4-40c7-9971-3a80ba38a0dd",
+          "status": "failed",
+          "snapshot": {
+            "metric": "유통 1,000개당 동일 유형 사건 수",
+            "status": "failed",
+            "status_label": "기준 미달",
+            "plan": {
+              "id": "7e2b3a97-d1f4-40c7-9971-3a80ba38a0dd",
+              "version": 1,
+              "definition": {
+                "metric": "same_type_incidents_per_1000",
+                "before_start": "2026-11-15",
+                "before_end": "2026-11-24",
+                "after_start": "2026-11-25",
+                "after_end": "2026-12-05",
+                "before_lot_numbers": [
+                  "LOT-35bcbe44"
+                ],
+                "after_lot_numbers": [
+                  "LOT-35bcbe44"
+                ],
+                "data_source": "가상 제품 · 검토용 예시 합성 원장",
+                "max_after_rate": 0.5
+              },
+              "registered_by": "QA",
+              "registered_at": "2026-11-25T05:17:24.418006+00:00",
+              "covered_action_ids": [
+                "62fe7664-1757-465f-83d3-eb6057bd1942"
+              ]
+            },
+            "cohorts": {
+              "before": {
+                "raw_receipts": 2,
+                "incidents": 1,
+                "incident_ids": [
+                  "38e68991-04cc-4dcf-a103-8887b247afef"
+                ],
+                "receipt_ids": [
+                  "38e68991-04cc-4dcf-a103-8887b247afef",
+                  "07c30c2f-55c2-4499-9276-13a0122bb51a"
+                ],
+                "unconfirmed_lot_ids": [],
+                "lot_numbers": [
+                  "LOT-35bcbe44"
+                ],
+                "period_start": "2026-11-15",
+                "period_end": "2026-11-24",
+                "quantity": 1000,
+                "rate_per_1000": 1.0,
+                "distribution": {
+                  "id": "8a2c874d-888b-460a-92a3-8990924b8116",
+                  "source": "합성 유통 원장",
+                  "evidence_ids": [
+                    "40a34fd7-769c-4bef-9111-1d92c04cd7a5"
+                  ],
+                  "registered_by": "QA",
+                  "registered_at": "2026-11-25T05:17:24.455557+00:00"
+                }
+              },
+              "after": {
+                "raw_receipts": 1,
+                "incidents": 1,
+                "incident_ids": [
+                  "87e5fe41-d3fb-4e81-903d-be23d19a5c36"
+                ],
+                "receipt_ids": [
+                  "87e5fe41-d3fb-4e81-903d-be23d19a5c36"
+                ],
+                "unconfirmed_lot_ids": [],
+                "lot_numbers": [
+                  "LOT-35bcbe44"
+                ],
+                "period_start": "2026-11-25",
+                "period_end": "2026-12-05",
+                "quantity": 1000,
+                "rate_per_1000": 1.0,
+                "distribution": {
+                  "id": "1a48d17e-d4d9-4518-99c8-d2d956964807",
+                  "source": "합성 유통 원장",
+                  "evidence_ids": [
+                    "40a34fd7-769c-4bef-9111-1d92c04cd7a5"
+                  ],
+                  "registered_by": "QA",
+                  "registered_at": "2026-11-25T05:17:24.463844+00:00"
+                }
+              }
+            },
+            "action_execution_snapshot": [
+              {
+                "id": "62fe7664-1757-465f-83d3-eb6057bd1942",
+                "mandatory": true,
+                "execution": {
+                  "reviewer": "QA",
+                  "evidence_ids": [
+                    "40a34fd7-769c-4bef-9111-1d92c04cd7a5"
+                  ],
+                  "note": "가상 실행 확인",
+                  "completed_at": "2026-11-25T05:17:24.426625+00:00",
+                  "plan_id": "7e2b3a97-d1f4-40c7-9971-3a80ba38a0dd"
+                }
+              }
+            ],
+            "result_evidence_ids": [
+              "40a34fd7-769c-4bef-9111-1d92c04cd7a5"
+            ],
+            "waiting_reasons": [],
+            "as_of": "2026-12-05",
+            "synthetic": true,
+            "reviewer": "QA",
+            "evaluated_at": "2026-11-25T05:17:24.485894+00:00"
+          },
+          "created_at": "2026-11-25T05:17:24.485894+00:00"
+        },
+        {
+          "id": "9833d056-671a-4d8e-9a45-2a2e9fa53b75",
+          "plan_id": "adc0762b-2eaa-4c0c-8cdc-f1a6e59c74f0",
+          "status": "passed",
+          "snapshot": {
+            "metric": "유통 1,000개당 동일 유형 사건 수",
+            "status": "passed",
+            "status_label": "통과",
+            "plan": {
+              "id": "adc0762b-2eaa-4c0c-8cdc-f1a6e59c74f0",
+              "version": 2,
+              "definition": {
+                "metric": "same_type_incidents_per_1000",
+                "before_start": "2026-11-15",
+                "before_end": "2026-11-24",
+                "after_start": "2026-12-06",
+                "after_end": "2026-12-16",
+                "before_lot_numbers": [
+                  "LOT-35bcbe44"
+                ],
+                "after_lot_numbers": [
+                  "LOT-35bcbe44"
+                ],
+                "data_source": "가상 제품 · 검토용 예시 합성 원장",
+                "max_after_rate": 0.5
+              },
+              "registered_by": "QA",
+              "registered_at": "2026-11-25T05:17:24.510123+00:00",
+              "covered_action_ids": [
+                "a72e06ef-f9cc-4651-b98f-b8adf8a6497f"
+              ]
+            },
+            "cohorts": {
+              "before": {
+                "raw_receipts": 2,
+                "incidents": 1,
+                "incident_ids": [
+                  "38e68991-04cc-4dcf-a103-8887b247afef"
+                ],
+                "receipt_ids": [
+                  "38e68991-04cc-4dcf-a103-8887b247afef",
+                  "07c30c2f-55c2-4499-9276-13a0122bb51a"
+                ],
+                "unconfirmed_lot_ids": [],
+                "lot_numbers": [
+                  "LOT-35bcbe44"
+                ],
+                "period_start": "2026-11-15",
+                "period_end": "2026-11-24",
+                "quantity": 1000,
+                "rate_per_1000": 1.0,
+                "distribution": {
+                  "id": "2d4cfef9-9aa1-46eb-811b-9549c99bd5f5",
+                  "source": "합성 유통 원장",
+                  "evidence_ids": [
+                    "40a34fd7-769c-4bef-9111-1d92c04cd7a5"
+                  ],
+                  "registered_by": "QA",
+                  "registered_at": "2026-11-25T05:17:24.542961+00:00"
+                }
+              },
+              "after": {
+                "raw_receipts": 0,
+                "incidents": 0,
+                "incident_ids": [],
+                "receipt_ids": [],
+                "unconfirmed_lot_ids": [],
+                "lot_numbers": [
+                  "LOT-35bcbe44"
+                ],
+                "period_start": "2026-12-06",
+                "period_end": "2026-12-16",
+                "quantity": 1000,
+                "rate_per_1000": 0.0,
+                "distribution": {
+                  "id": "001f4a64-f637-4db7-bc17-ae1db70c3430",
+                  "source": "합성 유통 원장",
+                  "evidence_ids": [
+                    "40a34fd7-769c-4bef-9111-1d92c04cd7a5"
+                  ],
+                  "registered_by": "QA",
+                  "registered_at": "2026-11-25T05:17:24.553825+00:00"
+                }
+              }
+            },
+            "action_execution_snapshot": [
+              {
+                "id": "62fe7664-1757-465f-83d3-eb6057bd1942",
+                "mandatory": true,
+                "execution": {
+                  "reviewer": "QA",
+                  "evidence_ids": [
+                    "40a34fd7-769c-4bef-9111-1d92c04cd7a5"
+                  ],
+                  "note": "가상 실행 확인",
+                  "completed_at": "2026-11-25T05:17:24.426625+00:00",
+                  "plan_id": "7e2b3a97-d1f4-40c7-9971-3a80ba38a0dd"
+                }
+              },
+              {
+                "id": "a72e06ef-f9cc-4651-b98f-b8adf8a6497f",
+                "mandatory": true,
+                "execution": {
+                  "reviewer": "QA",
+                  "evidence_ids": [
+                    "40a34fd7-769c-4bef-9111-1d92c04cd7a5"
+                  ],
+                  "note": "가상 실행 확인",
+                  "completed_at": "2026-11-25T05:17:24.519559+00:00",
+                  "plan_id": "adc0762b-2eaa-4c0c-8cdc-f1a6e59c74f0"
+                }
+              }
+            ],
+            "result_evidence_ids": [
+              "40a34fd7-769c-4bef-9111-1d92c04cd7a5"
+            ],
+            "waiting_reasons": [],
+            "as_of": "2026-12-16",
+            "synthetic": true,
+            "reviewer": "QA",
+            "evaluated_at": "2026-11-25T05:17:24.565443+00:00"
+          },
+          "created_at": "2026-11-25T05:17:24.565443+00:00"
+        }
+      ],
+      "changes": [],
+      "blockers": [],
+      "history": [
+        {
+          "id": 10,
+          "actor": "QA",
+          "action": "created",
+          "payload": {
+            "complaint_id": "38e68991-04cc-4dcf-a103-8887b247afef",
+            "reviewer": "QA",
+            "title": "가상 CAPA",
+            "owner": "담당자",
+            "due_date": "2026-12-25"
+          },
+          "created_at": "2026-11-25T05:17:24.384358+00:00"
+        },
+        {
+          "id": 11,
+          "actor": "QA",
+          "action": "action_created",
+          "payload": {
+            "reviewer": "QA",
+            "kind": "corrective",
+            "description": "가상 포장 확인",
+            "owner": "담당자",
+            "due_date": "2026-12-25",
+            "mandatory": true
+          },
+          "created_at": "2026-11-25T05:17:24.400874+00:00"
+        },
+        {
+          "id": 12,
+          "actor": "QA",
+          "action": "action_completed",
+          "payload": {
+            "action_id": "62fe7664-1757-465f-83d3-eb6057bd1942",
+            "reviewer": "QA",
+            "evidence_ids": [
+              "40a34fd7-769c-4bef-9111-1d92c04cd7a5"
+            ],
+            "note": "가상 실행 확인",
+            "completed_at": "2026-11-25T05:17:24.426625+00:00",
+            "plan_id": "7e2b3a97-d1f4-40c7-9971-3a80ba38a0dd"
+          },
+          "created_at": "2026-11-25T05:17:24.426625+00:00"
+        },
+        {
+          "id": 13,
+          "actor": "QA",
+          "action": "effectiveness_evaluated",
+          "payload": {
+            "id": "6459d897-8c70-4e82-9415-bc9559155936",
+            "plan_id": "7e2b3a97-d1f4-40c7-9971-3a80ba38a0dd",
+            "status": "failed"
+          },
+          "created_at": "2026-11-25T05:17:24.485894+00:00"
+        },
+        {
+          "id": 14,
+          "actor": "QA",
+          "action": "action_completed",
+          "payload": {
+            "action_id": "a72e06ef-f9cc-4651-b98f-b8adf8a6497f",
+            "reviewer": "QA",
+            "evidence_ids": [
+              "40a34fd7-769c-4bef-9111-1d92c04cd7a5"
+            ],
+            "note": "가상 실행 확인",
+            "completed_at": "2026-11-25T05:17:24.519559+00:00",
+            "plan_id": "adc0762b-2eaa-4c0c-8cdc-f1a6e59c74f0"
+          },
+          "created_at": "2026-11-25T05:17:24.519559+00:00"
+        },
+        {
+          "id": 15,
+          "actor": "QA",
+          "action": "effectiveness_evaluated",
+          "payload": {
+            "id": "9833d056-671a-4d8e-9a45-2a2e9fa53b75",
+            "plan_id": "adc0762b-2eaa-4c0c-8cdc-f1a6e59c74f0",
+            "status": "passed"
+          },
+          "created_at": "2026-11-25T05:17:24.565443+00:00"
+        },
+        {
+          "id": 16,
+          "actor": "QA",
+          "action": "closed",
+          "payload": {
+            "reviewer": "QA",
+            "confirmed": true,
+            "reason": "재조치 후 합성 관찰 기간 기준 충족",
+            "closed_at": "2026-11-25T05:17:24.590259+00:00"
+          },
+          "created_at": "2026-11-25T05:17:24.590259+00:00"
+        }
+      ]
+    }
+  ],
+  "recalls": [],
+  "history": [
+    {
+      "id": 4,
+      "actor": "QA",
+      "action": "received",
+      "payload": {
+        "reviewer": "QA",
+        "received_on": "2026-11-23",
+        "product_id": "IVD-COVID-DEMO",
+        "market": "KR",
+        "lot_number": "LOT-35bcbe44",
+        "problem_type": "missing_lot_label",
+        "description": "가상 외부 상자 로트 표기 누락",
+        "observed_facts": "합성 사진 메타데이터",
+        "evidence_ids": [],
+        "owner": "조사자",
+        "due_date": "2026-12-25",
+        "synthetic": true
+      },
+      "created_at": "2026-11-25T05:17:24.338329+00:00"
+    }
+  ],
+  "exported_at": "2026-11-25T05:17:24.615738+00:00"
+}

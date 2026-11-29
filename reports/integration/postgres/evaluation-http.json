@@ -1,0 +1,13 @@
+{
+  "run_id": "43f1847d-a809-458e-a3d7-cc43773d23b2",
+  "http_accepted": 202,
+  "status": "succeeded",
+  "idempotency_reused": true,
+  "baseline_accuracy": 0.6,
+  "candidate_accuracy": 0.85,
+  "refund_recall_baseline": 1.0,
+  "refund_recall_candidate": 0.6,
+  "system_recommendation": "hold",
+  "review_recorded": true,
+  "queue_mode": "thread (local development, not RQ)"
+}

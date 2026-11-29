@@ -1,0 +1,32 @@
+{
+  "before_id": "1a8a138b-3cf4-4b61-a414-ee94feddd703",
+  "after_id": "4921021a-7ca5-476a-ac9e-89e6d1324aa9",
+  "added": [
+    "document_review:58",
+    "document_review:59",
+    "document_review:60"
+  ],
+  "removed": [],
+  "changed": [
+    "supplement:29afd441-2db8-4939-b431-6ba3d9ebef10"
+  ],
+  "unresolved_before": [
+    {
+      "id": "29afd441-2db8-4939-b431-6ba3d9ebef10",
+      "kind": "supplement",
+      "market": "KR",
+      "reason": "시장별 보고 판단 근거 자료 보완",
+      "owner": "가상 규제 담당자",
+      "due_date": "2026-12-02"
+    },
+    {
+      "id": "c3cfb0eb-7442-4ec5-9a57-7c1a740cc1a6",
+      "kind": "question",
+      "reason": "감사 질문 답변 미등록",
+      "owner": "가상 규제 담당자",
+      "due_date": "2026-12-02"
+    }
+  ],
+  "unresolved_after": [],
+  "audit_entries_changed": true
+}

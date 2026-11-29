@@ -1,0 +1,82 @@
+{
+  "watermark": "가상 제품 · 검토용 예시",
+  "hiv": {
+    "query": {
+      "product_id": "IVD-HIV-DEMO",
+      "market": "EU",
+      "problem_type": "outdated_ifu",
+      "lot_ids": [
+        "30b28508-e412-477d-9a89-bbba6b8f8008",
+        "25d25537-d209-4a15-9b6c-d3995d8b997e"
+      ],
+      "complaint_start": "2026-11-25",
+      "complaint_end": "2026-11-25",
+      "shipment_start": "2026-11-25",
+      "shipment_end": "2026-11-25",
+      "min_shipments": 100,
+      "min_incidents": 1
+    },
+    "raw_receipts": 7,
+    "incidents": 6,
+    "quantity": 1000,
+    "rate": 6,
+    "repeat_lots": 2,
+    "signal_ids": [
+      "9301f572-d7ba-49ac-a587-54faf84ec05d",
+      "f97e0eee-1007-41f9-a0ea-284f4287227a"
+    ],
+    "capa_id": "e26d3f59-28e1-4376-9c1b-db6650efdedd",
+    "report": {
+      "id": "eb24b155-1adb-44c7-9e6e-f20d85b816c3",
+      "version": 1,
+      "json_url": "/ivd/trend-reports/eb24b155-1adb-44c7-9e6e-f20d85b816c3?format=json",
+      "markdown_url": "/ivd/trend-reports/eb24b155-1adb-44c7-9e6e-f20d85b816c3?format=markdown"
+    },
+    "same_signal_reused": true
+  },
+  "covid": {
+    "query": {
+      "product_id": "IVD-COVID-DEMO",
+      "market": "KR",
+      "problem_type": "missing_lot_label",
+      "lot_ids": [
+        "7dd8b319-a656-4e62-a8ee-fa4132027c33"
+      ],
+      "complaint_start": "2026-11-25",
+      "complaint_end": "2026-11-25",
+      "shipment_start": "2026-11-25",
+      "shipment_end": "2026-11-25",
+      "min_shipments": 100,
+      "min_incidents": 1
+    },
+    "before": {
+      "rate": null,
+      "quantity": null,
+      "incidents": 1
+    },
+    "after_correction": {
+      "rate": 1,
+      "quantity": 1000,
+      "incidents": 1
+    },
+    "after_reclassification": {
+      "rate": 2,
+      "quantity": 1000,
+      "incidents": 2
+    },
+    "unconfirmed_complaint_id": "2f168ca8-64bc-4e16-bfac-668ea52da3f0",
+    "frozen_before": {
+      "id": "bfce4687-812e-4ce1-b789-81f47c4269b4",
+      "version": 1,
+      "json_url": "/ivd/trend-reports/bfce4687-812e-4ce1-b789-81f47c4269b4?format=json",
+      "markdown_url": "/ivd/trend-reports/bfce4687-812e-4ce1-b789-81f47c4269b4?format=markdown"
+    },
+    "frozen_after": {
+      "id": "eae2ce14-c73e-4344-9c58-96fb9ae5e954",
+      "version": 2,
+      "json_url": "/ivd/trend-reports/eae2ce14-c73e-4344-9c58-96fb9ae5e954?format=json",
+      "markdown_url": "/ivd/trend-reports/eae2ce14-c73e-4344-9c58-96fb9ae5e954?format=markdown"
+    },
+    "old_reports_preserved": true
+  }
+}

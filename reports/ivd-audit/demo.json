@@ -1,0 +1,62 @@
+{
+  "watermark": "가상 제품 · 검토용 예시",
+  "external_transmissions": 0,
+  "hiv": {
+    "audit_id": "df935ec7-f240-4d42-be5a-077ed66f8971",
+    "package_id": "d4c8946d-43ee-437f-a086-0b4d59920d0d",
+    "linked_kinds": [
+      "capa",
+      "capa_action",
+      "capa_review",
+      "change",
+      "change_market",
+      "change_review",
+      "complaint",
+      "complaint_review",
+      "document",
+      "document_package",
+      "document_review",
+      "effectiveness",
+      "effectiveness_plan",
+      "evidence",
+      "internal_report",
+      "lot",
+      "market_reporting",
+      "product_revision",
+      "recall",
+      "recall_revision",
+      "reporting_review",
+      "requirement",
+      "supplement"
+    ],
+    "old_lot_package_ids": [
+      "e0ae977c-f50b-4f36-a2d3-015305abac5f"
+    ],
+    "final_package_ids": [
+      "a3906c34-f197-4f86-ad9e-eaf3a9f61e69"
+    ]
+  },
+  "covid": {
+    "audit_id": "3a13d3fb-edd4-46e6-ba7a-295baa4f41b6",
+    "before_package_id": "1a8a138b-3cf4-4b61-a414-ee94feddd703",
+    "after_package_id": "4921021a-7ca5-476a-ac9e-89e6d1324aa9",
+    "supplement_id": "29afd441-2db8-4939-b431-6ba3d9ebef10",
+    "new_evidence_id": "95407b7a-734a-46e1-ad1b-89fcb3a9ec1d",
+    "old_package_preserved": true,
+    "frozen_zip_preserved": true,
+    "unresolved_before": 2,
+    "unresolved_after": 0,
+    "market_exports": {
+      "KR": {
+        "audit_id": "51d6269f-cbe7-4176-b327-5155cc731311",
+        "package_id": "dd759336-41db-43f4-9428-8c51b1694593",
+        "reporting_case_id": "7208fa20-3219-4f79-a23d-ad4c7092aba5"
+      },
+      "EU": {
+        "audit_id": "63ce3782-64d6-4c07-ba57-4998095e0d34",
+        "package_id": "c8dec5e8-44d9-4400-aeae-9a22415a28b6",
+        "reporting_case_id": "f1a57c4c-ff79-4e26-8997-d3d66c798218"
+      }
+    }
+  }
+}

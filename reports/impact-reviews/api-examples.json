@@ -1,0 +1,108 @@
+{
+  "create_change": {
+    "path": "/ivd/changes",
+    "request": {
+      "product_id": "IVD-HIV-DEMO",
+      "base_revision_id": "e348a0a1-28f1-4cdd-a91c-b5e52a6e73af",
+      "baseline_packages": {
+        "EU": "a3906c34-f197-4f86-ad9e-eaf3a9f61e69",
+        "KR": "3a9a8418-2e57-4dee-9d0e-362283321f83"
+      },
+      "document_replacements": {
+        "EU": {
+          "1aa5c0de-2477-471f-b420-46d51a140744": "5aaa0e3c-f490-4dfb-9b14-a66aa552214c"
+        },
+        "KR": {
+          "1aa5c0de-2477-471f-b420-46d51a140744": "5aaa0e3c-f490-4dfb-9b14-a66aa552214c"
+        }
+      },
+      "reason": "사용설명서 문구 개정의 배포·로트 영향 검토",
+      "requester": "가상 RA 요청자"
+    },
+    "response": {
+      "id": "4a079972-ede1-4836-a363-98c1da677e63",
+      "document_changes": [
+        {
+          "field": "ifu_document",
+          "market": "EU",
+          "before": "1aa5c0de-2477-471f-b420-46d51a140744",
+          "after": "5aaa0e3c-f490-4dfb-9b14-a66aa552214c"
+        },
+        {
+          "field": "ifu_document",
+          "market": "KR",
+          "before": "1aa5c0de-2477-471f-b420-46d51a140744",
+          "after": "5aaa0e3c-f490-4dfb-9b14-a66aa552214c"
+        }
+      ]
+    }
+  },
+  "draft_validation": {
+    "path": "/ivd/impact-reviews/af2ec9eb-3b2d-4024-96ef-085c095e8107/drafts",
+    "request": {
+      "reviewer": "가상 RA 검토자",
+      "provider": "mock",
+      "mock_invalid_evidence": true
+    },
+    "response": {
+      "id": "32b9e87b-7af8-4f50-a520-76945ce36c2e",
+      "status": "invalid",
+      "items": [],
+      "errors": [
+        {
+          "item_index": 0,
+          "field": "evidence_ids",
+          "code": "evidence_out_of_scope",
+          "id": "MOCK-NOT-IN-SCOPE"
+        }
+      ],
+      "schema_pass": true,
+      "schema_valid_items": 1,
+      "total_items": 1,
+      "invalid_evidence_count": 1,
+      "predicted_document_ids": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ],
+      "content_review": "미검증 · 검토자 대조 필요",
+      "raw": {
+        "items": [
+          {
+            "document_revision_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+            "reason": "연결된 배포·로트 적용의 문서 버전을 검토할 필요가 있습니다.",
+            "evidence_ids": [
+              "MOCK-NOT-IN-SCOPE"
+            ],
+            "missing_information": []
+          }
+        ]
+      },
+      "method": "mock",
+      "ai_used": false,
+      "mock": true,
+      "prompt_version": "impact-draft-v1",
+      "model_id": null,
+      "content_validated": false,
+      "needs_review": false
+    }
+  },
+  "manual_decision": {
+    "path": "/ivd/impact-reviews/af2ec9eb-3b2d-4024-96ef-085c095e8107/decisions",
+    "request": {
+      "reviewer": "가상 RA 검토자",
+      "expected_token": "b165517ddbbe94ca45786ec7d71aa56ce698736666fb0491993e9c10f9f64409",
+      "candidate_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+      "choice": "revise",
+      "reason": "인용 문서 원문과 배포·로트 기록을 대조했습니다. 가상 개정본의 적용 범위를 추가 확인합니다.",
+      "evidence_ids": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ]
+    }
+  },
+  "stale_conflict": {
+    "detail": {
+      "message": "기준 개정본·규칙·근거가 변경되었습니다. 새 검토 버전을 생성하세요",
+      "review_id": "af2ec9eb-3b2d-4024-96ef-085c095e8107",
+      "needs_review": true
+    }
+  }
+}

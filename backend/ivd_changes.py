@@ -34,6 +34,8 @@ class RuleInput(ivd.Strict):
 @router.post('/change-rules',status_code=201)
 def register_rule(body:RuleInput):
     with Session() as s:
+        from .ivd_impact_reviews import guard
+        guard(s)
         old=s.scalar(select(ImpactRule).where(ImpactRule.field==body.field,ImpactRule.market==body.market,ImpactRule.section==body.section,ImpactRule.version==body.version))
         if old:
             if old.reason!=body.reason:raise HTTPException(409,'연결 규칙 버전은 불변입니다. 새 버전으로 등록하세요')
@@ -78,13 +80,14 @@ class ChangeInput(ivd.Strict):
     base_revision_id:str
     changes:list[FieldChange]=Field(default_factory=list,max_length=30)
     evidence_replacements:dict[str,str]=Field(default_factory=dict)
+    document_replacements:dict[Literal['KR','EU'],dict[str,str]]=Field(default_factory=dict)
     baseline_packages:dict[Literal['KR','EU'],str]=Field(min_length=1,max_length=2)
     reason:str=Field(min_length=1,max_length=3000)
     requester:str=Field(min_length=1,max_length=100)
 
 @router.post('/changes',status_code=201)
 def create_change(body:ChangeInput):
-    if not body.changes and not body.evidence_replacements:raise HTTPException(422,'제품 필드 변경 또는 증빙 교체가 필요합니다')
+    if not body.changes and not body.evidence_replacements and not body.document_replacements:raise HTTPException(422,'제품 필드·문서·증빙 변경이 필요합니다')
     if len({x.field for x in body.changes})!=len(body.changes):raise HTTPException(422,'같은 필드를 중복 변경할 수 없습니다')
     with Session() as s:
         product=ivd.get(s,Product,body.product_id);base=ivd.get(s,ProductRevision,body.base_revision_id)
@@ -96,7 +99,15 @@ def create_change(body:ChangeInput):
         for old_id,new_id in body.evidence_replacements.items():
             old,new=ivd.get(s,Evidence,old_id),ivd.get(s,Evidence,new_id)
             if old.product_id!=product.id or new.product_id!=product.id or old.evidence_key!=new.evidence_key or new.revision<=old.revision:raise HTTPException(422,'같은 제품·증빙의 더 높은 개정본만 제안할 수 있습니다')
-        c=ChangeRequest(id=ivd.uid(),product_id=product.id,base_revision_id=base.id,changes=[f.model_dump() for f in body.changes],evidence_replacements=body.evidence_replacements,reason=body.reason,requester=body.requester,created_at=ivd.now());s.add(c);s.flush()
+        documents=[]
+        for market,replacements in body.document_replacements.items():
+            if market not in body.baseline_packages:raise HTTPException(422,'문서 변경 시장의 기준 패키지 필요')
+            pkg=ivd.get(s,Package,body.baseline_packages[market])
+            for old_id,new_id in replacements.items():
+                old,new=ivd.get(s,Document,old_id),ivd.get(s,Document,new_id)
+                if (old.product_id,new.product_id)!=(product.id,product.id) or old.section!=new.section or new.revision<=old.revision or not s.scalar(select(Mapping.id).where(Mapping.package_id==pkg.id,Mapping.document_id==old.id)):raise HTTPException(422,'같은 제품·섹션의 상위 문서 개정본과 해당 시장 기준 문서 필요')
+                documents.append({'field':'ifu_document' if old.section=='labeling' else 'document_revision','market':market,'before':old_id,'after':new_id})
+        c=ChangeRequest(id=ivd.uid(),product_id=product.id,base_revision_id=base.id,changes=[f.model_dump() for f in body.changes],document_changes=documents,evidence_replacements=body.evidence_replacements,reason=body.reason,requester=body.requester,created_at=ivd.now());s.add(c);s.flush()
         for market,id in body.baseline_packages.items():
             p=ivd.get(s,Package,id)
             if p.product_id!=product.id or p.market!=market or p.product_revision_id!=base.id or p.work_for_change_id:raise HTTPException(422,'기준 패키지의 제품·시장·제품 개정본 불일치')
@@ -114,7 +125,7 @@ def calculate_candidates(s,c,market):
             candidates[key]={'market':market.market,'section':m['section'] if m else None,'requirement_key':m['key'] if m else None,
                 'document':m['document'] if m else None,'evidence':m['evidence'] if m else [],'mandatory':m['mandatory'] if m else True,'manual_check':m is None,'reasons':[]}
         candidates[key]['reasons'].append(reason)
-    for field in c.changes:
+    for field in c.changes+[{'field':x['field']} for x in c.document_changes if x['market']==market.market]:
         rules=s.scalars(select(ImpactRule).where(ImpactRule.field==field['field'],ImpactRule.market==market.market).order_by(ImpactRule.version.desc(),ImpactRule.id)).all()
         latest={}
         for rule in rules:latest.setdefault(rule.section,rule)
@@ -249,7 +260,7 @@ def change_detail(s,c):
     base=ivd.get(s,ProductRevision,c.base_revision_id)
     return {'id':c.id,'product_id':c.product_id,'watermark':'가상 제품 · 검토용 예시' if base.data['fictional'] else '내부 변경 검토용',
         'status':c.status,'status_label':STATUS[c.status],'base_revision':{'id':base.id,'revision':base.revision,'data':base.data},
-        'changes':c.changes,'evidence_replacements':c.evidence_replacements,'reason':c.reason,'requester':c.requester,'created_at':c.created_at,
+        'changes':c.changes,'document_changes':c.document_changes,'evidence_replacements':c.evidence_replacements,'reason':c.reason,'requester':c.requester,'created_at':c.created_at,
         'markets':[{'id':m.id,'market':m.market,'baseline_package_id':m.baseline_package_id,'baseline_package_version':m.baseline_snapshot['version'],
             'baseline_snapshot':m.baseline_snapshot,'judgment':m.judgment,'regulatory_status':m.judgment['regulatory_status'] if m.judgment else '규제 검토 필요',
             'work_package_id':m.work_package_id,'work_requests':ivd.detail(s,ivd.get(s,Package,m.work_package_id))['requests'] if m.work_package_id else [],'final_package_id':m.final_package_id} for m in markets(s,c)],
@@ -344,6 +355,8 @@ class SummarySentence(ivd.Strict):
     evidence_ids:list[str]=Field(min_length=1,max_length=20)
 class SummaryResult(ivd.Strict):sentences:list[SummarySentence]=Field(min_length=1,max_length=20)
 def summary_provider(payload):
+    from .security import enabled
+    if enabled() and os.getenv('EXTERNAL_AI_APPROVED')!='true':raise HTTPException(403,'External AI is disabled by server policy')
     from huggingface_hub import InferenceClient
     model=os.getenv('HF_ANALYSIS_MODEL_ID') or os.getenv('HF_MODEL_ID')
     if not model or not os.getenv('HF_TOKEN'):raise HTTPException(422,'선택 AI 요약에는 HF 모델·토큰 필요. 로컬 변경/영향 목록은 키 없이 동작합니다')

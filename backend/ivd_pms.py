@@ -15,6 +15,7 @@ from . import ivd,ivd_changes
 from .specs import fingerprint
 from .ivd_models import Product,ProductRevision,Package,Evidence,ChangeRequest,ChangeMarket
 from .ivd_pms_models import Lot,Complaint,ComplaintEvent,Capa,ComplaintCapa,CapaAction,EffectivenessPlan,Distribution,Effectiveness,CapaChange,CapaEvent,PmsExport
+from .ivd_recall_models import Recall
 
 router=APIRouter(prefix='/ivd',tags=['IVD 시판 후 불만·CAPA'])
 def today():return datetime.now(ZoneInfo('Asia/Seoul')).date()
@@ -353,6 +354,7 @@ def capa_detail(s,c):
         changed.append({'id':change.id,'status':change.status,'base_revision_id':change.base_revision_id,'result':change.result})
     return {'id':c.id,'product_id':c.product_id,'market':c.market,'problem_type':c.problem_type,'title':c.title,'owner':c.owner,'due_date':c.due_date,'status':c.status,'closed_review':c.closed_review,
         'complaint_ids':list(s.scalars(select(ComplaintCapa.complaint_id).where(ComplaintCapa.capa_id==c.id))),
+        'recalls':[{'id':r.id,'status':r.status,'latest_version':r.latest_version,'closed_review':r.closed_review} for r in s.scalars(select(Recall).where(Recall.capa_id==c.id).order_by(Recall.created_at))],
         'actions':[{'id':a.id,'kind':a.kind,'description':a.description,'owner':a.owner,'due_date':a.due_date,'mandatory':a.mandatory,'trigger_evaluation_id':a.trigger_evaluation_id,'execution':a.execution} for a in actions(s,c)],
         'plans':[{'id':p.id,'version':p.version,'definition':p.definition,'covered_action_ids':p.covered_action_ids,'registered_by':p.registered_by,'created_at':p.created_at} for p in plans(s,c)],
         'distributions':[{'id':d.id,'lot_ids':d.lot_ids,'period_start':d.period_start,'period_end':d.period_end,'quantity':d.quantity,'source':d.source,'evidence_ids':d.evidence_ids} for d in s.scalars(select(Distribution).where(Distribution.capa_id==c.id).order_by(Distribution.created_at))],
@@ -367,6 +369,7 @@ def complaint_detail(s,c):
         'reporting_review':c.reporting_review or {'status':'검토 필요','deadline':None,'deadline_status':'미확정'},'duplicate_of':c.duplicate_of,'synthetic':c.synthetic,
         'related':{'raw_receipts':len(related),'distinct_incidents':len({r.duplicate_of or r.id for r in related}),'items':[{'id':r.id,'received_on':r.received_on,'duplicate_of':r.duplicate_of,'description':r.description} for r in related]},
         'capas':[capa_detail(s,ivd.get(s,Capa,id)) for id in s.scalars(select(ComplaintCapa.capa_id).where(ComplaintCapa.complaint_id==c.id))],
+        'recalls':[{'id':r.id,'status':r.status,'latest_version':r.latest_version} for r in s.scalars(select(Recall).where(Recall.complaint_id==c.id).order_by(Recall.created_at))],
         'history':[{'id':e.id,'actor':e.actor,'action':e.action,'payload':e.payload,'created_at':e.created_at} for e in s.scalars(select(ComplaintEvent).where(ComplaintEvent.complaint_id==c.id).order_by(ComplaintEvent.id))]}
 
 @router.get('/complaints/{complaint_id}')

@@ -7,3 +7,9 @@ dist/
 .venv/
 .ci-cache/
 reports/test-*/
+
+private-storage/
+reports/security/private-*/
+*.tokens.json
+
+pytest-cache-files-*/

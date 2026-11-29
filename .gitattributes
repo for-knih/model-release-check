@@ -1,0 +1,2 @@
+# Generated evidence snapshots preserve their original whitespace.
+reports/** whitespace=-blank-at-eol,-blank-at-eof

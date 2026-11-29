@@ -1,0 +1,23 @@
+{
+  "anonymous_products": 401,
+  "local-author": {
+    "authentication_status": 200,
+    "products_status": 200,
+    "product_count": 2
+  },
+  "local-qa": {
+    "authentication_status": 200,
+    "products_status": 200,
+    "product_count": 2
+  },
+  "local-auditor": {
+    "authentication_status": 200,
+    "products_status": 200,
+    "product_count": 2
+  },
+  "local-admin": {
+    "authentication_status": 200,
+    "products_status": 200,
+    "product_count": 2
+  }
+}

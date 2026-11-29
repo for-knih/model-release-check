@@ -1,0 +1,105 @@
+{
+  "audit_id": "affe1c75-f7a7-481b-9474-c76f4181b700",
+  "files": [
+    {
+      "bytes": 751,
+      "path": "copies/document-1c9f7969ef5d1454075e7570.json",
+      "sha256": "3ff400ae12137139ffe2b188eab1ee823ebd1bda06e3a32fe75364b2308ff0a9"
+    },
+    {
+      "bytes": 751,
+      "path": "copies/document-6e9757fa15ba2b4fb371ab2e.json",
+      "sha256": "0d63d02b2b4986ae1a67db6c63daf4b467c36b33d021860814454f25b438b2c0"
+    },
+    {
+      "bytes": 814,
+      "path": "copies/document-b127091629d1f3cac1a4d496.json",
+      "sha256": "d3439e06f95056f4d54128a35ec5bacfc477f39a3cb2ba94dcf247975f005733"
+    },
+    {
+      "bytes": 747,
+      "path": "copies/document-c0dcae44e53aa7d15766fdb4.json",
+      "sha256": "9f600a7fda43a33156b7616016669c55d02768d19627629f7c8ca973d8afc92c"
+    },
+    {
+      "bytes": 664,
+      "path": "copies/document-d30ac78bf4281b0704735fdc.json",
+      "sha256": "e4ca902be8aa50be42e816cfd5a6b576548ff4fcde873e4ebf75c96e205088b7"
+    },
+    {
+      "bytes": 725,
+      "path": "copies/evidence-1f27010c2c466b29d580e263.json",
+      "sha256": "604934be9b214177de44e6e7e221b4e7c59cfa17bb7c5a4e5741c84eca1abcfe"
+    },
+    {
+      "bytes": 759,
+      "path": "copies/evidence-5732fbcda7ba8b4659931944.json",
+      "sha256": "69e50cd9417cb16c4dff754f14ac2225f27ff6c41d390d7a7e87ba889af39705"
+    },
+    {
+      "bytes": 753,
+      "path": "copies/evidence-946bc27f0a4a09c59fb073ab.json",
+      "sha256": "629df77b07be58700145c42a6635de35387c5ebd8432031cea698ed2894ffb00"
+    },
+    {
+      "bytes": 729,
+      "path": "copies/evidence-a3b82abe25c50f7692cc0d4a.json",
+      "sha256": "beefb0c779f88ca7752b88aeab7bb40a0ef9fbdee52cf90177b57b29f79104a8"
+    },
+    {
+      "bytes": 723,
+      "path": "copies/evidence-bc73b63ea8487787440af711.json",
+      "sha256": "078aa3c3312b30bb4c7fe3132fe24eee1189d6facccb1bd70d9781b1f81f5f78"
+    },
+    {
+      "bytes": 740,
+      "path": "copies/evidence-d5a7cebbd8a00d95419590ae.json",
+      "sha256": "0581c64a2d26d09bff97091372522dddb9a950155c4a5ae75cea95e60c07b8cd"
+    },
+    {
+      "bytes": 3828,
+      "path": "summary.md",
+      "sha256": "9045a0921404b13c97e9f323b274a1588a6e902857cd5367895e8d5f67e92611"
+    },
+    {
+      "bytes": 196177,
+      "path": "trace.json",
+      "sha256": "84523b4499b130348228b94bb9d518b3e3a00da4add33374ed7bcc90a7169e85"
+    },
+    {
+      "bytes": 842,
+      "path": "unavailable.json",
+      "sha256": "1feb852b0d77b9a581e80e570adc0e558fa31ee9b604e7776d25b362655d4880"
+    }
+  ],
+  "note": "manifest 자체는 해시 목록에서 제외. 전자서명 아님. 원본성·규제 적합성 판단 아님.",
+  "package_id": "d105fe89-4102-4b65-9b81-13cf80818bc7",
+  "schema_version": 1,
+  "unavailable": [
+    {
+      "id": "19923c41-f9f4-49e8-aadb-dfb1379e989e",
+      "reason": "원본 파일 미등록: 등록 메타데이터 사본만 제공"
+    },
+    {
+      "id": "469b2e45-9e90-4810-acc9-ef9d1dc0b85a",
+      "reason": "원본 파일 미등록: 등록 메타데이터 사본만 제공"
+    },
+    {
+      "id": "95203ba2-2a6c-4fbe-bfff-232b52ff1a31",
+      "reason": "원본 파일 미등록: 등록 메타데이터 사본만 제공"
+    },
+    {
+      "id": "95407b7a-734a-46e1-ad1b-89fcb3a9ec1d",
+      "reason": "원본 파일 미등록: 등록 메타데이터 사본만 제공"
+    },
+    {
+      "id": "bfd47df5-a204-4b96-ad63-e0aea9094270",
+      "reason": "원본 파일 미등록: 등록 메타데이터 사본만 제공"
+    },
+    {
+      "id": "e1a39a51-f141-4e32-a141-6366eb019df6",
+      "reason": "원본 파일 미등록: 등록 메타데이터 사본만 제공"
+    }
+  ],
+  "version": 1
+}

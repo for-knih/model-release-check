@@ -1,0 +1,114 @@
+{
+  "directory": "C:\\Users\\정준하\\Documents\\Codex\\2026-11-22\\model-release-check-ai-ai-1\\outputs\\model-release-check\\reports\\qa-feedback\\demo-d2c9b11f",
+  "result": {
+    "watermark": "가상 제품 · 검토용 예시",
+    "method": "local ASGI / mock AI / enforced local synthetic accounts",
+    "human_review_status": "리뷰 미실시",
+    "external_model_calls": 0,
+    "change_id": "ce6fd868-6d99-4672-a040-0decef98d6e8",
+    "review_id": "98c1cfde-e0fd-4674-931c-04db124599d7",
+    "draft_id": "be733155-05b4-48a9-87da-44dffbd02239",
+    "feedback_id": "8ed32d7f-245a-435a-a390-91cd7002ac1d",
+    "case_id": "2136eabc-2372-4ab9-9a2e-ead725a9d967",
+    "dataset_id": "aba0af8b-bb96-4dfd-80e5-0eabcdcee029",
+    "dataset_version": 1,
+    "dataset_digest": "30b4e81249fa6da014946ada7589aa40ae90ce8ccf96609c28a310d91f985d0d",
+    "run_id": "fd170ee6-c23d-4079-bf4d-ae4a881d5bca",
+    "server_rules": {
+      "cases": [
+        {
+          "case_id": "2136eabc-2372-4ab9-9a2e-ead725a9d967",
+          "missing_impact_item_ids": [],
+          "extra_impact_item_ids": [],
+          "mode": "frozen_server_rule_output_replay",
+          "rule_versions": [
+            {
+              "id": "37a5e015-acda-434b-864c-83438821b2d2",
+              "field": "ifu_document",
+              "market": "EU",
+              "section": "labeling",
+              "version": 1,
+              "reason": "가상 내부 사용설명서 연결 규칙"
+            }
+          ]
+        }
+      ],
+      "missing_impact_item_count": 0,
+      "extra_impact_item_count": 0
+    },
+    "baseline_metrics": {
+      "case_count": 1,
+      "schema_pass_cases": 1,
+      "missing_impact_item_count": 0,
+      "extra_impact_item_count": 0,
+      "outside_evidence_count": 0,
+      "structural_pass_cases": 1
+    },
+    "candidate_metrics": {
+      "case_count": 1,
+      "schema_pass_cases": 1,
+      "missing_impact_item_count": 1,
+      "extra_impact_item_count": 0,
+      "outside_evidence_count": 0,
+      "structural_pass_cases": 0
+    },
+    "regressed_case_ids": [
+      "2136eabc-2372-4ab9-9a2e-ead725a9d967"
+    ],
+    "summary": {
+      "filters": {
+        "product_id": "IVD-HIV-DEMO",
+        "market": "EU",
+        "start": null,
+        "end": null,
+        "error_type": null
+      },
+      "overall": {
+        "reviewed_item_count": 1,
+        "modified_item_count": 1,
+        "insufficient_item_count": 0,
+        "modification_rate": 1.0,
+        "status": "집계 완료"
+      },
+      "by_error_type": [
+        {
+          "error_type": "explanation_mismatch",
+          "label": "근거와 설명 불일치",
+          "reviewed_item_count": 1,
+          "modified_item_count": 1,
+          "insufficient_item_count": 0,
+          "modification_rate": 1.0,
+          "status": "집계 완료"
+        },
+        {
+          "error_type": "missing_impact",
+          "label": "영향 항목 누락",
+          "reviewed_item_count": 1,
+          "modified_item_count": 1,
+          "insufficient_item_count": 0,
+          "modification_rate": 1.0,
+          "status": "집계 완료"
+        }
+      ],
+      "by_product_market_day": [
+        {
+          "product_id": "IVD-HIV-DEMO",
+          "market": "EU",
+          "day_utc": "2026-11-27",
+          "reviewed_item_count": 1,
+          "modified_item_count": 1,
+          "insufficient_item_count": 0,
+          "modification_rate": 1.0,
+          "status": "집계 완료"
+        }
+      ],
+      "privacy": "집계에는 원문·수정문장·검토자 등 개인식별정보를 포함하지 않습니다",
+      "timezone": "UTC",
+      "human_review_status": "리뷰 미실시 · 합성 QA 기록만 있음"
+    },
+    "frozen_dataset_preserved_after_evidence_revision": true,
+    "duplicate_feedback_reused": true,
+    "duplicate_case_reused": true,
+    "cross_market_export_denied": true
+  }
+}

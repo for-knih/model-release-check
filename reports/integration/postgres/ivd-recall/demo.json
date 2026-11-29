@@ -1,0 +1,59 @@
+{
+  "watermark": "가상 제품 · 검토용 예시",
+  "hiv": {
+    "id": "bf4a8fdc-2a23-4ae3-b9bb-153c0f033111",
+    "complaint_id": "f86c861f-9994-4b88-a6a3-d152ad8ef58d",
+    "capa_id": "e26d3f59-28e1-4376-9c1b-db6650efdedd",
+    "totals": {
+      "target": 200,
+      "physical": 150,
+      "onsite": 40,
+      "unresolved": 10,
+      "physical_rate": 0.75
+    },
+    "status": "closed",
+    "export": {
+      "id": "3e599df5-669a-48e6-88b1-87af4cd038fe",
+      "json_url": "/ivd/recall-exports/3e599df5-669a-48e6-88b1-87af4cd038fe?format=json",
+      "markdown_url": "/ivd/recall-exports/3e599df5-669a-48e6-88b1-87af4cd038fe?format=markdown"
+    },
+    "capa_effectiveness_unchanged": true,
+    "duplicate_csv_new_rows": 0,
+    "receipt_replay_same_id": true,
+    "original_target_preserved": true
+  },
+  "covid": {
+    "id": "b7da1cd2-5482-427c-bb2e-25e2e4348257",
+    "before": 100,
+    "after": 120,
+    "delta": 20,
+    "versions": [
+      1,
+      2
+    ],
+    "blockers": [
+      {
+        "id": "15356e1a-fce8-4e33-9f0c-b3cda9fb03f6",
+        "reason": "현재 개정본 실제 통보 이력 없음"
+      },
+      {
+        "id": "15356e1a-fce8-4e33-9f0c-b3cda9fb03f6",
+        "reason": "거래처 미회신"
+      },
+      {
+        "id": "cedeed1d-f199-46c3-8b8d-e8107385e1f8",
+        "reason": "미해결 40개: 예외 검토 수량·근거·결정 필요"
+      },
+      {
+        "id": "a1890b34-5ee9-43d9-b9ef-d558d0c67984",
+        "reason": "미해결 80개: 예외 검토 수량·근거·결정 필요"
+      }
+    ],
+    "closure_http": 409,
+    "export": {
+      "id": "1ec02ddf-7c0e-4f47-8cf1-623bd6a29564",
+      "json_url": "/ivd/recall-exports/1ec02ddf-7c0e-4f47-8cf1-623bd6a29564?format=json",
+      "markdown_url": "/ivd/recall-exports/1ec02ddf-7c0e-4f47-8cf1-623bd6a29564?format=markdown"
+    }
+  }
+}

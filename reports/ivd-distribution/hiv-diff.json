@@ -1,0 +1,22 @@
+{
+  "before_id": "9aedf69c-5cef-4164-9c3a-ef98c6075264",
+  "after_id": "9d4404bc-38a8-462a-b1dd-987563952e68",
+  "added": [
+    "distribution_review:0e681d5f-edb7-46e3-a713-a0f04f84d061",
+    "document_application:42d83fae-1243-478d-948c-dad536d8b26a"
+  ],
+  "removed": [],
+  "changed": [
+    "distribution_plan:efa1e97b-917d-4c80-b150-503ae77455be"
+  ],
+  "unresolved_before": [
+    {
+      "id": "distribution:efa1e97b-917d-4c80-b150-503ae77455be:4c2c6fb9-91ac-41c4-b9d9-1b03068bfdb2",
+      "kind": "document_application",
+      "reason": "버전 불일치",
+      "owner": "가상 배포 검토자"
+    }
+  ],
+  "unresolved_after": [],
+  "audit_entries_changed": false
+}

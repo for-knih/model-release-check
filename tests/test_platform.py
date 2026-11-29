@@ -1,28 +1,61 @@
 import importlib
 import json
+import os
+from uuid import uuid4
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import select, func
-from backend import db, main, evaluation, traceability, ivd, ivd_changes, ivd_pms
+from backend import db, main, evaluation, traceability, ivd, ivd_changes, ivd_pms, ivd_recall, ivd_trends, ivd_reporting, ivd_audit, ivd_distribution, ivd_shipping, ivd_holds, ivd_dispositions, ivd_partial_releases, ivd_impact_reviews
 from backend.models import DATA, LocalAdapter
 
 @pytest.fixture
 def client(monkeypatch):
+    monkeypatch.setenv('APP_ENV','test')
+    monkeypatch.setenv('SECURITY_MODE','legacy')
+    from backend import security,qa_feedback,ai_versions,shadow
     from sqlalchemy import create_engine
     from sqlalchemy.pool import StaticPool
-    engine = create_engine('sqlite://', connect_args={'check_same_thread': False}, poolclass=StaticPool)
+    from sqlalchemy.schema import CreateSchema,DropSchema
+    pg_url=os.getenv('TEST_POSTGRES_URL')
+    admin=None;schema=None
+    if pg_url:
+        schema='test_ivd_'+uuid4().hex
+        admin=create_engine(pg_url)
+        with admin.begin() as connection:connection.execute(CreateSchema(schema))
+        engine=create_engine(pg_url,connect_args={'options':'-csearch_path='+schema+' -clock_timeout=5000 -cstatement_timeout=30000'})
+    else:
+        engine = create_engine('sqlite://', connect_args={'check_same_thread': False}, poolclass=StaticPool)
     db.Base.metadata.create_all(engine)
     session = db.sessionmaker(engine, expire_on_commit=False)
     monkeypatch.setattr(main, 'Session', session)
+    monkeypatch.setattr(security, 'Session', session)
+    monkeypatch.setattr(qa_feedback, 'Session', session)
+    monkeypatch.setattr(ai_versions, 'Session', session)
+    monkeypatch.setattr(shadow, 'Session', session)
     monkeypatch.setattr(evaluation, 'Session', session)
     monkeypatch.setattr(traceability, 'Session', session)
     monkeypatch.setattr(ivd, 'Session', session)
     monkeypatch.setattr(ivd_changes, 'Session', session)
     monkeypatch.setattr(ivd_pms, 'Session', session)
+    monkeypatch.setattr(ivd_recall, 'Session', session)
+    monkeypatch.setattr(ivd_trends, 'Session', session)
+    monkeypatch.setattr(ivd_reporting, 'Session', session)
+    monkeypatch.setattr(ivd_audit, 'Session', session)
+    monkeypatch.setattr(ivd_distribution, 'Session', session)
+    monkeypatch.setattr(ivd_shipping, 'Session', session)
+    monkeypatch.setattr(ivd_holds, 'Session', session)
+    monkeypatch.setattr(ivd_dispositions, 'Session', session)
+    monkeypatch.setattr(ivd_partial_releases, 'Session', session)
+    monkeypatch.setattr(ivd_impact_reviews, 'Session', session)
     monkeypatch.setattr(main, 'dispatch', lambda _: None)
-    with TestClient(main.app) as c:
-        yield c, session
-    engine.dispose()
+    try:
+        with TestClient(main.app) as c:
+            yield c, session
+    finally:
+        engine.dispose()
+        if admin:
+            with admin.begin() as connection:connection.execute(DropSchema(schema,cascade=True))
+            admin.dispose()
 
 def request(c, **kwargs):
     ds=c.post('/datasets/sample').json()['id']

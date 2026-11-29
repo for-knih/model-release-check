@@ -129,6 +129,7 @@ class ChangeRequest(Base):
     base_revision_id:Mapped[str]=mapped_column(ForeignKey('ivd_product_revisions.id'))
     changes:Mapped[list]=mapped_column(JSON)
     evidence_replacements:Mapped[dict]=mapped_column(JSON)
+    document_changes:Mapped[list]=mapped_column(JSON,default=list,server_default='[]')
     reason:Mapped[str]
     requester:Mapped[str]
     status:Mapped[str]=mapped_column(default='draft')

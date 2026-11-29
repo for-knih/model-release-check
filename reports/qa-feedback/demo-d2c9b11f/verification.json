@@ -1,0 +1,10 @@
+{
+  "execution_id_and_dataset_match": true,
+  "current_evaluator_hash_matches": true,
+  "reference_revisions_match_saved_rows": true,
+  "regression_case_arithmetic_matches": true,
+  "sql_distinct_counts_match": true,
+  "summary_contains_no_raw_draft_or_reviewer": true,
+  "human_review_status": "리뷰 미실시",
+  "external_model_calls": 0
+}

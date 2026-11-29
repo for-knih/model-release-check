@@ -1,0 +1,3 @@
+﻿product_id,lot_number,customer,market,shipped_on,quantity,slip_no,line_no
+IVD-COVID-DEMO,LOT-286ceb3b,가상 covid 거래처 1,KR,2026-11-25,60,covid-8ccc2842,1
+IVD-COVID-DEMO,LOT-286ceb3b,가상 covid 거래처 2,KR,2026-11-25,40,covid-8ccc2842,2

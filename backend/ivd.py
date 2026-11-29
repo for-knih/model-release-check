@@ -10,7 +10,7 @@ from uuid import uuid4
 from fastapi import APIRouter,HTTPException
 from fastapi.responses import Response
 from pydantic import BaseModel,Field,ConfigDict,model_validator
-from sqlalchemy import select,func,delete
+from sqlalchemy import select,func,delete,update
 from sqlalchemy.exc import IntegrityError
 from .db import Session
 from .ivd_models import Product,Document,Evidence,Package,Mapping,EvidenceLink,Supplement,Event,Export,ProductRevision
@@ -27,6 +27,8 @@ def rows(s,cls,package_id):return s.scalars(select(cls).where(cls.package_id==pa
 def get(s,cls,id):
     value=s.get(cls,id)
     if not value:raise HTTPException(404,f'{cls.__name__} 없음')
+    from .security import principal,object_scope
+    if principal.get():object_scope(s,principal.get(),value)
     return value
 def editable(s,id):
     p=get(s,Package,id)
@@ -98,6 +100,7 @@ class EvidenceInput(Strict):
 def register_evidence(product_id:str,body:EvidenceInput):
     with Session() as s:
         get(s,Product,product_id)
+        s.execute(update(Product).where(Product.id==product_id).values(current_revision=Product.current_revision))
         previous=get(s,Evidence,body.previous_id) if body.previous_id else None
         latest=s.scalar(select(Evidence).where(Evidence.product_id==product_id,Evidence.evidence_key==body.key).order_by(Evidence.revision.desc()))
         if previous and (previous.product_id!=product_id or previous.evidence_key!=body.key):raise HTTPException(422,'원본 증빙의 제품·증빙 키 불일치')
@@ -119,6 +122,7 @@ class DocumentInput(Strict):
 def register_document(product_id:str,body:DocumentInput):
     with Session() as s:
         get(s,Product,product_id)
+        s.execute(update(Product).where(Product.id==product_id).values(current_revision=Product.current_revision))
         rev=(s.scalar(select(func.max(Document.revision)).where(Document.product_id==product_id,Document.section==body.section)) or 0)+1
         d=Document(id=uid(),product_id=product_id,revision=rev,**body.model_dump());s.add(d)
         try:s.commit()
@@ -259,6 +263,7 @@ class VersionInput(Actor):
     documents:dict[str,str]=Field(default_factory=dict)
 
 def clone_version(s,old,body):
+    s.execute(update(Product).where(Product.id==old.product_id).values(current_revision=Product.current_revision))
     s.scalar(select(Package).where(Package.family_id==old.family_id,Package.version==1).with_for_update())
     version=(s.scalar(select(func.max(Package.version)).where(Package.family_id==old.family_id)) or 0)+1
     p=Package(id=uid(),family_id=old.family_id,product_id=old.product_id,market=old.market,version=version,parent_id=old.id,regulatory_review=copy.deepcopy(old.regulatory_review),created_at=now(),product_revision_id=old.product_revision_id)
@@ -383,6 +388,8 @@ def validate_draft(raw,package):
     return parsed.model_dump()
 
 def ai_provider(payload):
+    from .security import enabled
+    if enabled() and os.getenv('EXTERNAL_AI_APPROVED')!='true':raise HTTPException(403,'External AI is disabled by server policy')
     from huggingface_hub import InferenceClient
     model=os.getenv('HF_ANALYSIS_MODEL_ID') or os.getenv('HF_MODEL_ID')
     if not model or not os.getenv('HF_TOKEN'):raise HTTPException(422,'선택 AI 기능은 HF 모델·토큰 필요. 수동 답변과 변경 목록은 키 없이 사용 가능')

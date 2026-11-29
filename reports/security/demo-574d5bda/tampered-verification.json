@@ -1,0 +1,64 @@
+{
+  "label": "패키지 파일 일치 여부",
+  "matches": false,
+  "files": [
+    {
+      "path": "copies/document-2b99e90d100ec268cf292989.json",
+      "status": "matched"
+    },
+    {
+      "path": "copies/document-3bcf9576cef3a5133ae50a43.json",
+      "status": "matched"
+    },
+    {
+      "path": "copies/document-da1a79ade88c1bbfce6029d2.json",
+      "status": "matched"
+    },
+    {
+      "path": "copies/document-e60dda03300f3df27b47f12d.json",
+      "status": "matched"
+    },
+    {
+      "path": "copies/document-efa4fad5d5af95d332e30a92.json",
+      "status": "matched"
+    },
+    {
+      "path": "copies/evidence-0cb6bb0700bee4eb33d8ecd1.json",
+      "status": "matched"
+    },
+    {
+      "path": "copies/evidence-660069fc790e7853c11322e9.json",
+      "status": "matched"
+    },
+    {
+      "path": "copies/evidence-7e249400f011e3def376a13c.json",
+      "status": "matched"
+    },
+    {
+      "path": "copies/evidence-b6640e3b0180e9c02aee001c.json",
+      "status": "matched"
+    },
+    {
+      "path": "copies/evidence-bb8c7aa7042ae5910a382fcf.json",
+      "status": "matched"
+    },
+    {
+      "path": "copies/evidence-ff7dde02ac2c68018895d88a.json",
+      "status": "matched"
+    },
+    {
+      "path": "summary.md",
+      "status": "changed"
+    },
+    {
+      "path": "trace.json",
+      "status": "matched"
+    },
+    {
+      "path": "unavailable.json",
+      "status": "matched"
+    }
+  ],
+  "authenticated_against_saved_package": true,
+  "trusted_archive_hash_matches": false
+}

@@ -1,0 +1,29 @@
+{
+  "hiv-mismatch": {
+    "matches_stored_zip": true,
+    "cli_exit_code": 0,
+    "distribution_records": 11,
+    "unresolved": 1
+  },
+  "hiv-corrected": {
+    "matches_stored_zip": true,
+    "cli_exit_code": 0,
+    "distribution_records": 13,
+    "unresolved": 0
+  },
+  "covid-kr": {
+    "matches_stored_zip": true,
+    "cli_exit_code": 0,
+    "distribution_records": 8,
+    "unresolved": 5
+  },
+  "covid-eu": {
+    "matches_stored_zip": true,
+    "cli_exit_code": 0,
+    "distribution_records": 8,
+    "unresolved": 4
+  },
+  "linear_correction_and_capa_link": true,
+  "frontend_http_status": 200,
+  "browser_interaction_verified": false
+}

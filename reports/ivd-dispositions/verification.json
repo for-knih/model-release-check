@@ -1,0 +1,27 @@
+{
+  "watermark": "가상 제품 · 검토용 예시",
+  "hiv_initial": 25,
+  "destroyed": 10,
+  "remaining_quarantine": 15,
+  "recall_target_separate": 75,
+  "concurrent_approval_statuses": [
+    200,
+    409
+  ],
+  "cancel_restored_available": 15,
+  "zip_checks": [
+    {
+      "zip": "hiv-before25.zip",
+      "matches": true
+    },
+    {
+      "zip": "hiv-destroy10-rework15.zip",
+      "matches": true
+    },
+    {
+      "zip": "covid-concurrent-reservation-cancelled.zip",
+      "matches": true
+    }
+  ],
+  "passed": true
+}

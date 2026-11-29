@@ -1,0 +1,1941 @@
+{
+  "audit_entries": [
+    {
+      "created_at": "2026-11-25T06:52:43.242068+00:00",
+      "id": "f2aa9ecb-3500-4805-87f7-bc43af10dd78",
+      "kind": "created",
+      "reviewer": "가상 배포 검토자",
+      "scope": {
+        "incident_id": "8a04bb11-5d5c-4699-b323-264f4db0f916",
+        "lot_ids": [
+          "c47d9ee9-6a14-4145-941e-980ef693eb92"
+        ],
+        "markets": [
+          "EU"
+        ],
+        "period_end": null,
+        "period_start": null,
+        "product_id": "IVD-COVID-DEMO"
+      }
+    }
+  ],
+  "audit_id": "e2c47176-2220-45ab-a0cc-3a10708512c9",
+  "created_at": "2026-11-25T06:52:43.242068+00:00",
+  "freeze_reason": "배포·부서 확인·실제 적용·불일치 검토 기록 동결",
+  "frozen_at": "2026-11-25T06:52:43.276215+00:00",
+  "frozen_by": "가상 배포 검토자",
+  "material_state_labels": {
+    "linked": "연결됨",
+    "missing": "누락",
+    "needs_check": "확인 필요",
+    "not_applicable": "해당 없음"
+  },
+  "owner": "가상 감사 담당자",
+  "package_id": "387a3530-330e-4e0f-9135-4a098253e710",
+  "scope": {
+    "incident_id": "8a04bb11-5d5c-4699-b323-264f4db0f916",
+    "lot_ids": [
+      "c47d9ee9-6a14-4145-941e-980ef693eb92"
+    ],
+    "markets": [
+      "EU"
+    ],
+    "period_end": null,
+    "period_start": null,
+    "product_id": "IVD-COVID-DEMO"
+  },
+  "time_note": "occurred_at=원본 접수/발생 기준(미등록 시 null), registered_at=시스템 등록, decided_at=검토 기록 시각. 없는 시각은 추정하지 않음",
+  "timeline": [
+    {
+      "decided_at": null,
+      "evidence_ids": [],
+      "id": "0921c7c9-d5e4-458d-b543-33d550e5f20a",
+      "key": "document:0921c7c9-d5e4-458d-b543-33d550e5f20a",
+      "kind": "document",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": null,
+      "reason": null,
+      "record": {
+        "citation": "가상 메타데이터 COVID/evidence_index §1",
+        "content": "가상 제품 · 검토용 예시. COVID-19 항원 검사 가상 제품의 증빙 목록 메타데이터 초안. 실제 기술·성능 자료 및 수치는 미제공.",
+        "id": "0921c7c9-d5e4-458d-b543-33d550e5f20a",
+        "product_id": "IVD-COVID-DEMO",
+        "revision": 1,
+        "section": "evidence_index"
+      },
+      "registered_at": null,
+      "revision": 1,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": null,
+      "evidence_ids": [],
+      "id": "177c86fc-42bf-4fa6-a591-7ec6bca64497",
+      "key": "document:177c86fc-42bf-4fa6-a591-7ec6bca64497",
+      "kind": "document",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": null,
+      "reason": null,
+      "record": {
+        "citation": "가상://표시/EU/39406bb1",
+        "content": "가상 제품 · 검토용 예시 / EU 표시사항 개정 39406bb1",
+        "id": "177c86fc-42bf-4fa6-a591-7ec6bca64497",
+        "product_id": "IVD-COVID-DEMO",
+        "revision": 5,
+        "section": "labeling"
+      },
+      "registered_at": null,
+      "revision": 5,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": null,
+      "evidence_ids": [],
+      "id": "5041da91-3006-4cee-b5ae-cfd125723809",
+      "key": "document:5041da91-3006-4cee-b5ae-cfd125723809",
+      "kind": "document",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": null,
+      "reason": null,
+      "record": {
+        "citation": "가상 메타데이터 COVID/overview §1; 제품명 변경 요청 e576bba6-a64b-47c3-ab0a-0597922e186b",
+        "content": "가상 제품 · 검토용 예시. COVID-19 항원 검사 가상 제품 · 명칭 r2의 제품 개요 메타데이터 초안. 실제 기술·성능 자료 및 수치는 미제공.",
+        "id": "5041da91-3006-4cee-b5ae-cfd125723809",
+        "product_id": "IVD-COVID-DEMO",
+        "revision": 2,
+        "section": "overview"
+      },
+      "registered_at": null,
+      "revision": 2,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": null,
+      "evidence_ids": [],
+      "id": "767148f5-7516-46b5-b808-5a0473fea4ec",
+      "key": "document:767148f5-7516-46b5-b808-5a0473fea4ec",
+      "kind": "document",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": null,
+      "reason": null,
+      "record": {
+        "citation": "가상 메타데이터 COVID/performance §1",
+        "content": "가상 제품 · 검토용 예시. COVID-19 항원 검사 가상 제품의 성능평가 요약 메타데이터 초안. 실제 기술·성능 자료 및 수치는 미제공.",
+        "id": "767148f5-7516-46b5-b808-5a0473fea4ec",
+        "product_id": "IVD-COVID-DEMO",
+        "revision": 1,
+        "section": "performance"
+      },
+      "registered_at": null,
+      "revision": 1,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": null,
+      "evidence_ids": [],
+      "id": "938a236d-f312-47f8-8584-1914c9aabef2",
+      "key": "document:938a236d-f312-47f8-8584-1914c9aabef2",
+      "kind": "document",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": null,
+      "reason": null,
+      "record": {
+        "citation": "가상 메타데이터 COVID/intended_use §1",
+        "content": "가상 제품 · 검토용 예시. COVID-19 항원 검사 가상 제품의 사용 목적 메타데이터 초안. 실제 기술·성능 자료 및 수치는 미제공.",
+        "id": "938a236d-f312-47f8-8584-1914c9aabef2",
+        "product_id": "IVD-COVID-DEMO",
+        "revision": 1,
+        "section": "intended_use"
+      },
+      "registered_at": null,
+      "revision": 1,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": null,
+      "evidence_ids": [],
+      "id": "19923c41-f9f4-49e8-aadb-dfb1379e989e",
+      "key": "evidence:19923c41-f9f4-49e8-aadb-dfb1379e989e",
+      "kind": "evidence",
+      "market": null,
+      "occurred_at": null,
+      "owner": null,
+      "reason": null,
+      "record": {
+        "citation": "가상://COVID/evidence_index/r1",
+        "id": "19923c41-f9f4-49e8-aadb-dfb1379e989e",
+        "key": "evidence_index",
+        "previous_id": null,
+        "product_id": "IVD-COVID-DEMO",
+        "revision": 1,
+        "summary": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+        "title": "증빙 목록 가상 등록 자료"
+      },
+      "registered_at": null,
+      "revision": 1,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": null,
+      "evidence_ids": [],
+      "id": "3ff31401-cbee-43f9-9c52-005bb95b5813",
+      "key": "evidence:3ff31401-cbee-43f9-9c52-005bb95b5813",
+      "kind": "evidence",
+      "market": null,
+      "occurred_at": null,
+      "owner": null,
+      "reason": null,
+      "record": {
+        "citation": "가상://COVID/overview/r1",
+        "id": "3ff31401-cbee-43f9-9c52-005bb95b5813",
+        "key": "overview",
+        "previous_id": null,
+        "product_id": "IVD-COVID-DEMO",
+        "revision": 1,
+        "summary": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+        "title": "제품 개요 가상 등록 자료"
+      },
+      "registered_at": null,
+      "revision": 1,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": null,
+      "evidence_ids": [],
+      "id": "826a928b-9cc1-4ed7-bbc7-c2062f15c5cb",
+      "key": "evidence:826a928b-9cc1-4ed7-bbc7-c2062f15c5cb",
+      "kind": "evidence",
+      "market": null,
+      "occurred_at": null,
+      "owner": null,
+      "reason": null,
+      "record": {
+        "citation": "가상://성능 자료 §1",
+        "id": "826a928b-9cc1-4ed7-bbc7-c2062f15c5cb",
+        "key": "performance",
+        "previous_id": null,
+        "product_id": "IVD-COVID-DEMO",
+        "revision": 1,
+        "summary": "실제 성능값 없음. 시연을 위한 등록 자료 위치만 표시",
+        "title": "가상 성능 자료 메타데이터"
+      },
+      "registered_at": null,
+      "revision": 1,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": null,
+      "evidence_ids": [],
+      "id": "95203ba2-2a6c-4fbe-bfff-232b52ff1a31",
+      "key": "evidence:95203ba2-2a6c-4fbe-bfff-232b52ff1a31",
+      "kind": "evidence",
+      "market": null,
+      "occurred_at": null,
+      "owner": null,
+      "reason": null,
+      "record": {
+        "citation": "가상://COVID/labeling/r1",
+        "id": "95203ba2-2a6c-4fbe-bfff-232b52ff1a31",
+        "key": "labeling",
+        "previous_id": null,
+        "product_id": "IVD-COVID-DEMO",
+        "revision": 1,
+        "summary": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+        "title": "표시사항 초안 가상 등록 자료"
+      },
+      "registered_at": null,
+      "revision": 1,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": null,
+      "evidence_ids": [],
+      "id": "bfd47df5-a204-4b96-ad63-e0aea9094270",
+      "key": "evidence:bfd47df5-a204-4b96-ad63-e0aea9094270",
+      "kind": "evidence",
+      "market": null,
+      "occurred_at": null,
+      "owner": null,
+      "reason": null,
+      "record": {
+        "citation": "가상://COVID/intended_use/r1",
+        "id": "bfd47df5-a204-4b96-ad63-e0aea9094270",
+        "key": "intended_use",
+        "previous_id": null,
+        "product_id": "IVD-COVID-DEMO",
+        "revision": 1,
+        "summary": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+        "title": "사용 목적 가상 등록 자료"
+      },
+      "registered_at": null,
+      "revision": 1,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": null,
+      "evidence_ids": [],
+      "id": "86",
+      "key": "requirement:86",
+      "kind": "requirement",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": "가상 문서 검토자",
+      "reason": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+      "record": {
+        "applicability": "applicable",
+        "clause": "Annex II 1.1(a)",
+        "document_id": "5041da91-3006-4cee-b5ae-cfd125723809",
+        "id": 86,
+        "mandatory": true,
+        "package_id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+        "rationale": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+        "re_review": false,
+        "requirement_key": "EU-OVERVIEW-001",
+        "reviewer": "가상 문서 검토자",
+        "section": "overview",
+        "source": {
+          "checked_on": "2026-11-24",
+          "market": "EU",
+          "number": "Regulation (EU) 2017/746",
+          "original_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0746",
+          "title": "Regulation (EU) 2017/746 of the European Parliament and of the Council of 5 April 2017 on in vitro diagnostic medical devices and repealing Directive 98/79/EC and Commission Decision 2010/227/EU",
+          "unverified": [
+            "제품별 분류 및 제출 경로",
+            "HIV/COVID 제품별 개별 적용성",
+            "원문 조회 이후 추가 개정·특별규정의 포괄적 조사"
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0746-20250110",
+          "verification": "verified",
+          "verified_scope": "법령 번호·제목 대조, Annex II 제품 설명·사용 목적·기술문서, Annex I 20.2 표시사항, Article 47 및 Annex VIII 참조 확인. 제품별 적용·등급·경로는 미확정",
+          "version": "02017R0746-20250110; consolidated 2025-01-10"
+        },
+        "state": "satisfied"
+      },
+      "registered_at": null,
+      "revision": 3,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": null,
+      "evidence_ids": [],
+      "id": "87",
+      "key": "requirement:87",
+      "kind": "requirement",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": "가상 문서 검토자",
+      "reason": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+      "record": {
+        "applicability": "applicable",
+        "clause": "Annex II 1.1(c)",
+        "document_id": "938a236d-f312-47f8-8584-1914c9aabef2",
+        "id": 87,
+        "mandatory": true,
+        "package_id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+        "rationale": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+        "re_review": false,
+        "requirement_key": "EU-INTENDED_USE-001",
+        "reviewer": "가상 문서 검토자",
+        "section": "intended_use",
+        "source": {
+          "checked_on": "2026-11-24",
+          "market": "EU",
+          "number": "Regulation (EU) 2017/746",
+          "original_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0746",
+          "title": "Regulation (EU) 2017/746 of the European Parliament and of the Council of 5 April 2017 on in vitro diagnostic medical devices and repealing Directive 98/79/EC and Commission Decision 2010/227/EU",
+          "unverified": [
+            "제품별 분류 및 제출 경로",
+            "HIV/COVID 제품별 개별 적용성",
+            "원문 조회 이후 추가 개정·특별규정의 포괄적 조사"
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0746-20250110",
+          "verification": "verified",
+          "verified_scope": "법령 번호·제목 대조, Annex II 제품 설명·사용 목적·기술문서, Annex I 20.2 표시사항, Article 47 및 Annex VIII 참조 확인. 제품별 적용·등급·경로는 미확정",
+          "version": "02017R0746-20250110; consolidated 2025-01-10"
+        },
+        "state": "satisfied"
+      },
+      "registered_at": null,
+      "revision": 3,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": null,
+      "evidence_ids": [],
+      "id": "88",
+      "key": "requirement:88",
+      "kind": "requirement",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": "가상 문서 검토자",
+      "reason": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+      "record": {
+        "applicability": "applicable",
+        "clause": "Annex II 6 / Annex XIII",
+        "document_id": "767148f5-7516-46b5-b808-5a0473fea4ec",
+        "id": 88,
+        "mandatory": true,
+        "package_id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+        "rationale": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+        "re_review": false,
+        "requirement_key": "EU-PERFORMANCE-001",
+        "reviewer": "가상 문서 검토자",
+        "section": "performance",
+        "source": {
+          "checked_on": "2026-11-24",
+          "market": "EU",
+          "number": "Regulation (EU) 2017/746",
+          "original_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0746",
+          "title": "Regulation (EU) 2017/746 of the European Parliament and of the Council of 5 April 2017 on in vitro diagnostic medical devices and repealing Directive 98/79/EC and Commission Decision 2010/227/EU",
+          "unverified": [
+            "제품별 분류 및 제출 경로",
+            "HIV/COVID 제품별 개별 적용성",
+            "원문 조회 이후 추가 개정·특별규정의 포괄적 조사"
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0746-20250110",
+          "verification": "verified",
+          "verified_scope": "법령 번호·제목 대조, Annex II 제품 설명·사용 목적·기술문서, Annex I 20.2 표시사항, Article 47 및 Annex VIII 참조 확인. 제품별 적용·등급·경로는 미확정",
+          "version": "02017R0746-20250110; consolidated 2025-01-10"
+        },
+        "state": "satisfied"
+      },
+      "registered_at": null,
+      "revision": 3,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": null,
+      "evidence_ids": [],
+      "id": "89",
+      "key": "requirement:89",
+      "kind": "requirement",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": "가상 문서 검토자",
+      "reason": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+      "record": {
+        "applicability": "applicable",
+        "clause": "Annex I 20.2",
+        "document_id": "177c86fc-42bf-4fa6-a591-7ec6bca64497",
+        "id": 89,
+        "mandatory": true,
+        "package_id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+        "rationale": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+        "re_review": false,
+        "requirement_key": "EU-LABELING-001",
+        "reviewer": "가상 문서 검토자",
+        "section": "labeling",
+        "source": {
+          "checked_on": "2026-11-24",
+          "market": "EU",
+          "number": "Regulation (EU) 2017/746",
+          "original_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0746",
+          "title": "Regulation (EU) 2017/746 of the European Parliament and of the Council of 5 April 2017 on in vitro diagnostic medical devices and repealing Directive 98/79/EC and Commission Decision 2010/227/EU",
+          "unverified": [
+            "제품별 분류 및 제출 경로",
+            "HIV/COVID 제품별 개별 적용성",
+            "원문 조회 이후 추가 개정·특별규정의 포괄적 조사"
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0746-20250110",
+          "verification": "verified",
+          "verified_scope": "법령 번호·제목 대조, Annex II 제품 설명·사용 목적·기술문서, Annex I 20.2 표시사항, Article 47 및 Annex VIII 참조 확인. 제품별 적용·등급·경로는 미확정",
+          "version": "02017R0746-20250110; consolidated 2025-01-10"
+        },
+        "state": "satisfied"
+      },
+      "registered_at": null,
+      "revision": 3,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": null,
+      "evidence_ids": [],
+      "id": "90",
+      "key": "requirement:90",
+      "kind": "requirement",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": "가상 문서 검토자",
+      "reason": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+      "record": {
+        "applicability": "applicable",
+        "clause": "Annex II introductory statement",
+        "document_id": "0921c7c9-d5e4-458d-b543-33d550e5f20a",
+        "id": 90,
+        "mandatory": true,
+        "package_id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+        "rationale": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+        "re_review": false,
+        "requirement_key": "EU-EVIDENCE_INDEX-001",
+        "reviewer": "가상 문서 검토자",
+        "section": "evidence_index",
+        "source": {
+          "checked_on": "2026-11-24",
+          "market": "EU",
+          "number": "Regulation (EU) 2017/746",
+          "original_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0746",
+          "title": "Regulation (EU) 2017/746 of the European Parliament and of the Council of 5 April 2017 on in vitro diagnostic medical devices and repealing Directive 98/79/EC and Commission Decision 2010/227/EU",
+          "unverified": [
+            "제품별 분류 및 제출 경로",
+            "HIV/COVID 제품별 개별 적용성",
+            "원문 조회 이후 추가 개정·특별규정의 포괄적 조사"
+          ],
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0746-20250110",
+          "verification": "verified",
+          "verified_scope": "법령 번호·제목 대조, Annex II 제품 설명·사용 목적·기술문서, Annex I 20.2 표시사항, Article 47 및 Annex VIII 참조 확인. 제품별 적용·등급·경로는 미확정",
+          "version": "02017R0746-20250110; consolidated 2025-01-10"
+        },
+        "state": "satisfied"
+      },
+      "registered_at": null,
+      "revision": 3,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": null,
+      "evidence_ids": [],
+      "id": "3fa819e0-16d9-4e29-a421-db8a0836cb97",
+      "key": "product_revision:3fa819e0-16d9-4e29-a421-db8a0836cb97",
+      "kind": "product_revision",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": null,
+      "reason": null,
+      "record": {
+        "created_at": "2026-11-24T04:25:34.613654+00:00",
+        "created_by_change": "e576bba6-a64b-47c3-ab0a-0597922e186b",
+        "data": {
+          "fictional": true,
+          "metadata": {
+            "origin": "기존 IVD 데이터가 없어 시연용 최소 메타데이터를 신규 작성",
+            "performance_values": null,
+            "regulatory_class": null,
+            "submission_route": null
+          },
+          "name": "COVID-19 항원 검사 가상 제품 · 명칭 r2"
+        },
+        "id": "3fa819e0-16d9-4e29-a421-db8a0836cb97",
+        "product_id": "IVD-COVID-DEMO",
+        "revision": 2
+      },
+      "registered_at": "2026-11-24T04:25:34.613654+00:00",
+      "revision": 2,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": null,
+      "evidence_ids": [],
+      "id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+      "key": "document_package:2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+      "kind": "document_package",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": null,
+      "reason": null,
+      "record": {
+        "created_at": "2026-11-25T06:52:42.840010+00:00",
+        "family_id": "e748be76-a3d9-4c0d-88ff-960594753524",
+        "id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+        "market": "EU",
+        "parent_id": "e918f191-d489-4eb1-a44e-2a89b43403a2",
+        "product_id": "IVD-COVID-DEMO",
+        "product_revision_id": "3fa819e0-16d9-4e29-a421-db8a0836cb97",
+        "regulatory_review": {
+          "change_review": {
+            "decided_at": "2026-11-24T04:25:34.579794+00:00",
+            "fictional_review": true,
+            "legal_procedure": "EU 가상 변경 절차 검토. 실제 제출 여부는 규제 검토 필요",
+            "reason": "EU 공식 근거 메타데이터와 변경 후보를 확인한 가상 판단",
+            "regulatory_status": "규제 검토 필요 · 가상 판단만 기록",
+            "reviewer": "EU 시장 검토자",
+            "source_ids": [
+              "EU-IVDR"
+            ],
+            "sources": [
+              {
+                "checked_on": "2026-11-24",
+                "market": "EU",
+                "number": "Regulation (EU) 2017/746",
+                "original_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0746",
+                "title": "Regulation (EU) 2017/746 of the European Parliament and of the Council of 5 April 2017 on in vitro diagnostic medical devices and repealing Directive 98/79/EC and Commission Decision 2010/227/EU",
+                "unverified": [
+                  "제품별 분류 및 제출 경로",
+                  "HIV/COVID 제품별 개별 적용성",
+                  "원문 조회 이후 추가 개정·특별규정의 포괄적 조사"
+                ],
+                "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0746-20250110",
+                "verification": "verified",
+                "verified_scope": "법령 번호·제목 대조, Annex II 제품 설명·사용 목적·기술문서, Annex I 20.2 표시사항, Article 47 및 Annex VIII 참조 확인. 제품별 적용·등급·경로는 미확정",
+                "version": "02017R0746-20250110; consolidated 2025-01-10"
+              }
+            ],
+            "submission_required": null
+          },
+          "classification": "가상 분류 검토 예시",
+          "fictional_review": true,
+          "rationale": "가상 메타데이터 및 등록 근거 확인; 실제 규제 확정 아님",
+          "reviewed_at": "2026-11-24T04:25:33.974945+00:00",
+          "reviewer": "EU 시장 검토자",
+          "source_ids": [
+            "EU-IVDR"
+          ],
+          "sources": [
+            {
+              "checked_on": "2026-11-24",
+              "market": "EU",
+              "number": "Regulation (EU) 2017/746",
+              "original_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0746",
+              "title": "Regulation (EU) 2017/746 of the European Parliament and of the Council of 5 April 2017 on in vitro diagnostic medical devices and repealing Directive 98/79/EC and Commission Decision 2010/227/EU",
+              "unverified": [
+                "제품별 분류 및 제출 경로",
+                "HIV/COVID 제품별 개별 적용성",
+                "원문 조회 이후 추가 개정·특별규정의 포괄적 조사"
+              ],
+              "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0746-20250110",
+              "verification": "verified",
+              "verified_scope": "법령 번호·제목 대조, Annex II 제품 설명·사용 목적·기술문서, Annex I 20.2 표시사항, Article 47 및 Annex VIII 참조 확인. 제품별 적용·등급·경로는 미확정",
+              "version": "02017R0746-20250110; consolidated 2025-01-10"
+            }
+          ],
+          "submission_route": "가상 내부 검토 경로"
+        },
+        "status": "internal_complete",
+        "version": 3,
+        "work_for_change_id": null
+      },
+      "registered_at": "2026-11-25T06:52:42.840010+00:00",
+      "revision": 3,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": "2026-11-25T06:52:42.855808+00:00",
+      "evidence_ids": [],
+      "id": "76",
+      "key": "document_review:76",
+      "kind": "document_review",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": "가상 배포 검토자",
+      "reason": "version_created",
+      "record": {
+        "action": "version_created",
+        "actor": "가상 배포 검토자",
+        "created_at": "2026-11-25T06:52:42.855808+00:00",
+        "id": 76,
+        "package_id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+        "payload": {
+          "documents": {
+            "labeling": "177c86fc-42bf-4fa6-a591-7ec6bca64497"
+          },
+          "evidence_replacements": {},
+          "parent_id": "e918f191-d489-4eb1-a44e-2a89b43403a2",
+          "reviewer": "가상 배포 검토자"
+        }
+      },
+      "registered_at": "2026-11-25T06:52:42.855808+00:00",
+      "revision": null,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": "2026-11-25T06:52:42.891902+00:00",
+      "evidence_ids": [],
+      "id": "77",
+      "key": "document_review:77",
+      "kind": "document_review",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": "가상 문서 검토자",
+      "reason": "mapping_review",
+      "record": {
+        "action": "mapping_review",
+        "actor": "가상 문서 검토자",
+        "created_at": "2026-11-25T06:52:42.891902+00:00",
+        "id": 77,
+        "package_id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+        "payload": {
+          "applicability": "applicable",
+          "document_id": "5041da91-3006-4cee-b5ae-cfd125723809",
+          "evidence_ids": [
+            "3ff31401-cbee-43f9-9c52-005bb95b5813"
+          ],
+          "rationale": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+          "requirement_key": "EU-OVERVIEW-001",
+          "reviewer": "가상 문서 검토자",
+          "state": "satisfied"
+        }
+      },
+      "registered_at": "2026-11-25T06:52:42.891902+00:00",
+      "revision": null,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": "2026-11-25T06:52:42.925042+00:00",
+      "evidence_ids": [],
+      "id": "78",
+      "key": "document_review:78",
+      "kind": "document_review",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": "가상 문서 검토자",
+      "reason": "mapping_review",
+      "record": {
+        "action": "mapping_review",
+        "actor": "가상 문서 검토자",
+        "created_at": "2026-11-25T06:52:42.925042+00:00",
+        "id": 78,
+        "package_id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+        "payload": {
+          "applicability": "applicable",
+          "document_id": "938a236d-f312-47f8-8584-1914c9aabef2",
+          "evidence_ids": [
+            "bfd47df5-a204-4b96-ad63-e0aea9094270"
+          ],
+          "rationale": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+          "requirement_key": "EU-INTENDED_USE-001",
+          "reviewer": "가상 문서 검토자",
+          "state": "satisfied"
+        }
+      },
+      "registered_at": "2026-11-25T06:52:42.925042+00:00",
+      "revision": null,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": "2026-11-25T06:52:42.941750+00:00",
+      "evidence_ids": [],
+      "id": "79",
+      "key": "document_review:79",
+      "kind": "document_review",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": "가상 문서 검토자",
+      "reason": "mapping_review",
+      "record": {
+        "action": "mapping_review",
+        "actor": "가상 문서 검토자",
+        "created_at": "2026-11-25T06:52:42.941750+00:00",
+        "id": 79,
+        "package_id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+        "payload": {
+          "applicability": "applicable",
+          "document_id": "767148f5-7516-46b5-b808-5a0473fea4ec",
+          "evidence_ids": [
+            "826a928b-9cc1-4ed7-bbc7-c2062f15c5cb"
+          ],
+          "rationale": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+          "requirement_key": "EU-PERFORMANCE-001",
+          "reviewer": "가상 문서 검토자",
+          "state": "satisfied"
+        }
+      },
+      "registered_at": "2026-11-25T06:52:42.941750+00:00",
+      "revision": null,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": "2026-11-25T06:52:42.975984+00:00",
+      "evidence_ids": [],
+      "id": "80",
+      "key": "document_review:80",
+      "kind": "document_review",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": "가상 문서 검토자",
+      "reason": "mapping_review",
+      "record": {
+        "action": "mapping_review",
+        "actor": "가상 문서 검토자",
+        "created_at": "2026-11-25T06:52:42.975984+00:00",
+        "id": 80,
+        "package_id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+        "payload": {
+          "applicability": "applicable",
+          "document_id": "177c86fc-42bf-4fa6-a591-7ec6bca64497",
+          "evidence_ids": [
+            "95203ba2-2a6c-4fbe-bfff-232b52ff1a31"
+          ],
+          "rationale": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+          "requirement_key": "EU-LABELING-001",
+          "reviewer": "가상 문서 검토자",
+          "state": "satisfied"
+        }
+      },
+      "registered_at": "2026-11-25T06:52:42.975984+00:00",
+      "revision": null,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": "2026-11-25T06:52:43.025136+00:00",
+      "evidence_ids": [],
+      "id": "81",
+      "key": "document_review:81",
+      "kind": "document_review",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": "가상 문서 검토자",
+      "reason": "mapping_review",
+      "record": {
+        "action": "mapping_review",
+        "actor": "가상 문서 검토자",
+        "created_at": "2026-11-25T06:52:43.025136+00:00",
+        "id": 81,
+        "package_id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+        "payload": {
+          "applicability": "applicable",
+          "document_id": "0921c7c9-d5e4-458d-b543-33d550e5f20a",
+          "evidence_ids": [
+            "19923c41-f9f4-49e8-aadb-dfb1379e989e"
+          ],
+          "rationale": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+          "requirement_key": "EU-EVIDENCE_INDEX-001",
+          "reviewer": "가상 문서 검토자",
+          "state": "satisfied"
+        }
+      },
+      "registered_at": "2026-11-25T06:52:43.025136+00:00",
+      "revision": null,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": "2026-11-25T06:52:43.059137+00:00",
+      "evidence_ids": [],
+      "id": "82",
+      "key": "document_review:82",
+      "kind": "document_review",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": "가상 배포 검토자",
+      "reason": "internal_complete",
+      "record": {
+        "action": "internal_complete",
+        "actor": "가상 배포 검토자",
+        "created_at": "2026-11-25T06:52:43.059137+00:00",
+        "id": 82,
+        "package_id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+        "payload": {
+          "note": "규제기관 허가·인증을 의미하지 않음"
+        }
+      },
+      "registered_at": "2026-11-25T06:52:43.059137+00:00",
+      "revision": null,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": null,
+      "evidence_ids": [],
+      "id": "c47d9ee9-6a14-4145-941e-980ef693eb92",
+      "key": "lot:c47d9ee9-6a14-4145-941e-980ef693eb92",
+      "kind": "lot",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": null,
+      "reason": null,
+      "record": {
+        "created_at": "2026-11-25T06:52:43.125209+00:00",
+        "id": "c47d9ee9-6a14-4145-941e-980ef693eb92",
+        "market": "EU",
+        "number": "DIST-COVID-39406bb1",
+        "package_id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+        "product_id": "IVD-COVID-DEMO",
+        "product_revision_id": "3fa819e0-16d9-4e29-a421-db8a0836cb97",
+        "registered_by": "가상 배포 검토자",
+        "snapshot": {
+          "can_complete": true,
+          "evidence_list": [
+            {
+              "citation": "가상://COVID/overview/r1",
+              "id": "3ff31401-cbee-43f9-9c52-005bb95b5813",
+              "key": "overview",
+              "previous_id": null,
+              "product_id": "IVD-COVID-DEMO",
+              "revision": 1,
+              "summary": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+              "title": "제품 개요 가상 등록 자료"
+            },
+            {
+              "citation": "가상://COVID/intended_use/r1",
+              "id": "bfd47df5-a204-4b96-ad63-e0aea9094270",
+              "key": "intended_use",
+              "previous_id": null,
+              "product_id": "IVD-COVID-DEMO",
+              "revision": 1,
+              "summary": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+              "title": "사용 목적 가상 등록 자료"
+            },
+            {
+              "citation": "가상://성능 자료 §1",
+              "id": "826a928b-9cc1-4ed7-bbc7-c2062f15c5cb",
+              "key": "performance",
+              "previous_id": null,
+              "product_id": "IVD-COVID-DEMO",
+              "revision": 1,
+              "summary": "실제 성능값 없음. 시연을 위한 등록 자료 위치만 표시",
+              "title": "가상 성능 자료 메타데이터"
+            },
+            {
+              "citation": "가상://COVID/labeling/r1",
+              "id": "95203ba2-2a6c-4fbe-bfff-232b52ff1a31",
+              "key": "labeling",
+              "previous_id": null,
+              "product_id": "IVD-COVID-DEMO",
+              "revision": 1,
+              "summary": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+              "title": "표시사항 초안 가상 등록 자료"
+            },
+            {
+              "citation": "가상://COVID/evidence_index/r1",
+              "id": "19923c41-f9f4-49e8-aadb-dfb1379e989e",
+              "key": "evidence_index",
+              "previous_id": null,
+              "product_id": "IVD-COVID-DEMO",
+              "revision": 1,
+              "summary": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+              "title": "증빙 목록 가상 등록 자료"
+            }
+          ],
+          "family_id": "e748be76-a3d9-4c0d-88ff-960594753524",
+          "history": [
+            {
+              "action": "package_created",
+              "actor": "system",
+              "created_at": "2026-11-24T04:25:33.924337+00:00",
+              "id": 32,
+              "package_id": "c2dca22a-5ca3-4c52-88c0-e264b33df6be",
+              "payload": {
+                "basis": "official"
+              }
+            },
+            {
+              "action": "regulatory_review",
+              "actor": "시연 기준 검토자",
+              "created_at": "2026-11-24T04:25:33.974945+00:00",
+              "id": 33,
+              "package_id": "c2dca22a-5ca3-4c52-88c0-e264b33df6be",
+              "payload": {
+                "classification": "가상 분류 검토 예시",
+                "fictional_review": true,
+                "rationale": "가상 메타데이터 및 등록 근거 확인; 실제 규제 확정 아님",
+                "reviewed_at": "2026-11-24T04:25:33.974945+00:00",
+                "reviewer": "시연 기준 검토자",
+                "source_ids": [
+                  "EU-IVDR"
+                ],
+                "sources": [
+                  {
+                    "checked_on": "2026-11-24",
+                    "market": "EU",
+                    "number": "Regulation (EU) 2017/746",
+                    "original_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0746",
+                    "title": "Regulation (EU) 2017/746 of the European Parliament and of the Council of 5 April 2017 on in vitro diagnostic medical devices and repealing Directive 98/79/EC and Commission Decision 2010/227/EU",
+                    "unverified": [
+                      "제품별 분류 및 제출 경로",
+                      "HIV/COVID 제품별 개별 적용성",
+                      "원문 조회 이후 추가 개정·특별규정의 포괄적 조사"
+                    ],
+                    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0746-20250110",
+                    "verification": "verified",
+                    "verified_scope": "법령 번호·제목 대조, Annex II 제품 설명·사용 목적·기술문서, Annex I 20.2 표시사항, Article 47 및 Annex VIII 참조 확인. 제품별 적용·등급·경로는 미확정",
+                    "version": "02017R0746-20250110; consolidated 2025-01-10"
+                  }
+                ],
+                "submission_route": "가상 내부 검토 경로"
+              }
+            },
+            {
+              "action": "mapping_review",
+              "actor": "시연 기준 검토자",
+              "created_at": "2026-11-24T04:25:34.024533+00:00",
+              "id": 34,
+              "package_id": "c2dca22a-5ca3-4c52-88c0-e264b33df6be",
+              "payload": {
+                "applicability": "applicable",
+                "document_id": "bd70f8b7-5dcd-4462-9c9a-0622aca37405",
+                "evidence_ids": [
+                  "3ff31401-cbee-43f9-9c52-005bb95b5813"
+                ],
+                "rationale": "등록된 합성 문서·메타데이터의 검토 범위 확인",
+                "requirement_key": "EU-OVERVIEW-001",
+                "reviewer": "시연 기준 검토자",
+                "state": "satisfied"
+              }
+            },
+            {
+              "action": "mapping_review",
+              "actor": "시연 기준 검토자",
+              "created_at": "2026-11-24T04:25:34.058075+00:00",
+              "id": 35,
+              "package_id": "c2dca22a-5ca3-4c52-88c0-e264b33df6be",
+              "payload": {
+                "applicability": "applicable",
+                "document_id": "938a236d-f312-47f8-8584-1914c9aabef2",
+                "evidence_ids": [
+                  "bfd47df5-a204-4b96-ad63-e0aea9094270"
+                ],
+                "rationale": "등록된 합성 문서·메타데이터의 검토 범위 확인",
+                "requirement_key": "EU-INTENDED_USE-001",
+                "reviewer": "시연 기준 검토자",
+                "state": "satisfied"
+              }
+            },
+            {
+              "action": "mapping_review",
+              "actor": "시연 기준 검토자",
+              "created_at": "2026-11-24T04:25:34.112168+00:00",
+              "id": 36,
+              "package_id": "c2dca22a-5ca3-4c52-88c0-e264b33df6be",
+              "payload": {
+                "applicability": "applicable",
+                "document_id": "767148f5-7516-46b5-b808-5a0473fea4ec",
+                "evidence_ids": [
+                  "826a928b-9cc1-4ed7-bbc7-c2062f15c5cb"
+                ],
+                "rationale": "등록된 합성 문서·메타데이터의 검토 범위 확인",
+                "requirement_key": "EU-PERFORMANCE-001",
+                "reviewer": "시연 기준 검토자",
+                "state": "satisfied"
+              }
+            },
+            {
+              "action": "mapping_review",
+              "actor": "시연 기준 검토자",
+              "created_at": "2026-11-24T04:25:34.147280+00:00",
+              "id": 37,
+              "package_id": "c2dca22a-5ca3-4c52-88c0-e264b33df6be",
+              "payload": {
+                "applicability": "applicable",
+                "document_id": "c164222f-9056-4c8b-ba5f-bff751207dd9",
+                "evidence_ids": [
+                  "95203ba2-2a6c-4fbe-bfff-232b52ff1a31"
+                ],
+                "rationale": "등록된 합성 문서·메타데이터의 검토 범위 확인",
+                "requirement_key": "EU-LABELING-001",
+                "reviewer": "시연 기준 검토자",
+                "state": "satisfied"
+              }
+            },
+            {
+              "action": "mapping_review",
+              "actor": "시연 기준 검토자",
+              "created_at": "2026-11-24T04:25:34.157370+00:00",
+              "id": 38,
+              "package_id": "c2dca22a-5ca3-4c52-88c0-e264b33df6be",
+              "payload": {
+                "applicability": "applicable",
+                "document_id": "0921c7c9-d5e4-458d-b543-33d550e5f20a",
+                "evidence_ids": [
+                  "19923c41-f9f4-49e8-aadb-dfb1379e989e"
+                ],
+                "rationale": "등록된 합성 문서·메타데이터의 검토 범위 확인",
+                "requirement_key": "EU-EVIDENCE_INDEX-001",
+                "reviewer": "시연 기준 검토자",
+                "state": "satisfied"
+              }
+            },
+            {
+              "action": "internal_complete",
+              "actor": "시연 기준 검토자",
+              "created_at": "2026-11-24T04:25:34.190601+00:00",
+              "id": 39,
+              "package_id": "c2dca22a-5ca3-4c52-88c0-e264b33df6be",
+              "payload": {
+                "note": "규제기관 허가·인증을 의미하지 않음"
+              }
+            },
+            {
+              "action": "version_created",
+              "actor": "최종 검토자",
+              "created_at": "2026-11-24T04:25:34.625165+00:00",
+              "id": 40,
+              "package_id": "e918f191-d489-4eb1-a44e-2a89b43403a2",
+              "payload": {
+                "documents": {
+                  "labeling": "a58791c9-bd32-417c-9f7c-e7bbb4c6fe9e",
+                  "overview": "5041da91-3006-4cee-b5ae-cfd125723809"
+                },
+                "evidence_replacements": {},
+                "parent_id": "c2dca22a-5ca3-4c52-88c0-e264b33df6be",
+                "reviewer": "최종 검토자"
+              }
+            },
+            {
+              "action": "product_change_approved",
+              "actor": "최종 검토자",
+              "created_at": "2026-11-24T04:25:34.629109+00:00",
+              "id": 41,
+              "package_id": "e918f191-d489-4eb1-a44e-2a89b43403a2",
+              "payload": {
+                "change_id": "e576bba6-a64b-47c3-ab0a-0597922e186b",
+                "product_revision_id": "3fa819e0-16d9-4e29-a421-db8a0836cb97"
+              }
+            },
+            {
+              "action": "version_created",
+              "actor": "가상 배포 검토자",
+              "created_at": "2026-11-25T06:52:42.855808+00:00",
+              "id": 76,
+              "package_id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+              "payload": {
+                "documents": {
+                  "labeling": "177c86fc-42bf-4fa6-a591-7ec6bca64497"
+                },
+                "evidence_replacements": {},
+                "parent_id": "e918f191-d489-4eb1-a44e-2a89b43403a2",
+                "reviewer": "가상 배포 검토자"
+              }
+            },
+            {
+              "action": "mapping_review",
+              "actor": "가상 문서 검토자",
+              "created_at": "2026-11-25T06:52:42.891902+00:00",
+              "id": 77,
+              "package_id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+              "payload": {
+                "applicability": "applicable",
+                "document_id": "5041da91-3006-4cee-b5ae-cfd125723809",
+                "evidence_ids": [
+                  "3ff31401-cbee-43f9-9c52-005bb95b5813"
+                ],
+                "rationale": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+                "requirement_key": "EU-OVERVIEW-001",
+                "reviewer": "가상 문서 검토자",
+                "state": "satisfied"
+              }
+            },
+            {
+              "action": "mapping_review",
+              "actor": "가상 문서 검토자",
+              "created_at": "2026-11-25T06:52:42.925042+00:00",
+              "id": 78,
+              "package_id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+              "payload": {
+                "applicability": "applicable",
+                "document_id": "938a236d-f312-47f8-8584-1914c9aabef2",
+                "evidence_ids": [
+                  "bfd47df5-a204-4b96-ad63-e0aea9094270"
+                ],
+                "rationale": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+                "requirement_key": "EU-INTENDED_USE-001",
+                "reviewer": "가상 문서 검토자",
+                "state": "satisfied"
+              }
+            },
+            {
+              "action": "mapping_review",
+              "actor": "가상 문서 검토자",
+              "created_at": "2026-11-25T06:52:42.941750+00:00",
+              "id": 79,
+              "package_id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+              "payload": {
+                "applicability": "applicable",
+                "document_id": "767148f5-7516-46b5-b808-5a0473fea4ec",
+                "evidence_ids": [
+                  "826a928b-9cc1-4ed7-bbc7-c2062f15c5cb"
+                ],
+                "rationale": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+                "requirement_key": "EU-PERFORMANCE-001",
+                "reviewer": "가상 문서 검토자",
+                "state": "satisfied"
+              }
+            },
+            {
+              "action": "mapping_review",
+              "actor": "가상 문서 검토자",
+              "created_at": "2026-11-25T06:52:42.975984+00:00",
+              "id": 80,
+              "package_id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+              "payload": {
+                "applicability": "applicable",
+                "document_id": "177c86fc-42bf-4fa6-a591-7ec6bca64497",
+                "evidence_ids": [
+                  "95203ba2-2a6c-4fbe-bfff-232b52ff1a31"
+                ],
+                "rationale": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+                "requirement_key": "EU-LABELING-001",
+                "reviewer": "가상 문서 검토자",
+                "state": "satisfied"
+              }
+            },
+            {
+              "action": "mapping_review",
+              "actor": "가상 문서 검토자",
+              "created_at": "2026-11-25T06:52:43.025136+00:00",
+              "id": 81,
+              "package_id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+              "payload": {
+                "applicability": "applicable",
+                "document_id": "0921c7c9-d5e4-458d-b543-33d550e5f20a",
+                "evidence_ids": [
+                  "19923c41-f9f4-49e8-aadb-dfb1379e989e"
+                ],
+                "rationale": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+                "requirement_key": "EU-EVIDENCE_INDEX-001",
+                "reviewer": "가상 문서 검토자",
+                "state": "satisfied"
+              }
+            },
+            {
+              "action": "internal_complete",
+              "actor": "가상 배포 검토자",
+              "created_at": "2026-11-25T06:52:43.059137+00:00",
+              "id": 82,
+              "package_id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+              "payload": {
+                "note": "규제기관 허가·인증을 의미하지 않음"
+              }
+            }
+          ],
+          "id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+          "mappings": [
+            {
+              "applicability": "applicable",
+              "clause": "Annex II 1.1(a)",
+              "document": {
+                "citation": "가상 메타데이터 COVID/overview §1; 제품명 변경 요청 e576bba6-a64b-47c3-ab0a-0597922e186b",
+                "content": "가상 제품 · 검토용 예시. COVID-19 항원 검사 가상 제품 · 명칭 r2의 제품 개요 메타데이터 초안. 실제 기술·성능 자료 및 수치는 미제공.",
+                "id": "5041da91-3006-4cee-b5ae-cfd125723809",
+                "product_id": "IVD-COVID-DEMO",
+                "revision": 2,
+                "section": "overview"
+              },
+              "evidence": [
+                {
+                  "citation": "가상://COVID/overview/r1",
+                  "id": "3ff31401-cbee-43f9-9c52-005bb95b5813",
+                  "key": "overview",
+                  "previous_id": null,
+                  "product_id": "IVD-COVID-DEMO",
+                  "revision": 1,
+                  "summary": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+                  "title": "제품 개요 가상 등록 자료"
+                }
+              ],
+              "key": "EU-OVERVIEW-001",
+              "mandatory": true,
+              "market": "EU",
+              "rationale": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+              "re_review": false,
+              "reviewer": "가상 문서 검토자",
+              "section": "overview",
+              "section_title": "제품 개요",
+              "source": {
+                "checked_on": "2026-11-24",
+                "market": "EU",
+                "number": "Regulation (EU) 2017/746",
+                "original_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0746",
+                "title": "Regulation (EU) 2017/746 of the European Parliament and of the Council of 5 April 2017 on in vitro diagnostic medical devices and repealing Directive 98/79/EC and Commission Decision 2010/227/EU",
+                "unverified": [
+                  "제품별 분류 및 제출 경로",
+                  "HIV/COVID 제품별 개별 적용성",
+                  "원문 조회 이후 추가 개정·특별규정의 포괄적 조사"
+                ],
+                "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0746-20250110",
+                "verification": "verified",
+                "verified_scope": "법령 번호·제목 대조, Annex II 제품 설명·사용 목적·기술문서, Annex I 20.2 표시사항, Article 47 및 Annex VIII 참조 확인. 제품별 적용·등급·경로는 미확정",
+                "version": "02017R0746-20250110; consolidated 2025-01-10"
+              },
+              "state": "satisfied",
+              "state_label": "충족"
+            },
+            {
+              "applicability": "applicable",
+              "clause": "Annex II 1.1(c)",
+              "document": {
+                "citation": "가상 메타데이터 COVID/intended_use §1",
+                "content": "가상 제품 · 검토용 예시. COVID-19 항원 검사 가상 제품의 사용 목적 메타데이터 초안. 실제 기술·성능 자료 및 수치는 미제공.",
+                "id": "938a236d-f312-47f8-8584-1914c9aabef2",
+                "product_id": "IVD-COVID-DEMO",
+                "revision": 1,
+                "section": "intended_use"
+              },
+              "evidence": [
+                {
+                  "citation": "가상://COVID/intended_use/r1",
+                  "id": "bfd47df5-a204-4b96-ad63-e0aea9094270",
+                  "key": "intended_use",
+                  "previous_id": null,
+                  "product_id": "IVD-COVID-DEMO",
+                  "revision": 1,
+                  "summary": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+                  "title": "사용 목적 가상 등록 자료"
+                }
+              ],
+              "key": "EU-INTENDED_USE-001",
+              "mandatory": true,
+              "market": "EU",
+              "rationale": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+              "re_review": false,
+              "reviewer": "가상 문서 검토자",
+              "section": "intended_use",
+              "section_title": "사용 목적",
+              "source": {
+                "checked_on": "2026-11-24",
+                "market": "EU",
+                "number": "Regulation (EU) 2017/746",
+                "original_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0746",
+                "title": "Regulation (EU) 2017/746 of the European Parliament and of the Council of 5 April 2017 on in vitro diagnostic medical devices and repealing Directive 98/79/EC and Commission Decision 2010/227/EU",
+                "unverified": [
+                  "제품별 분류 및 제출 경로",
+                  "HIV/COVID 제품별 개별 적용성",
+                  "원문 조회 이후 추가 개정·특별규정의 포괄적 조사"
+                ],
+                "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0746-20250110",
+                "verification": "verified",
+                "verified_scope": "법령 번호·제목 대조, Annex II 제품 설명·사용 목적·기술문서, Annex I 20.2 표시사항, Article 47 및 Annex VIII 참조 확인. 제품별 적용·등급·경로는 미확정",
+                "version": "02017R0746-20250110; consolidated 2025-01-10"
+              },
+              "state": "satisfied",
+              "state_label": "충족"
+            },
+            {
+              "applicability": "applicable",
+              "clause": "Annex II 6 / Annex XIII",
+              "document": {
+                "citation": "가상 메타데이터 COVID/performance §1",
+                "content": "가상 제품 · 검토용 예시. COVID-19 항원 검사 가상 제품의 성능평가 요약 메타데이터 초안. 실제 기술·성능 자료 및 수치는 미제공.",
+                "id": "767148f5-7516-46b5-b808-5a0473fea4ec",
+                "product_id": "IVD-COVID-DEMO",
+                "revision": 1,
+                "section": "performance"
+              },
+              "evidence": [
+                {
+                  "citation": "가상://성능 자료 §1",
+                  "id": "826a928b-9cc1-4ed7-bbc7-c2062f15c5cb",
+                  "key": "performance",
+                  "previous_id": null,
+                  "product_id": "IVD-COVID-DEMO",
+                  "revision": 1,
+                  "summary": "실제 성능값 없음. 시연을 위한 등록 자료 위치만 표시",
+                  "title": "가상 성능 자료 메타데이터"
+                }
+              ],
+              "key": "EU-PERFORMANCE-001",
+              "mandatory": true,
+              "market": "EU",
+              "rationale": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+              "re_review": false,
+              "reviewer": "가상 문서 검토자",
+              "section": "performance",
+              "section_title": "성능평가 요약",
+              "source": {
+                "checked_on": "2026-11-24",
+                "market": "EU",
+                "number": "Regulation (EU) 2017/746",
+                "original_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0746",
+                "title": "Regulation (EU) 2017/746 of the European Parliament and of the Council of 5 April 2017 on in vitro diagnostic medical devices and repealing Directive 98/79/EC and Commission Decision 2010/227/EU",
+                "unverified": [
+                  "제품별 분류 및 제출 경로",
+                  "HIV/COVID 제품별 개별 적용성",
+                  "원문 조회 이후 추가 개정·특별규정의 포괄적 조사"
+                ],
+                "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0746-20250110",
+                "verification": "verified",
+                "verified_scope": "법령 번호·제목 대조, Annex II 제품 설명·사용 목적·기술문서, Annex I 20.2 표시사항, Article 47 및 Annex VIII 참조 확인. 제품별 적용·등급·경로는 미확정",
+                "version": "02017R0746-20250110; consolidated 2025-01-10"
+              },
+              "state": "satisfied",
+              "state_label": "충족"
+            },
+            {
+              "applicability": "applicable",
+              "clause": "Annex I 20.2",
+              "document": {
+                "citation": "가상://표시/EU/39406bb1",
+                "content": "가상 제품 · 검토용 예시 / EU 표시사항 개정 39406bb1",
+                "id": "177c86fc-42bf-4fa6-a591-7ec6bca64497",
+                "product_id": "IVD-COVID-DEMO",
+                "revision": 5,
+                "section": "labeling"
+              },
+              "evidence": [
+                {
+                  "citation": "가상://COVID/labeling/r1",
+                  "id": "95203ba2-2a6c-4fbe-bfff-232b52ff1a31",
+                  "key": "labeling",
+                  "previous_id": null,
+                  "product_id": "IVD-COVID-DEMO",
+                  "revision": 1,
+                  "summary": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+                  "title": "표시사항 초안 가상 등록 자료"
+                }
+              ],
+              "key": "EU-LABELING-001",
+              "mandatory": true,
+              "market": "EU",
+              "rationale": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+              "re_review": false,
+              "reviewer": "가상 문서 검토자",
+              "section": "labeling",
+              "section_title": "표시사항 초안",
+              "source": {
+                "checked_on": "2026-11-24",
+                "market": "EU",
+                "number": "Regulation (EU) 2017/746",
+                "original_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0746",
+                "title": "Regulation (EU) 2017/746 of the European Parliament and of the Council of 5 April 2017 on in vitro diagnostic medical devices and repealing Directive 98/79/EC and Commission Decision 2010/227/EU",
+                "unverified": [
+                  "제품별 분류 및 제출 경로",
+                  "HIV/COVID 제품별 개별 적용성",
+                  "원문 조회 이후 추가 개정·특별규정의 포괄적 조사"
+                ],
+                "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0746-20250110",
+                "verification": "verified",
+                "verified_scope": "법령 번호·제목 대조, Annex II 제품 설명·사용 목적·기술문서, Annex I 20.2 표시사항, Article 47 및 Annex VIII 참조 확인. 제품별 적용·등급·경로는 미확정",
+                "version": "02017R0746-20250110; consolidated 2025-01-10"
+              },
+              "state": "satisfied",
+              "state_label": "충족"
+            },
+            {
+              "applicability": "applicable",
+              "clause": "Annex II introductory statement",
+              "document": {
+                "citation": "가상 메타데이터 COVID/evidence_index §1",
+                "content": "가상 제품 · 검토용 예시. COVID-19 항원 검사 가상 제품의 증빙 목록 메타데이터 초안. 실제 기술·성능 자료 및 수치는 미제공.",
+                "id": "0921c7c9-d5e4-458d-b543-33d550e5f20a",
+                "product_id": "IVD-COVID-DEMO",
+                "revision": 1,
+                "section": "evidence_index"
+              },
+              "evidence": [
+                {
+                  "citation": "가상://COVID/evidence_index/r1",
+                  "id": "19923c41-f9f4-49e8-aadb-dfb1379e989e",
+                  "key": "evidence_index",
+                  "previous_id": null,
+                  "product_id": "IVD-COVID-DEMO",
+                  "revision": 1,
+                  "summary": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+                  "title": "증빙 목록 가상 등록 자료"
+                }
+              ],
+              "key": "EU-EVIDENCE_INDEX-001",
+              "mandatory": true,
+              "market": "EU",
+              "rationale": "합성 문서 등록 내용과 시장별 기준 연결 확인",
+              "re_review": false,
+              "reviewer": "가상 문서 검토자",
+              "section": "evidence_index",
+              "section_title": "증빙 목록",
+              "source": {
+                "checked_on": "2026-11-24",
+                "market": "EU",
+                "number": "Regulation (EU) 2017/746",
+                "original_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0746",
+                "title": "Regulation (EU) 2017/746 of the European Parliament and of the Council of 5 April 2017 on in vitro diagnostic medical devices and repealing Directive 98/79/EC and Commission Decision 2010/227/EU",
+                "unverified": [
+                  "제품별 분류 및 제출 경로",
+                  "HIV/COVID 제품별 개별 적용성",
+                  "원문 조회 이후 추가 개정·특별규정의 포괄적 조사"
+                ],
+                "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0746-20250110",
+                "verification": "verified",
+                "verified_scope": "법령 번호·제목 대조, Annex II 제품 설명·사용 목적·기술문서, Annex I 20.2 표시사항, Article 47 및 Annex VIII 참조 확인. 제품별 적용·등급·경로는 미확정",
+                "version": "02017R0746-20250110; consolidated 2025-01-10"
+              },
+              "state": "satisfied",
+              "state_label": "충족"
+            }
+          ],
+          "market": "EU",
+          "parent_id": "e918f191-d489-4eb1-a44e-2a89b43403a2",
+          "product": {
+            "fictional": true,
+            "id": "IVD-COVID-DEMO",
+            "name": "COVID-19 항원 검사 가상 제품 · 명칭 r2"
+          },
+          "product_revision": 2,
+          "product_revision_id": "3fa819e0-16d9-4e29-a421-db8a0836cb97",
+          "regulatory_review": {
+            "change_review": {
+              "decided_at": "2026-11-24T04:25:34.579794+00:00",
+              "fictional_review": true,
+              "legal_procedure": "EU 가상 변경 절차 검토. 실제 제출 여부는 규제 검토 필요",
+              "reason": "EU 공식 근거 메타데이터와 변경 후보를 확인한 가상 판단",
+              "regulatory_status": "규제 검토 필요 · 가상 판단만 기록",
+              "reviewer": "EU 시장 검토자",
+              "source_ids": [
+                "EU-IVDR"
+              ],
+              "sources": [
+                {
+                  "checked_on": "2026-11-24",
+                  "market": "EU",
+                  "number": "Regulation (EU) 2017/746",
+                  "original_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0746",
+                  "title": "Regulation (EU) 2017/746 of the European Parliament and of the Council of 5 April 2017 on in vitro diagnostic medical devices and repealing Directive 98/79/EC and Commission Decision 2010/227/EU",
+                  "unverified": [
+                    "제품별 분류 및 제출 경로",
+                    "HIV/COVID 제품별 개별 적용성",
+                    "원문 조회 이후 추가 개정·특별규정의 포괄적 조사"
+                  ],
+                  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0746-20250110",
+                  "verification": "verified",
+                  "verified_scope": "법령 번호·제목 대조, Annex II 제품 설명·사용 목적·기술문서, Annex I 20.2 표시사항, Article 47 및 Annex VIII 참조 확인. 제품별 적용·등급·경로는 미확정",
+                  "version": "02017R0746-20250110; consolidated 2025-01-10"
+                }
+              ],
+              "submission_required": null
+            },
+            "classification": "가상 분류 검토 예시",
+            "fictional_review": true,
+            "rationale": "가상 메타데이터 및 등록 근거 확인; 실제 규제 확정 아님",
+            "reviewed_at": "2026-11-24T04:25:33.974945+00:00",
+            "reviewer": "EU 시장 검토자",
+            "source_ids": [
+              "EU-IVDR"
+            ],
+            "sources": [
+              {
+                "checked_on": "2026-11-24",
+                "market": "EU",
+                "number": "Regulation (EU) 2017/746",
+                "original_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0746",
+                "title": "Regulation (EU) 2017/746 of the European Parliament and of the Council of 5 April 2017 on in vitro diagnostic medical devices and repealing Directive 98/79/EC and Commission Decision 2010/227/EU",
+                "unverified": [
+                  "제품별 분류 및 제출 경로",
+                  "HIV/COVID 제품별 개별 적용성",
+                  "원문 조회 이후 추가 개정·특별규정의 포괄적 조사"
+                ],
+                "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0746-20250110",
+                "verification": "verified",
+                "verified_scope": "법령 번호·제목 대조, Annex II 제품 설명·사용 목적·기술문서, Annex I 20.2 표시사항, Article 47 및 Annex VIII 참조 확인. 제품별 적용·등급·경로는 미확정",
+                "version": "02017R0746-20250110; consolidated 2025-01-10"
+              }
+            ],
+            "submission_route": "가상 내부 검토 경로"
+          },
+          "regulatory_status": "규제 검토 필요",
+          "requests": [],
+          "status": "internal_complete",
+          "unresolved": [],
+          "unverified_sources": [],
+          "version": 3,
+          "watermark": "가상 제품 · 검토용 예시",
+          "work_for_change_id": null
+        }
+      },
+      "registered_at": "2026-11-25T06:52:43.125209+00:00",
+      "revision": "3fa819e0-16d9-4e29-a421-db8a0836cb97",
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": null,
+      "evidence_ids": [],
+      "id": "50644c9f-951d-45fc-b718-573d77f9a7c1",
+      "key": "distribution_plan:50644c9f-951d-45fc-b718-573d77f9a7c1",
+      "kind": "distribution_plan",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": "가상 배포 검토자",
+      "reason": "가상 제품 · 검토용 예시 승인 개정본 배포",
+      "record": {
+        "blockers": [],
+        "change_id": null,
+        "confirmations": [
+          {
+            "confirmed_at": "2026-11-25T15:52:43.158511+09:00",
+            "department": "생산",
+            "document_id": "177c86fc-42bf-4fa6-a591-7ec6bca64497",
+            "id": "0586b4f8-1323-4a5b-81bf-3be24f7936eb",
+            "registered_at": "2026-11-25T06:52:43.173400+00:00",
+            "reviewer": "가상 배포 검토자"
+          },
+          {
+            "confirmed_at": "2026-11-25T15:52:43.176866+09:00",
+            "department": "품질",
+            "document_id": "177c86fc-42bf-4fa6-a591-7ec6bca64497",
+            "id": "76d1cce8-bc2d-470e-bc06-8ea75f13daac",
+            "registered_at": "2026-11-25T06:52:43.176866+00:00",
+            "reviewer": "가상 배포 검토자"
+          }
+        ],
+        "conflicting_plan_ids": [],
+        "created_at": "2026-11-25T06:52:43.141885+00:00",
+        "definition": {
+          "change_id": null,
+          "departments": [
+            "생산",
+            "품질"
+          ],
+          "document": {
+            "citation": "가상://표시/EU/39406bb1",
+            "content": "가상 제품 · 검토용 예시 / EU 표시사항 개정 39406bb1",
+            "id": "177c86fc-42bf-4fa6-a591-7ec6bca64497",
+            "product_id": "IVD-COVID-DEMO",
+            "revision": 5,
+            "section": "labeling"
+          },
+          "document_id": "177c86fc-42bf-4fa6-a591-7ec6bca64497",
+          "document_type": "labeling",
+          "effective_from": "2026-11-27",
+          "effective_until": "2027-02-23",
+          "lot_ids": [
+            "c47d9ee9-6a14-4145-941e-980ef693eb92"
+          ],
+          "market": "EU",
+          "package_id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+          "package_version": 3,
+          "product_id": "IVD-COVID-DEMO",
+          "product_revision_id": "3fa819e0-16d9-4e29-a421-db8a0836cb97",
+          "reason": "가상 제품 · 검토용 예시 승인 개정본 배포",
+          "reviewer": "가상 배포 검토자",
+          "watermark": "가상 제품 · 검토용 예시"
+        },
+        "document_id": "177c86fc-42bf-4fa6-a591-7ec6bca64497",
+        "document_type": "labeling",
+        "family_id": "c250d268-d033-4212-b3b1-fc24bca9e841",
+        "history": [
+          {
+            "created_at": "2026-11-25T06:52:43.141885+00:00",
+            "id": "2ed919f4-baa6-4362-b0e4-bbc195a3ff47",
+            "kind": "planned",
+            "previous_plan_id": null,
+            "reason": "가상 제품 · 검토용 예시 승인 개정본 배포",
+            "reviewer": "가상 배포 검토자"
+          },
+          {
+            "created_at": "2026-11-25T06:52:43.158511+00:00",
+            "id": "200b0791-4650-4223-800e-9b1ab33eae91",
+            "kind": "state_changed",
+            "reason": "필수 부서에 정확한 문서 개정본 배포",
+            "reviewer": "가상 배포 검토자",
+            "state": "pending"
+          },
+          {
+            "confirmed_at": "2026-11-25T15:52:43.158511+09:00",
+            "created_at": "2026-11-25T06:52:43.173400+00:00",
+            "department": "생산",
+            "document_id": "177c86fc-42bf-4fa6-a591-7ec6bca64497",
+            "id": "38a5fe7a-f1cb-47f9-b37c-6c553e92ca03",
+            "kind": "department_confirmed",
+            "reviewer": "가상 배포 검토자"
+          },
+          {
+            "confirmed_at": "2026-11-25T15:52:43.176866+09:00",
+            "created_at": "2026-11-25T06:52:43.176866+00:00",
+            "department": "품질",
+            "document_id": "177c86fc-42bf-4fa6-a591-7ec6bca64497",
+            "id": "99efe83e-c057-4eec-8599-f5fe91fbf355",
+            "kind": "department_confirmed",
+            "reviewer": "가상 배포 검토자"
+          },
+          {
+            "created_at": "2026-11-25T06:52:43.191770+00:00",
+            "id": "0d58b733-02da-4fc9-b099-ca7c9d2da3e2",
+            "kind": "state_changed",
+            "reason": "필수 부서 확인과 로트·기간 충돌 없음 확인",
+            "reviewer": "가상 배포 검토자",
+            "state": "ready"
+          }
+        ],
+        "id": "50644c9f-951d-45fc-b718-573d77f9a7c1",
+        "market": "EU",
+        "missing_departments": [],
+        "package_id": "2fecc398-6aba-490d-b9ee-e6ae0e40b355",
+        "product_id": "IVD-COVID-DEMO",
+        "state": "ready",
+        "state_label": "적용 가능",
+        "version": 1
+      },
+      "registered_at": "2026-11-25T06:52:43.141885+00:00",
+      "revision": 1,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": "2026-11-25T06:52:43.141885+00:00",
+      "evidence_ids": [],
+      "id": "2ed919f4-baa6-4362-b0e4-bbc195a3ff47",
+      "key": "distribution_review:2ed919f4-baa6-4362-b0e4-bbc195a3ff47",
+      "kind": "distribution_review",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": "가상 배포 검토자",
+      "reason": "가상 제품 · 검토용 예시 승인 개정본 배포",
+      "record": {
+        "id": "2ed919f4-baa6-4362-b0e4-bbc195a3ff47",
+        "kind": "planned",
+        "plan_id": "50644c9f-951d-45fc-b718-573d77f9a7c1",
+        "previous_plan_id": null,
+        "reason": "가상 제품 · 검토용 예시 승인 개정본 배포",
+        "reviewer": "가상 배포 검토자"
+      },
+      "registered_at": "2026-11-25T06:52:43.141885+00:00",
+      "revision": null,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": "2026-11-25T06:52:43.158511+00:00",
+      "evidence_ids": [],
+      "id": "200b0791-4650-4223-800e-9b1ab33eae91",
+      "key": "distribution_review:200b0791-4650-4223-800e-9b1ab33eae91",
+      "kind": "distribution_review",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": "가상 배포 검토자",
+      "reason": "필수 부서에 정확한 문서 개정본 배포",
+      "record": {
+        "id": "200b0791-4650-4223-800e-9b1ab33eae91",
+        "kind": "state_changed",
+        "plan_id": "50644c9f-951d-45fc-b718-573d77f9a7c1",
+        "reason": "필수 부서에 정확한 문서 개정본 배포",
+        "reviewer": "가상 배포 검토자",
+        "state": "pending"
+      },
+      "registered_at": "2026-11-25T06:52:43.158511+00:00",
+      "revision": null,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": "2026-11-25T15:52:43.158511+09:00",
+      "evidence_ids": [],
+      "id": "0586b4f8-1323-4a5b-81bf-3be24f7936eb",
+      "key": "distribution_confirmation:0586b4f8-1323-4a5b-81bf-3be24f7936eb",
+      "kind": "distribution_confirmation",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": "가상 배포 검토자",
+      "reason": null,
+      "record": {
+        "confirmed_at": "2026-11-25T15:52:43.158511+09:00",
+        "department": "생산",
+        "document_id": "177c86fc-42bf-4fa6-a591-7ec6bca64497",
+        "id": "0586b4f8-1323-4a5b-81bf-3be24f7936eb",
+        "plan_id": "50644c9f-951d-45fc-b718-573d77f9a7c1",
+        "reviewer": "가상 배포 검토자"
+      },
+      "registered_at": "2026-11-25T06:52:43.173400+00:00",
+      "revision": 1,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": "2026-11-25T06:52:43.173400+00:00",
+      "evidence_ids": [],
+      "id": "38a5fe7a-f1cb-47f9-b37c-6c553e92ca03",
+      "key": "distribution_review:38a5fe7a-f1cb-47f9-b37c-6c553e92ca03",
+      "kind": "distribution_review",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": "가상 배포 검토자",
+      "reason": null,
+      "record": {
+        "confirmed_at": "2026-11-25T15:52:43.158511+09:00",
+        "department": "생산",
+        "document_id": "177c86fc-42bf-4fa6-a591-7ec6bca64497",
+        "id": "38a5fe7a-f1cb-47f9-b37c-6c553e92ca03",
+        "kind": "department_confirmed",
+        "plan_id": "50644c9f-951d-45fc-b718-573d77f9a7c1",
+        "reviewer": "가상 배포 검토자"
+      },
+      "registered_at": "2026-11-25T06:52:43.173400+00:00",
+      "revision": null,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": "2026-11-25T15:52:43.176866+09:00",
+      "evidence_ids": [],
+      "id": "76d1cce8-bc2d-470e-bc06-8ea75f13daac",
+      "key": "distribution_confirmation:76d1cce8-bc2d-470e-bc06-8ea75f13daac",
+      "kind": "distribution_confirmation",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": "가상 배포 검토자",
+      "reason": null,
+      "record": {
+        "confirmed_at": "2026-11-25T15:52:43.176866+09:00",
+        "department": "품질",
+        "document_id": "177c86fc-42bf-4fa6-a591-7ec6bca64497",
+        "id": "76d1cce8-bc2d-470e-bc06-8ea75f13daac",
+        "plan_id": "50644c9f-951d-45fc-b718-573d77f9a7c1",
+        "reviewer": "가상 배포 검토자"
+      },
+      "registered_at": "2026-11-25T06:52:43.176866+00:00",
+      "revision": 1,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": "2026-11-25T06:52:43.176866+00:00",
+      "evidence_ids": [],
+      "id": "99efe83e-c057-4eec-8599-f5fe91fbf355",
+      "key": "distribution_review:99efe83e-c057-4eec-8599-f5fe91fbf355",
+      "kind": "distribution_review",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": "가상 배포 검토자",
+      "reason": null,
+      "record": {
+        "confirmed_at": "2026-11-25T15:52:43.176866+09:00",
+        "department": "품질",
+        "document_id": "177c86fc-42bf-4fa6-a591-7ec6bca64497",
+        "id": "99efe83e-c057-4eec-8599-f5fe91fbf355",
+        "kind": "department_confirmed",
+        "plan_id": "50644c9f-951d-45fc-b718-573d77f9a7c1",
+        "reviewer": "가상 배포 검토자"
+      },
+      "registered_at": "2026-11-25T06:52:43.176866+00:00",
+      "revision": null,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": "2026-11-25T06:52:43.191770+00:00",
+      "evidence_ids": [],
+      "id": "0d58b733-02da-4fc9-b099-ca7c9d2da3e2",
+      "key": "distribution_review:0d58b733-02da-4fc9-b099-ca7c9d2da3e2",
+      "kind": "distribution_review",
+      "market": "EU",
+      "occurred_at": null,
+      "owner": "가상 배포 검토자",
+      "reason": "필수 부서 확인과 로트·기간 충돌 없음 확인",
+      "record": {
+        "id": "0d58b733-02da-4fc9-b099-ca7c9d2da3e2",
+        "kind": "state_changed",
+        "plan_id": "50644c9f-951d-45fc-b718-573d77f9a7c1",
+        "reason": "필수 부서 확인과 로트·기간 충돌 없음 확인",
+        "reviewer": "가상 배포 검토자",
+        "state": "ready"
+      },
+      "registered_at": "2026-11-25T06:52:43.191770+00:00",
+      "revision": null,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": null,
+      "evidence_ids": [],
+      "id": "8a04bb11-5d5c-4699-b323-264f4db0f916",
+      "key": "complaint:8a04bb11-5d5c-4699-b323-264f4db0f916",
+      "kind": "complaint",
+      "market": "EU",
+      "occurred_at": "2026-11-25",
+      "owner": "가상 포장 담당자",
+      "reason": null,
+      "record": {
+        "claimed_lot": "DIST-COVID-39406bb1",
+        "confirmed_cause": null,
+        "created_at": "2026-11-25T06:52:43.225054+00:00",
+        "description": "가상 제품 · 검토용 예시 / 시장별 표시사항 발효일 확인",
+        "due_date": "2026-12-02",
+        "duplicate_of": null,
+        "evidence_ids": [],
+        "hypothesis": null,
+        "id": "8a04bb11-5d5c-4699-b323-264f4db0f916",
+        "lot_id": "c47d9ee9-6a14-4145-941e-980ef693eb92",
+        "market": "EU",
+        "observed_facts": "동일 로트 번호의 시장별 배포 기준을 합성 자료로 확인",
+        "owner": "가상 포장 담당자",
+        "problem_type": "missing_lot_label",
+        "product_id": "IVD-COVID-DEMO",
+        "received_on": "2026-11-25",
+        "reporting_review": null,
+        "status": "investigating",
+        "synthetic": true
+      },
+      "registered_at": "2026-11-25T06:52:43.225054+00:00",
+      "revision": null,
+      "state": "linked",
+      "state_label": "연결됨"
+    },
+    {
+      "decided_at": "2026-11-25T06:52:43.225054+00:00",
+      "evidence_ids": [],
+      "id": "34",
+      "key": "complaint_review:34",
+      "kind": "complaint_review",
+      "market": "EU",
+      "occurred_at": "2026-11-25",
+      "owner": "가상 배포 검토자",
+      "reason": "received",
+      "record": {
+        "action": "received",
+        "actor": "가상 배포 검토자",
+        "complaint_id": "8a04bb11-5d5c-4699-b323-264f4db0f916",
+        "created_at": "2026-11-25T06:52:43.225054+00:00",
+        "id": 34,
+        "payload": {
+          "description": "가상 제품 · 검토용 예시 / 시장별 표시사항 발효일 확인",
+          "due_date": "2026-12-02",
+          "evidence_ids": [],
+          "lot_number": "DIST-COVID-39406bb1",
+          "market": "EU",
+          "observed_facts": "동일 로트 번호의 시장별 배포 기준을 합성 자료로 확인",
+          "owner": "가상 포장 담당자",
+          "problem_type": "missing_lot_label",
+          "product_id": "IVD-COVID-DEMO",
+          "received_on": "2026-11-25",
+          "reviewer": "가상 배포 검토자",
+          "synthetic": true
+        }
+      },
+      "registered_at": "2026-11-25T06:52:43.225054+00:00",
+      "revision": null,
+      "state": "linked",
+      "state_label": "연결됨"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "gap:capa",
+      "kind": "capa",
+      "owner": "가상 감사 담당자",
+      "reason": "capa 연결 자료 없음"
+    },
+    {
+      "id": "gap:effectiveness",
+      "kind": "effectiveness",
+      "owner": "가상 감사 담당자",
+      "reason": "effectiveness 연결 자료 없음"
+    },
+    {
+      "id": "gap:recall",
+      "kind": "recall",
+      "owner": "가상 감사 담당자",
+      "reason": "recall 연결 자료 없음"
+    },
+    {
+      "id": "gap:reporting:EU",
+      "kind": "market_reporting",
+      "market": "EU",
+      "owner": "가상 감사 담당자",
+      "reason": "시장별 보고 검토 미연결"
+    }
+  ],
+  "version": 1,
+  "watermark": "가상 제품 · 검토용 예시"
+}

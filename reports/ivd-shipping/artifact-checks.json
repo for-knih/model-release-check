@@ -1,0 +1,39 @@
+{
+  "hiv-hold": {
+    "package_id": "1fcf30eb-6358-436e-9b22-ae3d640da7c4",
+    "matches_stored_zip": true,
+    "cli_exit_code": 0,
+    "shipping_state": "hold",
+    "verification_versions": 1,
+    "approval_count": 0
+  },
+  "hiv-shipped": {
+    "package_id": "1eee044c-edba-40f0-ba73-a552f36161e5",
+    "matches_stored_zip": true,
+    "cli_exit_code": 0,
+    "shipping_state": "shipped",
+    "verification_versions": 2,
+    "approval_count": 1
+  },
+  "covid-kr": {
+    "package_id": "fcfd887d-d0b8-4ca6-8f54-496b798cf1e1",
+    "matches_stored_zip": true,
+    "cli_exit_code": 0,
+    "shipping_state": "awaiting_approval",
+    "verification_versions": 1,
+    "approval_count": 0
+  },
+  "covid-eu": {
+    "package_id": "72144b1e-3926-4cb7-b7a0-9c6768208856",
+    "matches_stored_zip": true,
+    "cli_exit_code": 0,
+    "shipping_state": "hold",
+    "verification_versions": 2,
+    "approval_count": 1
+  },
+  "market_versions_independent": true,
+  "date_change_invalidates_approval": true,
+  "legacy_records_preserved": 8,
+  "frontend_http_status": 200,
+  "browser_interaction_verified": false
+}

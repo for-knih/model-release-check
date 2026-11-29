@@ -1,0 +1,60 @@
+{
+  "hiv-75-target": {
+    "matches_stored_zip": true,
+    "cli_exit_code": 0,
+    "balance": {
+      "approved_quantity": 100,
+      "cancelled_quantity": 25,
+      "effective_shipped_quantity": 75,
+      "formula": "승인 수량 − 누적 유효 출고 수량 − 취소한 미출고 수량",
+      "physical_return_quantity": 0,
+      "remaining_quantity": 0
+    },
+    "shipment_count": 2
+  },
+  "hiv-corrected-return": {
+    "matches_stored_zip": true,
+    "cli_exit_code": 0,
+    "balance": {
+      "approved_quantity": 100,
+      "cancelled_quantity": 25,
+      "effective_shipped_quantity": 70,
+      "formula": "승인 수량 − 누적 유효 출고 수량 − 취소한 미출고 수량",
+      "physical_return_quantity": 5,
+      "remaining_quantity": 5
+    },
+    "shipment_count": 2
+  },
+  "covid-remaining-hold": {
+    "matches_stored_zip": true,
+    "cli_exit_code": 0,
+    "balance": {
+      "approved_quantity": 100,
+      "cancelled_quantity": 0,
+      "effective_shipped_quantity": 40,
+      "formula": "승인 수량 − 누적 유효 출고 수량 − 취소한 미출고 수량",
+      "physical_return_quantity": 0,
+      "remaining_quantity": 60
+    },
+    "shipment_count": 1
+  },
+  "covid-completed": {
+    "matches_stored_zip": true,
+    "cli_exit_code": 0,
+    "balance": {
+      "approved_quantity": 100,
+      "cancelled_quantity": 0,
+      "effective_shipped_quantity": 100,
+      "formula": "승인 수량 − 누적 유효 출고 수량 − 취소한 미출고 수량",
+      "physical_return_quantity": 0,
+      "remaining_quantity": 0
+    },
+    "shipment_count": 2
+  },
+  "recall_v1_preserved_75": true,
+  "recall_v2_effective_70": true,
+  "return_does_not_restore_available_quantity": true,
+  "first_slip_basis_preserved": true,
+  "frontend_http_status": 200,
+  "browser_qa_included_in_this_script": false
+}

@@ -1,5 +1,22 @@
 # AI 모델 변경 검증 플랫폼 · model-release-check
 
+## IVD 시장별 보고 검토·기한 관리 (2026-11-25)
+
+국내·EU별 독립 보고 판단, 근거·규칙·휴일 달력 버전, 기한 정정 이력, 담당자 작업함, 중복 없는 내부 알림, 초기·후속 보고서와 수동 모의 제출 이력을 추가했습니다. **가상 내부 규칙**으로 시연하며 기관 제출 기능은 없습니다. 화면: `http://localhost:8080/?reporting=1`.
+
+[요구사항 정의표·Mermaid ERD·API·3분 데모](docs/ivd-market-reporting.md), [실제 검증 결과·환경 제한](reports/ivd-reporting/validation.md).
+
+```powershell
+python -m alembic upgrade head
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+# 별도 터미널
+python scripts/demo_ivd_reporting.py
+python scripts/verify_ivd_reporting.py
+python -m pytest tests -q
+```
+
+0009 마이그레이션을 적용했습니다. SQLite 전체 회귀 **101개 통과 / PostgreSQL 전용 4개 제외**, TypeScript·Vite 빌드와 HTTP·한국어 화면 확인을 완료했습니다. 이번 0009 PostgreSQL 재검증은 기존 클러스터 복구 지연으로 미완료이며, 아래의 PostgreSQL 46개 결과는 이전 0008 기능 검증입니다. 외부 AI·기관 제출·원격 푸시는 하지 않았습니다.
+
 한국어 쇼핑몰 문의를 **배송 / 환불 / 결제 / 기타**로 분류하는 두 모델을 같은 평가 세트에서 비교합니다. 전체 정확도 상승과 함께 환불 품질 회귀·실패 원문을 확인하고 검토자의 최종 결정을 기록합니다. PR 검증 CLI, 별도 실패 분석, 출처를 보존하는 다음 평가 세트 생성을 포함한 AI 백엔드 포트폴리오 프로젝트입니다.
 
 ## 실행 · Docker Compose
@@ -14,7 +31,7 @@ docker compose logs -f api worker
 
 화면 http://localhost:8080 / API 문서 http://localhost:8000/docs
 
-PostgreSQL·Redis 준비 → Alembic `0001 → 0002 → 0003 → 0004 → 0005 → 0006` → API·RQ 워커 순서로 시작합니다. 호스트 API·화면은 loopback에 바인딩하며 DB/Redis 포트는 공개하지 않습니다. `.env`는 Git에 포함하지 않습니다. 기본 비밀번호는 로컬 데모용입니다. `docker compose down`은 DB 볼륨을 보존합니다. `down -v`는 DB를 삭제합니다.
+PostgreSQL·Redis 준비 → Alembic `0001 → 0002 → 0003 → 0004 → 0005 → 0006 → 0007 → 0008` → API·RQ 워커 순서로 시작합니다. 호스트 API·화면은 loopback에 바인딩하며 DB/Redis 포트는 공개하지 않습니다. `.env`는 Git에 포함하지 않습니다. 기본 비밀번호는 로컬 데모용입니다. `docker compose down`은 DB 볼륨을 보존합니다. `down -v`는 DB를 삭제합니다.
 
 ### Docker 없는 개발 실행
 
@@ -798,3 +815,710 @@ python -m pytest tests -q -p no:cacheprovider
 SQLite API·마이그레이션·동시 제품 확정 CAS·pytest·TypeScript·Vite 빌드 및 HTTP 데모를 로컬에서 검증합니다. Docker가 없는 환경에서는 Compose/PostgreSQL 행 잠금/Redis/RQ의 실제 통합은 미검증입니다. 실제 HIV/COVID 임상 성능, 실제 유통 자료, 실제품 보고 필요 여부·법정 기한을 검증하지 않았습니다. 공식 근거 등록 내역은 기존 `data/ivd_sources.json`과 `reports/ivd/source-verification.json`을 재사용하며 이번 PMS 데모에서 보고 조항·기한을 새로 공식 확인하거나 자동 확정하지 않습니다. 가상 시장 판단은 계속 ‘규제 검토 필요’입니다. 외부 배포·원격 푸시·기관 제출은 하지 않습니다.
 
 최종 로컬 검증(2026-11-24): **75 tests passed**, Alembic **0006 head**, TypeScript·Vite 빌드 성공. 두 제품의 HTTP 데모와 저장 기록/보고서 대조를 완료했습니다. 상세 변경 파일·실측값·환경 제한은 [검증 기록](reports/ivd-pms/validation.md), 실제 테스트 로그는 [test-results.txt](reports/ivd-pms/test-results.txt)에 있습니다.
+
+
+# IVD 로트 출고 추적·회수 관리
+
+기존 `Lot`의 제품 개정본·당시 패키지 스냅샷, 불만·CAPA 연결, 증빙과 검토자 기록을 재사용합니다. 두 예시와 보고서는 **가상 제품 · 검토용 예시**이며 합성 거래처·출고·회수 자료입니다. 실제 회수의 법적 절차나 기관 보고 여부를 자동 판단하지 않습니다. 통보 초안 다운로드와 담당자의 실제 통보 이력 기록만 제공하며 이메일 발송·기관 제출은 없습니다. AI 키는 필요 없습니다.
+
+## 실행·마이그레이션
+
+기존 환경에서 저장소 루트 기준:
+
+```bash
+pip install -r requirements.txt
+python -m alembic upgrade head
+python -m alembic current
+QUEUE_MODE=thread python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+PowerShell에서는 `$env:QUEUE_MODE='thread'`를 별도로 설정한 뒤 `python -m uvicorn ...`을 실행합니다. 기본 DB는 SQLite `local.db`, PostgreSQL은 `DATABASE_URL`로 선택합니다. Compose를 사용할 수 있는 환경은 `docker compose up --build -d`로 실행하며 시작 마이그레이션의 최신 버전은 `0007`입니다. `0007`은 출고 원본/정정본, 회수 검토/대상 개정본/거래처/수량 계정/입고 정정 원장/예외 결정/감사 이력/보고서 테이블을 추가합니다. 기존 로트·불만·CAPA·문서를 변경하지 않습니다.
+
+```bash
+cd frontend
+npm ci
+npm run build
+cd ..
+python -m http.server 8080 --bind 127.0.0.1 --directory frontend/dist
+```
+
+화면 `http://localhost:8080/?recall=1`, API 문서 `http://localhost:8000/docs`. 불만·CAPA 화면의 ‘이 불만·CAPA에서 회수 검토 생성’ 링크를 사용할 수도 있습니다.
+
+## 요구사항 정의표
+
+| ID | 검증 조건 | 근거 테스트 (`tests/test_ivd_recall.py`) |
+|---|---|---|
+| REC-001 | CSV 필수 값·수량·날짜·제품/시장/로트와 중복 전표/행 검증, 등록 전 오류 표시 | `test_csv_preview_errors_duplicate_file_and_original_after_correction` |
+| REC-002 | 같은 파일 재등록은 0행 추가, 출고 정정 후 원본 파일 재등록도 원래 수량으로 덮어쓰지 않음 | 위 CSV 테스트 |
+| REC-003 | 타 제품 로트와 잘못된 시장 선택 거부, 통보 초안 다운로드로 통보일이 확정되지 않음 | `test_other_product_lot_rejected_and_notice_does_not_notify` |
+| REC-004 | 부분 회수 누적·원본 연결 정정·키 재전송, DB에서 수량 상한 강제 | `test_partial_receipts_corrections_and_replay` |
+| REC-005 | 출고 정정 차이 표시, 새 대상 v2에서도 v1과 처리 누적 보존, 기존 통보·회신은 구 개정본으로 식별 | `test_target_revision_preserved_after_shipping_change_and_old_notice_stale` |
+| REC-006 | 미회신·미해결·증빙 누락은 종결 제한, 잔량 예외의 수량/근거/검토자/시점 저장, CAPA 판정 독립 | `test_closure_blockers_exception_and_separate_capa_effectiveness`, `test_missing_processing_evidence_blocks_closure` |
+| REC-007 | 서로 다른 동시 입고는 초과 요청 거부, 같은 키 동시 요청은 동일 ID | `test_real_concurrent_receipts_cannot_exceed_target` (두 매개변수) |
+| REC-008 | 오래된 미리보기와 기처리 수량 미만으로의 대상 축소 거부 | `test_stale_preview_and_reduction_below_processed_are_rejected` |
+| DB-007 | 마이그레이션 왕복과 기존 PMS 보존, 회수 수량 CHECK 존재 | `tests/test_migrations.py::test_recall_migration_preserves_pms_and_quantity_constraint` |
+
+## CSV와 정정
+
+CSV 헤더 순서:
+
+```csv
+product_id,lot_number,customer,market,shipped_on,quantity,slip_no,line_no
+IVD-HIV-DEMO,등록된-로트번호,가상 거래처 A,EU,2026-11-24,100,DEMO-SLIP-001,1
+IVD-HIV-DEMO,등록된-로트번호,가상 거래처 B,EU,2026-11-24,80,DEMO-SLIP-001,2
+```
+
+기존 로트 원장에서 번호·시장·제품을 확인한 값으로 바꿉니다. 출고일은 실제 기록일 기준 오늘까지, 신규 출고 수량은 양의 정수입니다. 같은 전표에 여러 행을 등록할 수 있으므로 **전표 번호 + 행 번호**가 전역 유일 식별자입니다. 파일 내 같은 식별자 반복은 오류로 반환하고 전체 등록을 막습니다. DB에 있는 원본과 같은 식별자·내용은 중복으로 표시해 건너뜁니다. 같은 식별자의 다른 내용은 충돌로 처리하여 정정 API 사용을 요구합니다.
+
+미리보기는 행 번호별 오류·중복과 파일 해시를 반환합니다. 등록은 같은 파일·해시로 재검증한 뒤 한 트랜잭션으로 저장합니다. 동시 등록도 DB 유일 제약이 중복 집계를 막습니다. 원본은 불변이며 출고 수량 정정은 `expected_version`과 사유·검토자를 받아 새 개정본을 만듭니다. 최초 CSV를 다시 올려도 정정 후 수량을 원래 값으로 되돌리지 않습니다. 수량 0 정정은 출고 취소를 나타낼 수 있습니다.
+
+## 대상·수량·검토 규칙
+
+- `준비 중 → 대상 확정 → 회수 진행 → 종결 검토 → 내부 종결`. 완료 전 자료를 추가하면 다시 회수 진행 상태에서 종결 검토를 요청합니다.
+- 대상은 선택한 제품의 등록 로트와 해당 시장으로 정해집니다. `markets`를 명시하면 선택 로트의 시장 집합과 일치해야 하며 생략하면 로트에서 확정합니다. 거래처·시장·로트별 출고 전표/행/정정 개정 ID와 대상 수량, 당시 확정 제품명·문서 패키지를 스냅샷으로 보존합니다.
+- 확정은 미리보기 지문과 현재 출고 기록을 비교합니다. 같은 지문 재전송은 같은 개정본이며, 출고가 바뀌었으면 409입니다. 이후 출고 정정/추가가 있으면 차이를 표시하고 검토자가 새 대상 개정본을 확정해야 합니다. v1/v2의 거래처별 전후 수량과 차이를 별도로 조회합니다.
+- 새 대상은 기존 처리 누적을 이어받고 과거 대상 참조는 보존합니다. 이미 처리된 수량보다 작은 대상으로 축소하는 요청은 거부합니다. 잘못된 처리 원장이면 원본에 연결한 정정을 먼저 검토합니다. 새 대상 개정본에는 통보·회신을 새로 확인해야 하며 이전 개정본의 회신을 자동 승계해 완료로 계산하지 않습니다.
+- **실물 회수 + 현장 처리 ≤ 대상**을 SQL 조건부 갱신과 `ck_recall_quantity_limit` DB CHECK로 강제합니다. 회수 건의 직렬화 갱신을 첫 쓰기로 수행해 SQLite/PostgreSQL에서 같은 건의 입고·개정·종결을 순서대로 처리합니다. 출고 정정도 해당 제품의 회수 잠금을 사용합니다.
+- 입고는 부분 수량을 여러 번 추가할 수 있습니다. `(recall_id, Idempotency-Key)`가 같고 본문이 같으면 기존 입고 ID를 반환하고, 본문이 다르면 409입니다. 화면은 실패 시 같은 키를 유지하고 성공 후 다음 부분 회수를 위한 새 키를 만듭니다.
+- 입고 정정은 마지막 정정본 `previous_id`와 **정정 후 해당 입고 건의 절대 수량**을 받습니다. 이전 수량과의 차이만 누적에 반영합니다. 원본과 모든 정정본을 보존하고 같은 원본을 둘로 정정하는 것은 DB 유일 제약으로 거부합니다.
+- 통보일은 초안 생성일이 아닙니다. 담당자가 실제 통보일·회신 기한·담당자·근거를 기록할 때만 확정됩니다. 거래처 회신에는 내용·담당자·증빙을 기록하고, 미해결 수량은 사용 완료/소재 미확인 등의 사유와 근거를 계정별로 연결합니다. 사유 기록은 수량을 회수로 바꾸지 않습니다.
+- 종결은 현재 대상의 미통보·미회신, 출고 변경, 처리 원장/누적 불일치, 처리 증빙 누락, 미해결 수량의 예외 미검토를 ID와 사유로 반환합니다. 예외에는 현재 잔량과 같은 수량·판단 사유·근거·검토자·결정 시점이 필요합니다. 잔량은 예외 후에도 ‘미해결’로 남으며 실물 회수율에 포함하지 않습니다.
+- 실물 회수율은 `실물 회수 / 대상 수량`입니다. 현장 처리와 미회수 예외를 더해 실물 회수율을 높이지 않습니다. 내부 종결은 CAPA 효과성의 통과나 종결을 자동으로 바꾸지 않습니다. 양쪽 상세와 보고서에 근거 링크·ID가 있습니다.
+- 내부 종결한 기록은 변경하지 않습니다. 사후 출고 정정은 기존 종결 결정의 기준을 바꾸지 않고 변경 경고로 표시합니다. 추가 범위가 필요하면 원본 불만/CAPA에서 후속 회수 검토를 생성합니다.
+
+## API
+
+| 메서드·경로 (`/ivd` 접두사) | 기능 |
+|---|---|
+| POST `/shipments/preview` | multipart `file`, 행 오류·중복·파일 해시 |
+| POST `/shipments/import` | multipart `file, expected_hash, reviewer`, 전부 검증 후 등록 |
+| GET `/shipments?product_id=&lot_id=` | 출고 현재값·원본부터의 개정 이력 |
+| POST `/shipments/{id}/corrections` | 검토자·수량·사유·기준 버전으로 정정 |
+| POST/GET `/recalls` | 불만/CAPA에서 생성, `product_id,capa_id,complaint_id` 필터 |
+| GET `/recalls/{id}` | 출고 차이·시장별/거래처별 대사·모든 대상 개정본·종결 제한 |
+| GET `/recalls/{id}/target-preview` | 현재 출고 후보·수량 차이·확정 지문 |
+| POST `/recalls/{id}/confirm-targets` | `expected_fingerprint,reason,reviewer`로 새 대상 확정 |
+| GET `/recalls/{id}/partners/{partner}/notice` | 확정 제품명/로트/사유/연락처 통보 초안 Markdown |
+| POST `/recalls/{id}/partners/{partner}/notification` | 실제 통보일·회신 기한·담당·증빙 |
+| POST `/recalls/{id}/partners/{partner}/response` | 현재 개정본 회신·미해결 사유/수량/증빙 |
+| POST `/recalls/{id}/receipts` | `Idempotency-Key`, 부분 회수/현장 처리/원본 연결 정정 |
+| POST `/recalls/{id}/accounts/{account}/exception` | 미회수 잔량의 검토 결정 |
+| POST `/recalls/{id}/start-closure-review`, `/close` | 제한 원인 조회 후 명시적 내부 종결 |
+| POST `/recalls/{id}/exports` | 초안 또는 종결 시점의 고정 보고서 생성 |
+| GET `/recall-exports/{id}?format=json|markdown` | 상태·미해결·기준 버전·결정 포함 다운로드 |
+
+입고 예:
+
+```bash
+curl -X POST http://localhost:8000/ivd/recalls/RECALL_ID/receipts \
+  -H 'Content-Type: application/json' -H 'Idempotency-Key: partial-return-01' \
+  -d '{"reviewer":"가상 검토자","account_id":"CURRENT_ACCOUNT_ID","physical":20,"onsite":0,"previous_id":null,"evidence_ids":["EVIDENCE_ID"],"reason":"첫 부분 회수 원장 확인"}'
+```
+
+## ERD
+
+```mermaid
+erDiagram
+    PRODUCT ||--o{ LOT : registered_product_revision
+    LOT ||--o{ SHIPMENT : market_lot
+    SHIPMENT ||--|{ SHIPMENT_REVISION : immutable_original_and_corrections
+    COMPLAINT |o--o{ RECALL : origin
+    CAPA |o--o{ RECALL : separate_effectiveness
+    RECALL ||--o{ RECALL_REVISION : unique_recall_version
+    RECALL_REVISION ||--o{ RECALL_ACCOUNT : unique_revision_scope
+    LOT ||--o{ RECALL_ACCOUNT : frozen_package_reference
+    RECALL ||--o{ RECALL_PARTNER : unique_market_customer
+    RECALL ||--o{ RECALL_RECEIPT : unique_recall_idempotency_key
+    RECALL_ACCOUNT ||--o{ RECALL_RECEIPT : quantity_ledger
+    RECALL_RECEIPT |o--o| RECALL_RECEIPT : unique_previous_correction
+    RECALL_ACCOUNT ||--o| RECALL_EXCEPTION : unresolved_review
+    RECALL ||--o{ RECALL_EVENT : actor_action_time
+    RECALL ||--o{ RECALL_EXPORT : frozen_json_markdown
+```
+
+`SHIPMENT`는 `(slip_no,line_no)` 유일, `SHIPMENT_REVISION`은 `(shipment_id,version)` 유일입니다. `RECALL_ACCOUNT`는 시장·거래처·로트의 스코프와 개정본 조합으로 유일하며 물리/현장 처리 수량의 비음수·합계 상한을 DB가 검사합니다. 거래처 통보/회신은 현재값과 모든 변경 전후 감사 이력을 함께 보존합니다. 대상 개정본 스냅샷은 변경하지 않습니다.
+
+## 3분 데모
+
+```bash
+python scripts/demo_ivd_recall.py
+python -m pytest tests -q -p no:cacheprovider
+```
+
+스크립트는 실행 중인 HTTP API를 호출합니다. 로컬 DB에 기존 PMS 예시가 없으면 `scripts/demo_ivd_pms.py`를 먼저 실행해 HIV/COVID의 불만·CAPA·당시 로트를 만든 뒤 재사용합니다.
+
+1. **0:00–0:40 HIV EU** — 이전 설명서 동봉 불만/CAPA의 기존 로트를 선택합니다. 여러 거래처의 CSV를 미리보기·등록하고 재등록 시 신규 0행임을 확인합니다. 거래처별 합계 **200개**로 대상을 확정합니다.
+2. **0:40–1:40 HIV** — 초안 다운로드 시 통보일은 미기재입니다. 담당자가 실제 통보·회신을 기록합니다. 부분 회수 40개와 35개 중 후자를 30개로 원본 연결 정정합니다. 다른 거래처 처리를 포함하여 **실물 150 / 현장 40 / 미해결 10**, 실물 회수율 **75%**입니다. 미해결 10개는 사용 완료라는 합성 회신·근거로 별도 예외 검토하고 내부 종결합니다. CAPA 효과성 결과가 바뀌지 않았음을 확인합니다.
+3. **1:40–2:30 COVID-19 KR** — 로트 표기 누락의 기존 불만/CAPA에서 대상 **100개 v1**을 확정합니다. 전표 정정 +20개 등록 → 기존 대상과 차이 확인 → **120개 v2** 확정. v1 원본 출고·수량은 유지됩니다.
+4. **2:30–3:00 COVID-19** — 한 거래처만 통보·회신을 기록합니다. 종결 검토 화면에 나머지 거래처의 미통보/미회신과 미해결 수량이 표시되고 종결 API는 **409**입니다. 미완료 상태도 보고서로 내보내며 사유가 함께 포함됩니다.
+
+최초 데모의 파일: `reports/ivd-recall/hiv-shipments.csv`, `covid-shipments.csv`, `hiv-notice-draft.md`, `hiv-recall.{json,md}`, `covid-recall.{json,md}`, `demo.json`. 같은 DB에서 여러 번 실행하면 기존 로트의 추가 합성 출고도 대상에 포함되므로 이후 총수량은 누적될 수 있습니다. 각 전표는 고유 식별자를 쓰며 같은 파일 재등록은 중복 집계하지 않습니다.
+
+## 로컬 검증과 한계
+
+CSV 중복·잘못된 제품/시장·부분 회수·입고 정정·대상 개정본 보존·실제 SQLite 별도 연결의 동시 요청·DB CHECK·종결 제한·마이그레이션 왕복을 테스트합니다. 초안과 종결 보고서 모두 AI 없이 생성합니다. Docker가 없는 환경에서 Compose/PostgreSQL/Redis/RQ 실제 통합은 미검증입니다. PostgreSQL용 스키마와 SQL 조건부 갱신은 포함하지만 해당 서버에서의 동시성 실행은 별도 확인이 필요합니다. 실제 고객 연락·실물 회수·기관 제출·규제 절차는 수행하지 않았습니다. 원격 푸시·외부 배포는 하지 않습니다.
+
+
+# IVD 시판 후 불만 추세·품질 신호·기간 보고서
+
+**가상 제품 · 검토용 예시.** 기존 불만·동일 사건 검토 이력·로트의 당시 문서·출고 정정본·CAPA·회수 기록을 재사용합니다. 자동 탐지는 내부 검토 대상을 제안하며 시장별 법정 보고 여부를 결정하지 않습니다. 근거 불만 상세의 기존 담당자 보고 검토에 연결합니다. 이 확장에는 AI를 사용하지 않으며 키 없이 집계·탐지·검토·보고서가 모두 동작합니다.
+
+## 요구사항 정의표
+
+| ID | 검증 조건 | 근거 테스트 |
+|---|---|---|
+| TRD-001 | 제품·시장·선택 로트·문제 유형·기간별 접수/사건 분리, 검토 이력이 있는 동일 사건만 중복 제외 | `test_only_reviewed_duplicates_excluded_and_unknown_lot_separate` |
+| TRD-002 | 같은 로트 집합의 분자/분모, 로트 미확인 별도 표시·비율 제외, 분모 누락/0 산출 불가 | 위 테스트, `test_denominator_missing_zero_and_minimum_sample_hold` |
+| TRD-003 | 최소 출고/사건 기준 미달 보류, 범위가 다른 기간의 직접 비교 제한 | 위 분모 테스트, `test_product_market_lot_scope_and_comparison_restriction` |
+| TRD-004 | 규칙 버전 불변, 같은 규칙/원본 개정본/집계의 신호 재사용 | `test_signal_dedup_rules_immutable_and_reviewer_decision_independent` |
+| TRD-005 | 같은 유형의 다중 로트 반복, 제품·시장 다른 CAPA/회수 연결 거부 | `test_multi_lot_repeat_signal_and_wrong_market_action_rejected` |
+| TRD-006 | 자동 탐지와 검토자 상태 분리, 조사 후 조치 연결/종결, 판단 근거 필수 | 신호 재사용/검토 테스트 |
+| TRD-007 | 출고 정정·중복 재분류 후 최신 집계 변경, 확정 보고서 당시 수치·ID·개정본 재현 | `test_confirmed_report_replays_after_shipping_and_duplicate_changes` |
+| DB-008 | 추세 스키마 마이그레이션 왕복과 기존 회수 모듈 보존 | `test_trend_migration_preserves_recall_data_and_roundtrips` |
+
+단위/API 테스트: `tests/test_ivd_trends.py`. 마이그레이션 테스트: `tests/test_migrations.py`.
+
+## 지표 계산식과 범위
+
+`출고 1,000개당 불만 사건 수 = 로트가 확인된 관찰 기간 내 사건 수 / 선택한 출고 기간의 출고 수량 × 1,000`.
+
+- 한 집계는 하나의 제품·시장·문제 유형을 사용합니다. `lot_ids`로 제품·시장이 같은 등록 로트 집합을 명시하며, 빈 목록이면 그 제품·시장의 모든 등록 로트입니다. 분자와 분모에 동일한 집합을 적용합니다. 다른 제품·시장 로트는 422입니다.
+- 출고 기간과 불만 관찰 기간은 별도이며 출고 종료는 관찰 종료일까지입니다. 두 기간을 화면과 보고서에 모두 표시합니다. 관찰 종료일은 오늘까지입니다. 기간·로트 집합 선택에 따라 의미가 달라지는 단순 내부 비율이며 임상 성능이나 통계적 인과관계를 뜻하지 않습니다.
+- `raw_receipts`는 선택한 확인 로트의 접수와 해당 제품·시장·유형·기간의 로트 미확인 접수를 포함합니다. `all_incident_count`는 전체 사건, 비율 분자 `incident_count`는 **로트 확인 사건**입니다. 미확인은 별도 수량·ID·제외 사유로 표시합니다. 미확인 접수는 특정 선택 로트에 귀속시킬 수 없으므로 제품·시장·유형·기간 범위에서 별도 표시합니다.
+- `duplicate_of` 표시만으로는 중복 제외하지 않습니다. 기존 `duplicate_confirmed` 검토 이력이 있는 접수만 대표 사건과 중복으로 처리합니다. 기간별 사건은 대표 원본의 접수일로 귀속하며, 관찰 기간 밖 원본의 중복 재접수를 새 사건으로 세지 않습니다. `duplicate-reset`은 검토자·사유를 기록한 뒤 별도 사건으로 재분류할 수 있습니다.
+- 선택 로트 중 하나라도 해당 출고 기간의 자료가 없으면 전체 범위의 분모가 불완전하므로 비율은 `산출 불가`입니다. 합계가 0인 경우도 동일합니다. 일부 알려진 수량으로 비율을 임의 계산하지 않습니다. 로트별 표에서는 각각의 분모·비율을 확인할 수 있습니다.
+- 최소 출고 수량·최소 사건 수는 집계 설정과 규칙 설정을 모두 충족해야 합니다. 비율 계산 자체는 가능해도 표본 기준 미달이면 `판정 보류`입니다. 보류 사유에 기준과 관측값을 남깁니다.
+- 기간 비교는 사건 수·출고 수량·비율을 함께 반환합니다. 제품·시장·로트 집합·유형·표본 기준이 다르거나 한 기간이라도 보류면 직접 비율 차이를 제공하지 않습니다. 비교 이전 기간에 출고가 없으면 보류가 정상입니다.
+
+## 버전 규칙·신호·검토
+
+`POST /ivd/trend-rules/sample`은 첫 버전 두 가지를 등록합니다.
+
+| ID·버전 | 내부 규칙 | 예시 기준 |
+|---|---|---|
+| TREND-RATE-001 v1 | 불만 비율 ≥ 설정값 | 5건/1,000개 이상 |
+| TREND-LOTS-001 v1 | 동일 유형 사건이 있는 로트 수 ≥ 설정값 | 2개 로트 이상 |
+
+둘 다 최소 출고 100개·사건 2건, 적용 기간 2000-01-01~2100-12-31의 **가상 내부 검토 기준**입니다. 법적 보고 기준이 아닙니다. 임계값·최소 표본·적용 기간·제목·규칙 유형은 버전으로 고정하며 수정하려면 새 버전을 등록합니다. 사용자가 적용할 규칙 ID/버전을 명시합니다. 규칙의 적용 기간 밖이거나 표본/분모가 부족하면 보류하고 자동 신호를 생성하지 않습니다.
+
+신호에는 규칙 ID·버전·정의, 실제 적용 관찰/출고 기간, 관측값·비교 기준, 근거 사건 ID, 당시 집계를 고정합니다. 같은 규칙과 같은 집계 스냅샷(포함 기록 ID·개정본·중복 판정 포함)을 재탐지하면 같은 신호 ID입니다. 조치 검토 메모를 바꿔도 새 자동 신호를 만들지 않습니다. 출고 정정/분류 개정으로 원본 집계가 바뀌면 다른 근거의 신호가 될 수 있습니다.
+
+검토자는 `검토 대기 → 조사 중 → 조치 연결 또는 종결`로 판단을 기록합니다. 단계마다 근거·검토자가 필수이며 자동 탐지 스냅샷과 별도 저장합니다. 조치 연결에는 근거 불만 조사, 같은 제품·시장의 CAPA 또는 해당 시장을 포함한 회수가 필요합니다. 기존 CAPA에 연결해도 CAPA 효과성 판정이나 회수 종결을 자동 변경하지 않습니다. 조사·시장 보고 검토·로트·출고 개정본으로 역추적할 수 있습니다.
+
+## 확정 보고서
+
+확정 시점에 집계값, 제외 사유, 포함 불만의 당시 중복 상태와 관련 검토 이벤트 ID/내용, 로트·문서 패키지 ID, 출고 전표/행·원본 ID·정정 개정 ID/버전/내용, 규칙, 자동 신호, 당시 검토 메모와 조치 ID를 JSON·Markdown에 저장합니다. 보고서 생성 후 다운로드는 재계산하지 않습니다. 같은 제품·시장·기간·로트 범위의 다음 확정은 새 보고서 버전이며 기존 버전을 보존합니다. 보고서의 당시 판단과 현재 신호 상세의 검토 상태가 다를 수 있습니다.
+
+## 실행·API
+
+```bash
+pip install -r requirements.txt
+python -m alembic upgrade head
+python -m alembic current
+QUEUE_MODE=thread python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+PowerShell은 `$env:QUEUE_MODE='thread'`를 설정합니다. 기본 DB는 SQLite `local.db`입니다. `0008`은 규칙·신호·신호 검토 이력·기간 보고서 테이블을 추가하고 기존 회수/출고/PMS를 보존합니다. Compose 환경에서는 시작 마이그레이션이 `0008`까지 적용됩니다.
+
+```bash
+cd frontend
+npm ci
+npm run build
+cd ..
+python -m http.server 8080 --bind 127.0.0.1 --directory frontend/dist
+```
+
+화면 `http://localhost:8080/?trends=1`. 기본 화면은 제품·시장의 모든 등록 로트를 조회하므로 출고가 없는 로트도 보류 사유로 보입니다. 데모에 사용한 정확한 `lot_ids`는 `reports/ivd-trends/demo.json`에서 확인합니다. 화면 설정 폼에 입력하거나 `?trends=1&product=IVD-HIV-DEMO&market=EU&lots=ID1,ID2&problem=outdated_ifu&start=YYYY-MM-DD&end=YYYY-MM-DD&min_incidents=1`로 열 수 있습니다.
+
+| 메서드·경로 (`/ivd` 접두사) | 기능 |
+|---|---|
+| POST `/trends/aggregate` | 최신 원본 기준 집계·원본 ID/개정본·제외 사유 |
+| POST `/trends/compare` | `first`, `second` 기간의 분자/분모/비율·직접 비교 제한 |
+| POST/GET `/trend-rules`, POST `/trend-rules/sample` | 불변 내부 규칙 버전·예시 등록 |
+| POST `/trends/detect` | `query,rule_ids`로 탐지·동일 신호 재사용 |
+| GET `/quality-signals?product_id=&market=` | 신호·당시 집계·현재 검토 상태 |
+| GET `/quality-signals/{id}`, POST `/reviews` | 근거·판단 이력, POST는 상세 경로 뒤에 `/reviews` 추가 |
+| POST `/complaints/{id}/duplicate-reset` | 검토자·사유 있는 동일 사건 판정 해제 |
+| GET `/trend-reports?product_id=&market=` | 확정 보고서 목록·과거 버전 다운로드 링크 |
+| POST `/trend-reports` | `query,rule_ids,reviewer,reason`으로 기간 보고서 확정 |
+| GET `/trend-reports/{id}?format=json|markdown` | 당시 값으로 고정 다운로드 |
+
+집계 요청 예시 (등록된 로트 ID로 교체):
+
+```json
+{
+  "product_id":"IVD-HIV-DEMO","market":"EU",
+  "lot_ids":["REGISTERED_LOT_ID"],"problem_type":"outdated_ifu",
+  "complaint_start":"2026-11-25","complaint_end":"2026-11-25",
+  "shipment_start":"2026-11-25","shipment_end":"2026-11-25",
+  "min_shipments":100,"min_incidents":2
+}
+```
+
+## Mermaid ERD
+
+```mermaid
+erDiagram
+    PRODUCT ||--o{ LOT : frozen_package_revision
+    LOT ||--o{ COMPLAINT : confirmed_or_unknown
+    COMPLAINT ||--o{ COMPLAINT_EVENT : reviewed_duplicate_revision
+    LOT ||--o{ SHIPMENT : same_market_cohort
+    SHIPMENT ||--|{ SHIPMENT_REVISION : original_and_correction
+    TREND_RULE ||--o{ QUALITY_SIGNAL : immutable_rule_version
+    PRODUCT ||--o{ QUALITY_SIGNAL : market_scope
+    QUALITY_SIGNAL ||--o{ SIGNAL_REVIEW : actor_reason_action_ids
+    QUALITY_SIGNAL }o--o{ COMPLAINT : frozen_evidence_ids
+    SIGNAL_REVIEW }o--o| CAPA : validated_action_reference
+    SIGNAL_REVIEW }o--o| RECALL : validated_market_reference
+    TREND_REPORT }o--o{ QUALITY_SIGNAL : frozen_detection_and_review
+    TREND_REPORT }o--o{ SHIPMENT_REVISION : frozen_source_ids_versions
+    TREND_REPORT }o--o{ COMPLAINT_EVENT : frozen_classification_history
+```
+
+`TREND_RULE(code,version)`과 `QUALITY_SIGNAL.signature`는 DB 유일 제약입니다. `TREND_REPORT(family_key,version)`도 유일합니다. 신호·보고서의 원본 ID/개정본/조치 참조는 불변 JSON 스냅샷에 저장하고 서버에서 제품·시장·존재 여부를 검증합니다. ERD의 스냅샷 참조선은 별도 조인 테이블/FK가 아닌 JSON 참조 관계입니다.
+
+## 3분 데모
+
+```bash
+python scripts/demo_ivd_trends.py
+python -m pytest tests -q -p no:cacheprovider
+```
+
+1. **0:00–0:45 HIV EU** — 기존 가상 제품과 문서 패키지로 두 개의 새 합성 로트를 만듭니다. 같은 유형의 접수 7건 중 1건을 검토 중복으로 확인합니다. **사건 6건 / 출고 1,000개 = 6건/1,000개**, 반복 **2개 로트**입니다.
+2. **0:45–1:30 HIV** — 두 첫 버전 규칙에서 비율·다중 로트 신호를 확인합니다. 재탐지에서 동일 ID를 확인하고, 반복 신호를 조사 중으로 바꾼 뒤 기존 설명서 변경 CAPA에 연결합니다. 확정 보고서에서 사건 ID·로트·패키지·출고 개정본·CAPA ID를 역추적합니다.
+3. **1:30–2:15 COVID-19 KR** — 로트 표기 누락 접수 2건을 같은 사건으로 확인하고 로트 미확인 접수도 별도 생성합니다. 선택 로트 출고 자료가 없어 비율은 **산출 불가·판정 보류**입니다. 이 상태의 보고서 v1을 확정합니다.
+4. **2:15–3:00 COVID-19** — 합성 출고 500개를 등록한 뒤 1,000개로 정정합니다. 최신은 **사건 1 / 출고 1,000 = 1건/1,000개**이며 v2 보고서로 확정합니다. 중복을 별도 사건으로 재분류하면 최신은 **2건/1,000개**, 기존 v2는 **1건/1,000개**, v1은 **분모 누락**으로 그대로 내려받습니다. 데모의 별도 내부 비율 규칙은 최소 사건 1건·최소 출고 100개·임계값 0.5이며 기본 v1 규칙을 수정하지 않습니다.
+
+산출물: `reports/ivd-trends/hiv-trend.{json,md}`, `covid-before.{json,md}`, `covid-after.{json,md}`, `demo.json`. 스크립트는 실행 중인 HTTP API를 사용합니다. 이전 PMS 예시가 없으면 해당 로컬 데모로 제품·불만·CAPA를 먼저 생성합니다. 반복 실행은 새 고유 로트/전표를 만들며, 미확인 로트 수는 같은 제품·시장·유형·기간의 이전 접수도 포함될 수 있습니다.
+
+## 검증 한계
+
+합성 자료·SQLite API·마이그레이션·pytest·TypeScript/Vite·로컬 HTTP 시연을 검증합니다. Docker 미설치 환경에서는 Compose/PostgreSQL/Redis/RQ 실제 통합은 미검증입니다. 외부 AI는 호출하지 않았습니다. 실제 품질 신호의 임상적 의미·통계적 유의성·시장 보고 적합성·법정 기한을 검증하지 않습니다. 외부 배포·기관 제출·원격 푸시는 하지 않습니다.
+
+최신 로컬 검증(2026-11-25): 전체 **92개 테스트 통과**, Alembic **0008 head**, TypeScript·Vite 빌드 성공. 후속 보고서 목록 연결 후 추세 테스트 6개도 통과했습니다. [추세 검증 기록](reports/ivd-trends/validation.md), [회수 검증 기록](reports/ivd-recall/validation.md)에 변경 파일·실측 수량/비율·환경 제한을 정리했습니다.
+
+
+## 추가 통합 검증 (2026-11-25)
+
+브라우저 실제 CSV 파일 선택·미리보기·재등록에서 **신규 0행 / 중복 제외 3행**을 확인했습니다. 실제 PostgreSQL 16.16의 **UTF8** 애플리케이션 DB에서 0008 마이그레이션, PG 전용 테스트 4개, PG 대상 IVD 묶음 **46개 통과**와 HTTP 데모를 완료했습니다. 기본 SQLite 회귀는 **92개 통과 / PG 전용 4개 제외**입니다. 데모는 `IVD_API_URL`과 `IVD_DEMO_REPORT_ROOT`로 별도 API·출력 폴더를 지정할 수 있습니다.
+
+공식 Docker Compose 실행 파일의 구성 검증은 통과했으나 **Docker 엔진 미설치로 컨테이너 전체 실행과 Redis/RQ 통합은 미완료**입니다. 이전 문서에서 미검증으로 기록한 PostgreSQL·브라우저 CSV는 이 후속 검증으로 확인했습니다. 명령·실측값·환경 한계는 [추가 통합 검증 기록](reports/integration/validation.md), PG HTTP 보고서는 `reports/integration/postgres/`에 있습니다. 원격 푸시는 하지 않았습니다.
+
+## IVD 감사 증빙 패키지·모의 감사 (2026-11-25)
+
+사건별 최신 타임라인과 동결본, 시장·제품·로트 범위 검증, 질문·검토 답변·기존 보완 이력, 버전 비교, SHA-256 매니페스트 ZIP을 추가했습니다. **가상 제품 · 검토용 예시**이며 원본 파일이 없는 증빙은 메타데이터 사본과 미제공 이유를 포함합니다.
+
+[요구사항 정의표·Mermaid ERD·API·마이그레이션·3분 데모](docs/ivd-audit.md), [실제 실행 결과와 ZIP 경로](reports/ivd-audit/validation.md).
+
+```powershell
+python -m alembic upgrade head
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+# 별도 터미널
+python scripts/demo_ivd_audit.py
+python scripts/verify_ivd_audit.py
+python scripts/verify_audit_zip.py reports/ivd-audit/covid-after.zip --manifest reports/ivd-audit/covid-after-manifest.json
+python -m pytest tests -q -p no:cacheprovider
+```
+
+화면: `http://localhost:8080/?audit=1`. 0010은 감사 범위·추가 이력·불변 패키지 3개 테이블을 추가하며 기존 업무 데이터는 유지합니다. ZIP 파일 일치 여부는 적합성이나 원본 진위 인증이 아닙니다. AI 키 없이 실행되며 기관 제출·원격 푸시는 수행하지 않습니다.
+
+## IVD 승인 문서 배포·로트 적용 이력 (2026-11-25)
+
+내부 검토 완료 문서의 배포 계획, 부서별 정확한 개정본 확인, 시장별 로트 적용, 불일치 CAPA/변경 연결과 정정 이력을 추가했습니다. 기존 감사 ZIP에 계획·확인·적용 개정본·검토 근거를 포함합니다. 출고 기록 수정과 회수 자동 생성은 수행하지 않습니다.
+
+| 요구사항 ID | 검증 조건 | 근거 테스트 |
+|---|---|---|
+| DIST-001 | 필수 부서 확인·새 개정본 재확인 | `test_required_departments_and_new_version_confirmations` |
+| DIST-002 | 발효 경계·기간/로트 충돌 제한 | `test_effective_boundaries_overlap_and_not_confirmed_distinct` |
+| DIST-003 | 타 제품·미승인 개정본 거부 | `test_other_product_and_unapproved_document_rejected` |
+| DIST-004 | 미확인/불일치 구분·CAPA·정정·과거 감사 보존 | `test_mismatch_capa_correction_and_frozen_audit_preservation` |
+| DIST-005 | 동일 로트 번호의 KR/EU 분리 | `test_same_lot_number_market_independent` |
+| DIST-006 | 0011 업·다운그레이드 감사 데이터 보존 | `test_distribution_migration_preserves_audit_packages` |
+
+```mermaid
+erDiagram
+  Product ||--o{ DistributionPlan : product_id
+  Document ||--o{ DistributionPlan : approved_revision
+  Package ||--o{ DistributionPlan : approved_package
+  ChangeRequest o|--o{ DistributionPlan : change_id
+  DistributionPlan ||--o{ DistributionConfirmation : department_unique
+  DistributionPlan ||--o{ LotDocumentApplication : plan_id
+  Lot ||--o{ LotDocumentApplication : lot_and_type_version_unique
+  LotDocumentApplication o|--o| LotDocumentApplication : previous_id_unique
+  DistributionPlan ||--o{ DocumentDistributionEvent : review_history
+  LotDocumentApplication o|--o{ DocumentDistributionEvent : application_id
+  AuditCase ||--o{ AuditPackage : frozen_distribution_snapshot
+```
+
+```powershell
+python -m alembic upgrade head
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+# 별도 터미널
+python scripts/demo_ivd_distribution.py
+python scripts/verify_ivd_distribution.py
+python scripts/verify_audit_zip.py reports/ivd-distribution/hiv-mismatch.zip --manifest reports/ivd-distribution/hiv-mismatch-manifest.json
+python -m pytest tests -q -p no:cacheprovider
+```
+
+화면: `http://localhost:8080/?distribution=1`. [상세 정의·API·ERD·두 제품 3분 데모](docs/ivd-document-distribution.md), [실제 테스트·버전 차이·ZIP 경로·미검증 범위](reports/ivd-distribution/validation.md). 0011은 4개 신규 테이블만 추가합니다. 전체 회귀 114개 통과/PG 전용 4개 제외, TypeScript·Vite 빌드 성공. 모든 자료는 **가상 제품 · 검토용 예시**이며 AI 키 없이 실행합니다.
+
+## IVD 로트 출고 전 문서 적용 검증 (2026-11-25)
+
+출고 예정일의 제품·시장·로트별 필수 문서와 실제 적용·확인 증빙을 서버에서 비교합니다. 보류→재검증→승인 대기→명시적 내부 승인→승인 연결 출고를 구현했고, 승인·출고 트랜잭션에서 근거 변경을 다시 검사합니다. 과거 CSV 이력은 승인 없이 보존하고 라벨로 구분합니다.
+
+| ID | 검증 조건 | 근거 테스트 |
+|---|---|---|
+| SHIP-001 | 계획 없음·충돌·필수 부서 누락 보류 | `test_no_plan_missing_departments_and_conflicting_plan_blockers` |
+| SHIP-002 | 확인 증빙 누락 보류 | `test_missing_proof_is_not_a_pass` |
+| SHIP-003 | 명시 승인 전 출고 거부·멱등·과거 이력 유지 | `test_explicit_approval_then_record_idempotency_and_legacy_history` |
+| SHIP-004 | 승인 시점 적용 기록 변경 재검토 | `test_changed_ground_at_approval_requires_another_review` |
+| SHIP-005 | 승인 후 증빙 개정·ZIP 보존 | `test_approval_stale_after_proof_revision_blocks_shipping_and_preserves_zip` |
+| SHIP-006 | 시장 분리·발효일을 넘긴 예정일 변경 | `test_market_and_scheduled_date_boundaries_are_independent` |
+| SHIP-007 | 필수 문서 정책 개정 후 출고 제한 | `test_policy_revision_invalidates_prior_approval` |
+| SHIP-008 | 승인 중 동시 증빙 개정 직렬화 | `test_approval_transaction_serializes_concurrent_evidence_revision` |
+| SHIP-009 | 기존 출고 행·수량 유지 마이그레이션 | `test_shipping_migration_preserves_legacy_shipment_rows` |
+
+```mermaid
+erDiagram
+  Product ||--o{ ShippingPolicy : versioned_market_settings
+  Lot ||--o{ ShippingRequest : lot_id
+  ShippingRequest ||--o{ ShippingVerification : immutable_decisions
+  ShippingRequest ||--o{ ShippingApproval : explicit_review
+  ShippingVerification ||--o| ShippingApproval : unique_verification_id
+  Shipment ||--o| ShipmentAuthorization : unique_shipment_id
+  ShippingRequest ||--o| ShipmentAuthorization : unique_request_id
+  ShippingApproval ||--o| ShipmentAuthorization : unique_approval_id
+  ShippingRequest ||--o{ ShippingEvent : history
+  AuditCase ||--o{ AuditPackage : frozen_shipping_snapshot
+```
+
+```powershell
+python -m alembic upgrade head
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+# 별도 터미널
+python scripts/demo_ivd_shipping.py
+python scripts/verify_ivd_shipping.py
+python scripts/verify_audit_zip.py reports/ivd-shipping/hiv-shipped.zip --manifest reports/ivd-shipping/hiv-shipped-manifest.json
+python -m pytest tests -q -p no:cacheprovider
+```
+
+화면: `http://localhost:8080/?shipping=1`. [전체 정의·API·ERD·3분 데모](docs/ivd-shipping-gate.md), [변경 파일·실제 테스트·버전/판정·감사 ZIP·미검증 범위](reports/ivd-shipping/validation.md). 0012는 기존 출고 행을 수정하지 않고 6개 신규 테이블을 추가합니다. **가상 제품 · 검토용 예시**, AI 키 없이 실행하며 실제 물류 전송·기관 제출·원격 푸시는 수행하지 않습니다.
+
+## IVD 부분 출고·회수 수량 대사 (2026-11-26)
+
+기존 출고 요청/승인을 재사용해 하나의 승인에 여러 전표를 연결합니다. **출고 가능 수량 = 승인 수량 − 누적 유효 출고 수량 − 취소한 미출고 수량**이며, 실제 반품은 잔량에 더하지 않습니다. 출고·취소·정정은 같은 제품 잠금 아래 검증하고 실제 출고일의 문서 기준이 달라지면 잔량을 재검토합니다.
+
+| ID | 조건 | 근거 테스트 |
+|---|---|---|
+| PART-001 | A40/B35/취소25, 초과·중복·키 충돌 | `test_partial_100_40_35_cancel_25_and_idempotency` |
+| PART-002 | 정정/반품 구분, 과거 회수·감사 보존 | `test_correction_recall_versions_and_return_are_separate` |
+| PART-003 | 발효일 이후 잔량 재검토·첫 전표 근거 보존 | `test_actual_day_change_rechecks_remaining_and_preserves_first_basis` |
+| PART-004 | 시장별 잔량 분리 | `test_partial_quantities_are_market_separated` |
+| PART-005~007 | 동시 출고·출고/취소·동일 키 경합 | `test_real_concurrent_quantity_boundary` 세 매개변수 |
+| PART-008 | 0013 데이터 보존·1:N 전환 | `test_partial_shipping_migration_preserves_old_authorization_and_relaxes_cardinality` |
+
+```mermaid
+erDiagram
+  ShippingRequest ||--o{ ShipmentAuthorization : multiple_slips
+  ShippingApproval ||--o{ ShipmentAuthorization : original_basis_per_slip
+  Shipment ||--o| ShipmentAuthorization : unique_shipment_id
+  ShippingRequest ||--o{ ShippingCancellation : unshipped_cancellations
+  ShippingRequest ||--o{ ShipmentAdjustment : corrections
+  Shipment ||--o{ ShipmentAdjustment : before_after_history
+  ShippingRequest ||--o{ ShipmentReturn : separate_returns
+  RecallReceipt ||--o{ ShipmentReturn : original_physical_receipt
+  Recall ||--o{ RecallRevision : preserved_target_versions
+  AuditCase ||--o{ AuditPackage : frozen_reconciliation
+```
+
+```powershell
+python -m alembic upgrade head
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+# 별도 터미널
+python scripts/demo_ivd_partial_shipping.py
+python scripts/verify_ivd_partial_shipping.py
+python scripts/verify_audit_zip.py reports/ivd-partial-shipping/hiv-75-target.zip --manifest reports/ivd-partial-shipping/hiv-75-target-manifest.json
+python -m pytest tests -q -p no:cacheprovider
+```
+
+0013은 기존 전표·승인을 보존하고 요청/승인당 유일 제약을 1:N으로 완화하며 취소·입력 정정·실제 반품 원장을 추가합니다. [전체 정의·API·ERD·3분 데모](docs/ivd-partial-shipping.md), [변경 파일·실제 결과·감사 ZIP·미검증 항목](reports/ivd-partial-shipping/validation.md). 모든 자료는 **가상 제품 · 검토용 예시**이며 AI 키가 필요하지 않습니다.
+
+## IVD 로트 품질 보류·창고 격리 (0014)
+
+불만·신호·CAPA에서 시장별 로트 보류를 만들고 적용하면 기존 승인 잔량의 출고도 차단합니다. 장부·실물·격리 수량과 미출고 취소를 분리하며, 같은 재고에 여러 보류가 있어도 한 번만 합산합니다. 해제 후에도 문서·증빙 재검증과 승인이 필요합니다. HIV 입고100 → 기출고75 → 격리25/회수 검토75, COVID 국내 이중 보류와 EU 독립 출고를 로컬에서 검증했습니다.
+
+| ID | 검증 조건 | 근거 테스트 |
+|---|---|---|
+| HOLD-001~003 | 격리25/회수75, 재고 누락, 이중 보류·해제 | `tests/test_ivd_holds.py`의 HIV/누락/이중 보류 테스트 |
+| HOLD-004~006 | 시장 분리, 격리 정정·이전 ZIP, 동시 출고/보류 | 같은 파일의 시장/정정/직렬화 테스트 |
+| HOLD-007~009 | CSV 우회 거부, CAPA·신호 원본, 0014 보존 | 같은 파일 및 `tests/test_migrations.py` |
+
+수량 대사: **장부 = 개시 + 입고 − 유효 출고 ± 근거 정정**, 미출고 취소·실제 반품은 자동 가산하지 않습니다. 이전 미추적 로트는 재고를 추정하지 않으며, 입고/보류 적용 후에는 재고 확인도 출고의 필수 조건입니다.
+
+```mermaid
+erDiagram
+  Lot ||--o| LotSafety : shared_lock_and_generation
+  Lot ||--o{ QualityHold : market_scoped_holds
+  QualityHold ||--o{ HoldEvent : release_decisions
+  QualityHold }o--o| Recall : shipped_before_hold
+  Lot ||--o{ StockPosition : warehouse_location
+  StockPosition ||--o{ StockMovement : ledger
+  StockPosition ||--o{ QuarantineCount : preserved_revisions
+  AuditCase ||--o{ AuditPackage : frozen_holds_and_stock
+```
+
+```powershell
+python -m alembic upgrade head
+python scripts/demo_ivd_holds.py
+python scripts/verify_ivd_holds.py
+```
+
+화면 `http://localhost:8080/?holds=1`. 3분 데모는 HIV 격리·회수 → COVID 두 보류 중 하나 해제 → 전체 해제 후 재검증·감사 순서입니다. [전체 요구사항·API·명령·데모](docs/ivd-lot-holds.md).
+
+## IVD 격리 재고 처분 승인·수량 대사 (0015)
+
+폐기·공급사 반송·문서 정정 요청을 등록하고, 서버에서 QA 자격을 확인해 수량을 예약합니다. 부분 실행 시 예약을 소진하며 폐기/반송만 원장에서 차감합니다. 문서 정정은 승인 문서와 새 실제 적용 확인에 연결하고 보류 해제 전까지 격리를 유지합니다. 취소·정정·해제도 기존 로트 잠금 안에서 검증합니다.
+
+**추가 처분 가능 수량 = 현재 격리 수량 − 유효 미실행 예약 수량**입니다. 실행 입력 정정은 원본을 남기고 차이만 원장에 반영합니다. 문서 정정 후 해제 검토 중인 위치의 새 처분 승인 제한은 수량 산식과 별도로 표시합니다. 창고 처분량과 거래처 회수량은 각각 조회합니다.
+
+| ID | 검증 조건 | 근거 테스트 (`tests/test_ivd_dispositions.py`) |
+|---|---|---|
+| DISP-001~002 | 서버 QA 권한·부분 실행·동일 요청/키 충돌 | `test_qa_required_partial_execution_reservation_and_idempotency` |
+| DISP-003 | 예약 취소·해제 제한 | `test_cancel_unexecuted_reservation_and_release_blocked_until_cancel` |
+| DISP-004~005 | 실행 정정·과거 ZIP·문서 교체·다른 활성 보류 | `test_execution_correction_preserves_original_and_frozen_zip`, `test_document_rework_keeps_stock_and_other_hold_blocks_shipping` |
+| DISP-006~008 | 예약 우회·동시 승인·실행/취소·승인/해제 경합 | `test_reserved_quantity_cannot_be_removed_by_manual_count`, `test_actual_concurrent_disposition_approvals_do_not_overreserve`, `test_disposition_and_release_share_the_same_transaction_lock` |
+| DISP-009~010 | 반송·정정 QA/증빙 필수·0015 기존 원장 보존 | `test_supplier_return_and_correction_require_qa_and_proof`, `tests/test_migrations.py::test_disposition_migration_preserves_inventory_and_guards_downgrade` |
+
+```mermaid
+erDiagram
+  StockPosition ||--o{ Disposition : reserved_quantity
+  QualityHold ||--o{ Disposition : scope
+  Capa o|--o{ Disposition : optional_action
+  Disposition ||--o{ DispositionExecution : partial_execution
+  DispositionExecution ||--o| DispositionExecution : unique_previous_id
+  Disposition ||--o{ DispositionEvent : qa_approval_and_cancellation
+  StockPosition ||--o{ StockMovement : confirmed_destroy_or_return
+  LotDocumentApplication ||--o{ DispositionExecution : frozen_rework_evidence
+  AuditCase ||--o{ AuditPackage : frozen_dispositions
+```
+
+```powershell
+$env:DATABASE_URL='sqlite:///./local.db'
+$env:IVD_QA_TOKENS='{"local-disposition-qa":"가상 QA 검토자"}'
+python -m alembic upgrade head
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+# 별도 터미널
+$env:IVD_QA_DEMO_TOKEN='local-disposition-qa'
+python scripts/demo_ivd_dispositions.py
+python scripts/verify_ivd_dispositions.py
+python scripts/verify_audit_zip.py reports/ivd-dispositions/hiv-destroy10-rework15.zip --manifest reports/ivd-dispositions/hiv-destroy10-rework15-manifest.json
+python -m pytest tests -q -p no:cacheprovider
+```
+
+3분 데모: **HIV 격리25 → 폐기10 승인/실행4+6 → 잔량15 설명서 Rev.03 재검토·출고 차단 → COVID 동시 예약 200/409·취소 후 가용5→15 → 감사 ZIP 검증**. 보류 상세의 위치별 처분 링크에서 화면으로 이동합니다. QA 자격 설정이 없으면 승인은 거부되며 AI 키는 필요하지 않습니다. 0015는 기존 재고/출고를 보존하고 새 테이블 3개를 추가합니다. [전체 요구사항·API·수량·실행·3분 데모](docs/ivd-dispositions.md), [변경 파일·실제 검증·ZIP·미검증 범위](reports/ivd-dispositions/validation.md). 모든 예시는 **가상 제품 · 검토용 예시**입니다.
+
+## IVD 부분 격리 해제·재출고 추적 (0016)
+
+실물로 구분한 보관 단위의 정정 확인분만 QA가 부분 해제합니다. 원본 로트 보류는 남은 재고에 유지하며, 다른 활성 보류나 문서·증빙 근거 변경이 있으면 미출고분을 재격리하고 재검토합니다. 기존 출고 검증·명시 승인·부분 출고를 재사용하고 전표마다 해제 승인과 당시 문서/증빙을 보존합니다.
+
+**현재 단위 잔고 = 격리 + 가용**, **해제 승인 잔량 = 승인 수량 − 유효 출고량**, **출고 가능량 = min(단위 가용량, 해제 승인 잔량, 출고 승인 잔량)**입니다. 정정 확인 수량은 작업 이력이며 현재 재고에 가산하지 않습니다. HIV는 **25 − 폐기10 − 출고8 = 장부7 = 가용4 + 격리3**으로 대사합니다.
+
+| ID | 검증 조건 | 근거 테스트 (`tests/test_ivd_partial_releases.py`) |
+|---|---|---|
+| PREL-001 | 확인12/해제12/출고8/가용4/격리3·이전 ZIP | `test_hiv_partial12_ship8_available4_quarantine3_and_old_zip` |
+| PREL-002~004 | 혼재·수량 초과·다른 활성 보류·신규 보류 후 재격리 | 혼재/추가 보류/신규 보류 테스트 |
+| PREL-005 | 발효일 변경·근거 차이·전표 보존 | `test_document_change_moves_remaining_to_review_and_preserves_slip` |
+| PREL-006~007 | 동시 이중 해제·신규 보류/출고 선행 순서 | `test_concurrent_partial_release_and_new_hold_shipping_boundary` 3개 매개변수 |
+| PREL-008~009 | 전표 정정 대사·새 확인/QA/출고 재승인 | 전표 정정 및 `test_new_application_requires_unit_reconfirmation_qa_and_new_shipping_approval` |
+| PREL-010 | 0015 재고15 보존·0016 이력 보호 | `tests/test_migrations.py::test_partial_release_migration_preserves_existing_stock_and_history` |
+
+```mermaid
+erDiagram
+  StockPosition ||--o{ StorageUnit : unique_position_code
+  StorageUnit ||--o{ UnitCorrection : confirmed_scope_versions
+  DispositionExecution ||--o{ UnitCorrection : source_work
+  UnitCorrection ||--o{ PartialRelease : qa_approved_scope
+  PartialRelease ||--o{ ReleasedShipment : preserved_release_basis
+  Shipment ||--o| ReleasedShipment : unique_shipment_id
+  StorageUnit ||--o{ UnitEvent : movements_and_rechecks
+  StockPosition ||--o{ StockMovement : same_lot_lock
+  AuditCase ||--o{ AuditPackage : frozen_partial_release_trace
+```
+
+```powershell
+$env:DATABASE_URL='sqlite:///./local.db'
+$env:IVD_QA_TOKENS='{"local-disposition-qa":"가상 QA 검토자"}'
+python -m alembic upgrade head
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+# 별도 터미널
+$env:IVD_QA_DEMO_TOKEN='local-disposition-qa'
+python scripts/demo_ivd_partial_releases.py
+python scripts/verify_ivd_partial_releases.py
+python scripts/verify_audit_zip.py reports/ivd-partial-releases/hiv-released12-shipped8.zip --manifest reports/ivd-partial-releases/hiv-released12-shipped8-manifest.json
+python -m pytest tests -q -p no:cacheprovider
+```
+
+3분 데모는 **HIV 잔량15의 단위12/미확인3 구분 → QA 해제12·출고8·가용4/격리3 → COVID 국내 예정일을 새 표시 발효일로 변경하여 재검토 → EU 승인/전표 보존 → ZIP4개 검증** 순서입니다. COVID의 미래 발효는 예정일 변경으로 검증하며 미래 실제 출고를 등록하지 않습니다.
+
+화면 `http://localhost:8080/?partial_releases=1&lot=시장별로트ID` 또는 보류/처분 상세의 부분 해제 링크를 사용합니다. 0016은 기존 출고·재고·승인·처분을 보존하고 5개 테이블을 추가합니다. [요구사항·API·잠금/수량 기준·마이그레이션·3분 데모](docs/ivd-partial-releases.md), [변경 파일·실제 결과·수량·ZIP·미검증 범위](reports/ivd-partial-releases/validation.md). AI 키 없이 실행하는 **가상 제품 · 검토용 예시**입니다.
+
+## 의료기기 변경 영향평가·구조화 AI 초안 (0017)
+
+기존 변경 요청에 시장별 문서 개정 전후 ID를 기록합니다. 버전 있는 내부 규칙으로 영향 문서를 선정하고 실제 배포 계획·로트 적용 기록을 연결합니다. AI는 선택한 제품·시장·문서의 검토 사유와 누락 정보 초안만 작성합니다. **스키마/인용 ID 검증과 문장 내용의 근거 부합도는 별개**이며 원문 대조와 항목 결정은 검토자가 수행합니다.
+
+| ID | 검증 조건 | 근거 테스트 (`tests/test_ivd_impact_reviews.py`) |
+|---|---|---|
+| IMP-001 | 서버 후보·배포/로트·잘못된 모의 인용·키 없는 수동 실행 | `test_candidates_links_and_mock_invalid_ids_manual_review_without_ai_key` |
+| IMP-002~004 | 부분 스키마/ID 검증·선택 입력 범위·공급자 실패/비 JSON 보존 | 부분 검증, 공급자 입력, 부분 응답/시간 초과/형식 오류 테스트 |
+| IMP-005 | 근거 개정 후409·중복 확정 재사용·과거 보고서 보존 | `test_evidence_revision_conflict_idempotent_confirmation_and_past_preservation` |
+| IMP-006 | 형식 통과율·문서 누락/과잉·잘못된 근거 분리 | `test_baseline_evaluation_separates_schema_coverage_and_reference_validity` |
+| IMP-007~008 | 국내/EU 결정 분리·수동 확인·실제 병렬 확정/개정 | 시장 분리 및 `test_real_concurrent_confirmation_and_revision` 2개 매개변수 |
+| IMP-009 | 0016 변경 보존·0017 기본값·이력 보호 | `tests/test_migrations.py::test_structured_impact_migration_preserves_old_change_requests` |
+
+```mermaid
+erDiagram
+  ChangeRequest ||--o{ ChangeMarket : baseline_by_market
+  ChangeMarket ||--o{ ImpactReview : versioned_scope_snapshot
+  ImpactRule ||--o{ ImpactReview : frozen_rule_versions
+  Document ||--o{ DistributionPlan : referenced_revision
+  DistributionPlan ||--o{ LotDocumentApplication : actual_history
+  ImpactReview ||--o{ ImpactDraft : independent_attempts_and_item_errors
+  ImpactReview ||--o| ImpactReviewFinal : unique_review_id
+  ImpactReviewFinal ||--|| ChangeExport : frozen_markdown_json
+  ChangeRequest ||--o{ ChangeEvent : decisions_and_reasons
+```
+
+신규 API는 `/ivd/changes/{id}/impact-reviews`, `/ivd/impact-reviews/{id}`와 그 하위 `/drafts`, `/decisions`, `/confirm`, `/validation-baseline`입니다. 확정에는 `Idempotency-Key`와 화면에서 받은 `expected_token`을 사용합니다. 근거/기준이 바뀌면409이며, 이미 확정한 같은 요청의 재전송은 기존 ID를 반환합니다. 보고서는 기존 `/ivd/change-exports/{id}?format=json/markdown`으로 내려받습니다. AI 응답 JSON Schema는 `/ivd/impact-draft-schema`, API 문서는 `/docs`에서 조회합니다.
+
+실제 모의 요청 예시:
+
+```http
+POST /ivd/impact-reviews/af2ec9eb-3b2d-4024-96ef-085c095e8107/drafts
+Content-Type: application/json
+
+{"reviewer":"가상 RA 검토자","provider":"mock","mock_invalid_evidence":true}
+```
+
+응답은 `status=invalid`, `schema_pass=true`, `errors[0]={item_index:0, field:evidence_ids, code:evidence_out_of_scope, id:MOCK-NOT-IN-SCOPE}`입니다. 형식이 맞아도 잘못된 근거를 통과시키지 않습니다. [전체 실제 요청/응답](reports/impact-reviews/api-examples.json)과 [API·Pydantic 필드·검증 규칙](docs/medical-change-impact.md)을 제공합니다.
+
+```powershell
+$env:DATABASE_URL='sqlite:///./local.db'
+python -m alembic upgrade head
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+# 별도 터미널
+python scripts/demo_impact_reviews.py
+python scripts/evaluate_impact_drafts.py
+python scripts/verify_impact_reviews.py
+python -m pytest tests -q -p no:cacheprovider
+```
+
+3분 데모: **가상 HIV 설명서 개정 요청 → 영향 문서와 배포/로트 연결 → 모의 AI의 잘못된 인용 오류 → 원문 대조·수동 결정 → 동일 확정 재전송 → EU 근거 개정 후 재검토/409·과거 보고서/KR 결정 보존**. 화면 `http://localhost:8080/?impact_reviews=1` 또는 `demo.json`의 review ID를 `&review=ID`로 엽니다.
+
+합성9개 응답의 첫 기준은 **스키마 7/9(77.8%), 문서 누락2·과잉2, 잘못된 근거3**입니다. 이 값은 오류를 넣은 고정 모의 응답의 검증 결과이며 실제 모델 정확도나 문장 내용 정확도가 아닙니다. 프롬프트 `impact-draft-v1`의 첫 구현 기준으로 기록했습니다. 실제 외부 AI 호출은0회이며 HF 모델 응답 품질은 미검증입니다. 선택 기능은 기존 HF 환경변수를 재사용하고 키 없이 전체 수동 흐름을 실행할 수 있습니다.
+
+0017은 기존 변경에 `document_changes=[]` 기본값을 추가하고 검토·초안·불변 확정·가드 4개 테이블을 만듭니다. 기존 이력과 새 확정 보고서를 보존합니다. [면접용 API/DB 설명·요구사항·ERD·실행·3분 데모](docs/medical-change-impact.md), [변경 파일·실제 테스트·미검증 항목](reports/impact-reviews/validation.md). 모든 시연 자료는 **가상 제품 · 검토용 예시**입니다.
+
+## 의료기기 PMS·RA / IVD 보안 강화
+
+공통 인증, 제품·시장 범위 검사, 별도 QA 권한과 자기 승인 방지, AI 실행 전/저장 전 권한 재검사, 검사 전 첨부 격리, 변경과 같은 트랜잭션의 감사 이벤트, 동결 ZIP 권한 검사와 별도 DB 복원을 추가했습니다.
+
+|역할|주요 권한|
+|---|---|
+|작성자|할당 범위 요청·초안·수동 기록|
+|QA 검토자|할당 범위의 다른 요청자 건 확정·해제·출고 승인|
+|감사 조회자|할당 범위 조회·감사 ZIP 다운로드|
+|관리자|계정·역할·할당·내부 규칙 관리, 업무 승인 권한 자동 부여 없음|
+
+제품·시장 할당은 역할과 별도로 검사합니다. 로컬 합성 인증만 제공하며 **실제 IdP/MFA 미연동, production 모드 접근 거부**입니다. 첨부 검사 서비스가 없으면 pending으로 두고 다운로드·AI 입력을 허용하지 않습니다.
+
+```powershell
+python -m alembic upgrade head
+python scripts/bootstrap_security.py --synthetic-local
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+python -m pytest tests -q -p no:cacheprovider
+python scripts/demo_security.py
+python scripts/verify_audit_zip.py PATH/audit.zip --manifest PATH/trusted-manifest.json
+python scripts/verify_audit_zip.py PATH/audit.zip --sha256-file SEPARATE-TRUSTED-PATH/audit.sha256
+```
+
+```mermaid
+erDiagram
+  SECURITY_ACCOUNTS ||--o{ SECURITY_AI_JOBS : requests
+  IVD_IMPACT_REVIEWS ||--o{ SECURITY_AI_JOBS : scoped_source
+  IVD_PRODUCTS ||--o{ SECURITY_ATTACHMENTS : private
+  SECURITY_ACCOUNTS ||--o{ SECURITY_EVENTS : actor_snapshot
+  SECURITY_ACCOUNTS ||--o{ SECURITY_OWNERSHIP : creates
+  IVD_AUDIT_CASES ||--o{ IVD_AUDIT_PACKAGES : frozen
+```
+
+보안 요구사항 SEC-01~10과 근거 테스트, API, 마이그레이션, 3분 데모, 기준 해시 보관·복구 절차 및 검증 범위는 [보안 설명](docs/security.md)을 참고하세요. 데모 결과는 `reports/security/latest.json`, 테스트 결과는 `reports/security-regression.txt`, 최종 보고는 `reports/security/validation.md`에 기록합니다. 원격 푸시와 외부 제출은 하지 않았습니다.
+
+## RA·QA 피드백과 AI 회귀 평가
+
+변경 영향평가 아래 QA 피드백 패널과 `?qa_feedback=1&review=REVIEW_ID` 화면을 추가했습니다. 원본 초안·수정 문장·당시 인용·QA·모델/프롬프트를 연결하고, 채택한 피드백을 버전이 있는 확정 데이터셋으로 고정합니다. 평가에서는 서버 규칙의 고정 결과와 AI 구조 검증을 나누고, 설명의 의미 적합성은 사람의 판정으로 표시합니다.
+
+|요구사항|검증 조건|근거 테스트|
+|---|---|---|
+|QA-FB-001~003|피드백 추적·중복 방지·제품/시장 접근 검사|`tests/test_qa_feedback.py`|
+|QA-FB-004~007|채택 사례·확정 세트 보존·동일 조건 비교·모의 응답 오류|`tests/test_qa_feedback.py`, `scripts/demo_qa_feedback.py`|
+|QA-FB-008~011|SQL 수정률·분모 0·일반 집계 원문 제외·마이그레이션·현재 QA 권한|`tests/test_qa_feedback.py`|
+
+```mermaid
+erDiagram
+  IVD_IMPACT_DRAFTS ||--o{ IVD_QA_FEEDBACK : unique_item
+  IVD_QA_FEEDBACK ||--o{ IVD_QA_FEEDBACK_ERRORS : error_types
+  IVD_QA_FEEDBACK ||--o| IVD_QA_REGRESSION_CASES : adopted
+  IVD_QA_REGRESSION_CASES ||--o{ IVD_QA_DATASET_ENTRIES : reused
+  IVD_QA_REGRESSION_DATASETS ||--o{ IVD_QA_DATASET_ENTRIES : versioned_expectations
+  IVD_QA_REGRESSION_DATASETS ||--o{ IVD_QA_REGRESSION_RUNS : frozen_input
+```
+
+```powershell
+python -m alembic upgrade head
+python -m pytest tests -q -p no:cacheprovider
+python scripts/demo_qa_feedback.py
+```
+
+API 예시: `POST /ivd/impact-drafts/{id}/feedback`, `POST /ivd/review-feedback/{id}/adopt`, `POST /ivd/review-feedback/{id}/regression-case`, `POST /ivd/qa-regression-datasets/{id}/freeze`, `POST /ivd/qa-regression-datasets/{id}/runs`, `GET /ivd/qa-feedback-summary`.
+
+수정률은 **SQL로 중복 제거한 수정 항목 수 / 검토를 마친 항목 수**입니다. 여러 오류 유형은 유형별 건수에 각각 반영하되 전체 수정률에서는 항목을 한 번만 셉니다. 분모 0은 ‘집계 데이터 없음’이며 일반 집계 내보내기에는 문서 원문·개인식별정보가 없습니다.
+
+상세 요구사항 표, ERD, 요청 JSON, 집계 SQL, 3분 데모는 [QA 피드백 설명](docs/qa-feedback.md)에 있습니다. **현업 리뷰 미실시**이며 합성 QA 계정과 모의 AI만 사용했습니다. 현업 리뷰용 질문은 ‘판단에 필요한 근거가 보이는가’, ‘수정하기 어려운 단계가 있는가’, ‘다음 평가에 꼭 넣어야 할 사례가 무엇인가’입니다. 실제 테스트·데모 값은 `reports/qa-feedback/validation.md`에 기록합니다.
+
+## PMS·RA AI 후보 승인·롤백과 섀도 품질 모니터링
+
+기존 회귀 평가·QA 권한·감사 기록에 후보 등록 → 평가 근거 → 별도 QA 승인/보류 → 제품·시장별 활성화 → 이전 승인 버전 복귀를 연결했습니다. 이어 업무 초안과 별도 후보 프로세스의 표본 실행·구조 비교·QA 판단·SQL 품질 신호·보고서 동결을 추가했습니다. 모든 데모는 **합성 데이터 · 모의 평가**이며 현업 리뷰 미실시입니다.
+
+|요구사항|통제|테스트|
+|---|---|---|
+|SH-001~003|고정 표본·입력·두 설정과 업무 분리|`tests/test_shadow.py`|
+|SH-004~006|재시도/한도/timeout·쓰기 범위·권한 철회|`tests/test_shadow.py`, 기존 보안 테스트|
+|SH-007~010|SQL 분모·최소 표본·보류 연결·과거 보존·기존 큐 마이그레이션|`tests/test_shadow.py`, `scripts/demo_shadow.py`|
+|AI-V-001~002|필수 사례/근거 판단·자기 승인·설정/활성 충돌·전환 멱등성|`tests/test_ai_versions.py`|
+
+```mermaid
+erDiagram
+  IVD_AI_VERSIONS ||--o{ IVD_AI_VERSION_EVALUATIONS : regression
+  IVD_AI_VERSION_EVALUATIONS ||--o{ IVD_AI_RELEASE_DECISIONS : QA
+  IVD_AI_ACTIVE_SETTINGS ||--o{ IVD_AI_VERSION_TRANSITIONS : CAS
+  IVD_SHADOW_POLICIES ||--o{ IVD_SHADOW_REQUESTS : deterministic_sample
+  SECURITY_AI_JOBS ||--o| IVD_SHADOW_REQUESTS : pinned_office
+  IVD_SHADOW_REQUESTS ||--o{ IVD_SHADOW_PAIRS : candidate
+  IVD_SHADOW_PAIRS ||--o{ IVD_SHADOW_ATTEMPTS : retries
+  IVD_SHADOW_PAIRS ||--o{ IVD_SHADOW_REVIEWS : QA_history
+  IVD_SHADOW_POLICIES ||--o{ IVD_SHADOW_SIGNALS : review_only
+  IVD_SHADOW_POLICIES ||--o{ IVD_SHADOW_REPORTS : frozen
+```
+
+```powershell
+python -m alembic upgrade head
+python -m pytest tests -q -p no:cacheprovider
+python scripts/demo_shadow.py
+python scripts/verify_shadow.py
+```
+
+주요 API: `POST /ivd/ai-versions`, `/ai-versions/{id}/evaluations`, `/decisions`, `/activate`; `POST /ivd/ai-active-settings/{id}/rollback`; `POST /ivd/shadow-policies`, `/impact-reviews/{id}/shadow-jobs`, `/shadow-pairs/{id}/reviews`; `GET /ivd/shadow-policies/{id}/summary`; `POST /shadow-policies/{id}/reports`.
+
+SQL 집계는 정책·제품·시장·기간을 인가 후 필터링하고 기준 버전별로 분리합니다. 비교 지표 분모는 양쪽 성공 건수, 후보 실패율 분모는 실제 실행 건수입니다. 대기·한도 미실행·권한 취소는 별도 표시하고 실패를 누락 지표로 숨기지 않습니다. 최소 표본 미달은 판정 보류입니다.
+
+화면 `?shadow=1`, `?ai_versions=1` 및 실제 API JSON·SQL 예시, 상세 요구사항 표·ERD·3분 데모는 [섀도 평가 문서](docs/shadow.md)를 참고하세요. 테스트·분자/분모·전환 이력·미검증 범위는 `reports/shadow/validation.md`에 기록합니다. 실제 외부 모델 호출은 없으며 관리형 버전은 mock provider로 제한했습니다.

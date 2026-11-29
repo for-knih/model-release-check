@@ -1,0 +1,45 @@
+{
+  "watermark": "가상 제품 · 검토용 예시",
+  "external_transmissions": 0,
+  "shipping_mutations": 0,
+  "automatic_recalls": 0,
+  "hiv": {
+    "plan_id": "efa1e97b-917d-4c80-b150-503ae77455be",
+    "plan_version": 1,
+    "lot_id": "4c2c6fb9-91ac-41c4-b9d9-1b03068bfdb2",
+    "expected_revision": 3,
+    "actual_old_revision": 2,
+    "mismatch_application_id": "7a301c99-43cf-41c0-8329-bf78e9621e78",
+    "corrected_application_id": "42d83fae-1243-478d-948c-dad536d8b26a",
+    "corrected_version": 2,
+    "capa_id": "f1419163-0bbe-433a-bd4c-f00b6f2d15f1",
+    "change_id": "1dc9fd38-0517-435a-9335-cf55b3a6d1e0",
+    "audit_id": "6315195b-2d09-4474-beae-33d80bda1c2c",
+    "before_package_id": "9aedf69c-5cef-4164-9c3a-ef98c6075264",
+    "after_package_id": "9d4404bc-38a8-462a-b1dd-987563952e68",
+    "old_zip_preserved": true,
+    "distribution_nodes_before": 11
+  },
+  "covid": {
+    "KR": {
+      "plan_id": "d361334b-166b-4673-84d1-5995d4751e04",
+      "lot_id": "6bd57568-ad6b-4d38-a451-f7b07a40df2b",
+      "lot_number": "DIST-COVID-39406bb1",
+      "document_revision": 4,
+      "effective_from": "2026-11-23",
+      "current_status": "unconfirmed",
+      "status_on_effective_date": "unconfirmed",
+      "audit_package_id": "529413ae-fbf1-422a-9ffe-1a207eb99477"
+    },
+    "EU": {
+      "plan_id": "50644c9f-951d-45fc-b718-573d77f9a7c1",
+      "lot_id": "c47d9ee9-6a14-4145-941e-980ef693eb92",
+      "lot_number": "DIST-COVID-39406bb1",
+      "document_revision": 5,
+      "effective_from": "2026-11-27",
+      "current_status": "not_effective",
+      "status_on_effective_date": "unconfirmed",
+      "audit_package_id": "387a3530-330e-4e0f-9135-4a098253e710"
+    }
+  }
+}

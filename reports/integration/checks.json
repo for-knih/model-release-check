@@ -1,0 +1,29 @@
+{
+  "browser_csv": {
+    "file_selected": true,
+    "preview_duplicates": 3,
+    "import_created": 0,
+    "import_skipped": 3
+  },
+  "postgresql": {
+    "version": "16.16",
+    "application_encoding": "UTF8",
+    "migration_head": "0008",
+    "ivd_suite_passed": 46,
+    "postgres_only_tests_included": 4,
+    "http_pms_recall_trends": "passed",
+    "frozen_reports": "passed",
+    "test_server_stopped": true
+  },
+  "sqlite_regression": {
+    "passed": 92,
+    "skipped_postgres_only": 4
+  },
+  "compose": {
+    "version": "v5.8.0",
+    "official_checksum_verified": true,
+    "config_exit_code": 0,
+    "container_execution": "blocked: Docker daemon not installed"
+  },
+  "remote_push": false
+}

@@ -1,0 +1,18 @@
+{
+  "watermark": "가상 제품 · 검토용 예시",
+  "scope_and_link_ids_match": true,
+  "frozen_decisions_match": true,
+  "baseline_reproducible": true,
+  "actual_external_ai_calls": 0,
+  "metrics": {
+    "schema_pass_rate": 0.7777777777777778,
+    "schema_pass_cases": 7,
+    "case_count": 9,
+    "missing_document_count": 2,
+    "extra_document_count": 2,
+    "invalid_evidence_count": 3,
+    "context_requires_review_count": 1
+  },
+  "content_accuracy": "not_measured",
+  "passed": true
+}

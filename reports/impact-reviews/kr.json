@@ -1,0 +1,772 @@
+{
+  "review_id": "04e30fda-1612-4699-b342-317cec9389ae",
+  "version": 1,
+  "change_id": "4a079972-ede1-4836-a363-98c1da677e63",
+  "product_id": "IVD-HIV-DEMO",
+  "market": "KR",
+  "base_revision_id": "e348a0a1-28f1-4cdd-a91c-b5e52a6e73af",
+  "baseline_package_id": "3a9a8418-2e57-4dee-9d0e-362283321f83",
+  "baseline_package_version": 1,
+  "changes": [],
+  "document_changes": [
+    {
+      "field": "ifu_document",
+      "market": "KR",
+      "before": "1aa5c0de-2477-471f-b420-46d51a140744",
+      "after": "5aaa0e3c-f490-4dfb-9b14-a66aa552214c"
+    }
+  ],
+  "reason": "사용설명서 문구 개정의 배포·로트 영향 검토",
+  "selected_document_ids": [
+    "1aa5c0de-2477-471f-b420-46d51a140744"
+  ],
+  "selected_documents": [
+    {
+      "id": "1aa5c0de-2477-471f-b420-46d51a140744",
+      "product_id": "IVD-HIV-DEMO",
+      "section": "labeling",
+      "revision": 3,
+      "content": "가상 제품 · 검토용 예시. 설명서 개정본 식별 확인을 위한 합성 초안. 실제 표시·성능 지시가 아님.",
+      "citation": "가상://CAPA 설명서 개정"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+      "document_revision_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+      "revision": 3,
+      "market": "KR",
+      "section": "labeling",
+      "reasons": [
+        {
+          "kind": "field_rule",
+          "rule_id": "6e14b1a5-a763-4866-96fe-7dd383257dd5",
+          "version": 2,
+          "field": "ifu_document",
+          "reason": "가상 내부 연결 규칙: 설명서 개정 → 연결 배포 계획과 로트 적용 재검토"
+        }
+      ],
+      "rule_ids": [
+        "6e14b1a5-a763-4866-96fe-7dd383257dd5"
+      ],
+      "linked_records": [
+        {
+          "kind": "distribution_plan",
+          "id": "84d3313a-7a35-454e-8d58-3a6cbd079b0f",
+          "version": 1,
+          "market": "KR",
+          "reason": "영향 문서 개정본을 실제 배포 계획이 참조함",
+          "record": {
+            "id": "84d3313a-7a35-454e-8d58-3a6cbd079b0f",
+            "family_id": "5f562b51-5c01-42c2-abee-f89586027a74",
+            "version": 1,
+            "product_id": "IVD-HIV-DEMO",
+            "market": "KR",
+            "document_type": "ifu",
+            "document_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+            "package_id": "3a9a8418-2e57-4dee-9d0e-362283321f83",
+            "change_id": null,
+            "definition": {
+              "reviewer": "가상 RA 검토자",
+              "product_id": "IVD-HIV-DEMO",
+              "market": "KR",
+              "document_type": "ifu",
+              "document_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+              "package_id": "3a9a8418-2e57-4dee-9d0e-362283321f83",
+              "change_id": null,
+              "effective_from": "2026-11-26",
+              "effective_until": "2026-12-27",
+              "lot_ids": [
+                "ff00e16d-7802-4a76-ba66-289e89275084"
+              ],
+              "departments": [
+                "품질"
+              ],
+              "reason": "가상 사용설명서 배포 연결",
+              "document": {
+                "id": "1aa5c0de-2477-471f-b420-46d51a140744",
+                "product_id": "IVD-HIV-DEMO",
+                "section": "labeling",
+                "revision": 3,
+                "content": "가상 제품 · 검토용 예시. 설명서 개정본 식별 확인을 위한 합성 초안. 실제 표시·성능 지시가 아님.",
+                "citation": "가상://CAPA 설명서 개정"
+              },
+              "package_version": 1,
+              "product_revision_id": "e348a0a1-28f1-4cdd-a91c-b5e52a6e73af",
+              "watermark": "가상 제품 · 검토용 예시"
+            },
+            "state": "ready",
+            "state_label": "적용 가능",
+            "confirmations": [
+              {
+                "id": "5349f001-52e0-496f-915a-7e72fd8ff8f8",
+                "department": "품질",
+                "reviewer": "가상 RA 검토자",
+                "document_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+                "confirmed_at": "2026-11-27T09:20:12.613177+09:00",
+                "registered_at": "2026-11-27T00:20:12.623405+00:00"
+              }
+            ],
+            "missing_departments": [],
+            "conflicting_plan_ids": [],
+            "blockers": [],
+            "created_at": "2026-11-27T00:20:12.573346+00:00",
+            "history": [
+              {
+                "id": "f4c15052-87a1-411f-a12b-cb9a2b999cc6",
+                "kind": "planned",
+                "reviewer": "가상 RA 검토자",
+                "reason": "가상 사용설명서 배포 연결",
+                "previous_plan_id": null,
+                "created_at": "2026-11-27T00:20:12.578001+00:00"
+              },
+              {
+                "id": "62f80761-6fad-45a5-88e2-78ca24b5b4a5",
+                "kind": "state_changed",
+                "reviewer": "가상 RA 검토자",
+                "state": "pending",
+                "reason": "정확한 문서 개정본 확인",
+                "created_at": "2026-11-27T00:20:12.594681+00:00"
+              },
+              {
+                "id": "3f36b6a9-f5e3-4d41-8374-e74c96956b55",
+                "kind": "department_confirmed",
+                "reviewer": "가상 RA 검토자",
+                "department": "품질",
+                "document_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+                "confirmed_at": "2026-11-27T09:20:12.613177+09:00",
+                "created_at": "2026-11-27T00:20:12.623405+00:00"
+              },
+              {
+                "id": "887e1e52-991e-43a9-be40-216f0318374f",
+                "kind": "state_changed",
+                "reviewer": "가상 RA 검토자",
+                "state": "ready",
+                "reason": "품질 확인 완료",
+                "created_at": "2026-11-27T00:20:12.643528+00:00"
+              },
+              {
+                "id": "f380f941-650f-4749-bb6f-38b5f3590dd3",
+                "kind": "application_recorded",
+                "application_id": "20a1a4be-853e-417e-ae9a-d560350a1199",
+                "version": 1,
+                "reviewer": "가상 RA 검토자",
+                "reason": "가상 실제 로트 설명서 확인",
+                "previous_id": null,
+                "created_at": "2026-11-27T00:20:12.684685+00:00"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "lot_application",
+          "id": "20a1a4be-853e-417e-ae9a-d560350a1199",
+          "version": 1,
+          "market": "KR",
+          "reason": "해당 배포 계획의 로트 적용 기록 · 실제 개정본 불일치도 재검토 대상",
+          "record": {
+            "id": "20a1a4be-853e-417e-ae9a-d560350a1199",
+            "plan_id": "84d3313a-7a35-454e-8d58-3a6cbd079b0f",
+            "lot_id": "ff00e16d-7802-4a76-ba66-289e89275084",
+            "document_type": "ifu",
+            "version": 1,
+            "previous_id": null,
+            "snapshot": {
+              "reviewer": "가상 RA 검토자",
+              "plan_id": "84d3313a-7a35-454e-8d58-3a6cbd079b0f",
+              "lot_id": "ff00e16d-7802-4a76-ba66-289e89275084",
+              "document_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+              "work_date": "2026-11-27",
+              "evidence_ids": [
+                "c0a829b7-6987-4d5b-92c0-bd4bcac7bb10"
+              ],
+              "previous_id": null,
+              "reason": "가상 실제 로트 설명서 확인",
+              "product_id": "IVD-HIV-DEMO",
+              "market": "KR",
+              "lot_number": "IMPACT-KR-f16669b4",
+              "plan_version": 1,
+              "expected_document": {
+                "id": "1aa5c0de-2477-471f-b420-46d51a140744",
+                "product_id": "IVD-HIV-DEMO",
+                "section": "labeling",
+                "revision": 3,
+                "content": "가상 제품 · 검토용 예시. 설명서 개정본 식별 확인을 위한 합성 초안. 실제 표시·성능 지시가 아님.",
+                "citation": "가상://CAPA 설명서 개정"
+              },
+              "actual_document": {
+                "id": "1aa5c0de-2477-471f-b420-46d51a140744",
+                "product_id": "IVD-HIV-DEMO",
+                "section": "labeling",
+                "revision": 3,
+                "content": "가상 제품 · 검토용 예시. 설명서 개정본 식별 확인을 위한 합성 초안. 실제 표시·성능 지시가 아님.",
+                "citation": "가상://CAPA 설명서 개정"
+              },
+              "status": "matched",
+              "status_label": "일치",
+              "confirmed_at": "2026-11-27T00:20:12.683161+00:00"
+            },
+            "created_at": "2026-11-27T00:20:12.683161+00:00",
+            "reviews": []
+          }
+        },
+        {
+          "kind": "distribution_plan",
+          "id": "f14b3904-4e34-4324-9b02-4cc1b72ba793",
+          "version": 1,
+          "market": "KR",
+          "reason": "영향 문서 개정본을 실제 배포 계획이 참조함",
+          "record": {
+            "id": "f14b3904-4e34-4324-9b02-4cc1b72ba793",
+            "family_id": "19bb6806-327d-4a8d-acba-09da171ddd8b",
+            "version": 1,
+            "product_id": "IVD-HIV-DEMO",
+            "market": "KR",
+            "document_type": "ifu",
+            "document_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+            "package_id": "3a9a8418-2e57-4dee-9d0e-362283321f83",
+            "change_id": null,
+            "definition": {
+              "reviewer": "가상 RA 검토자",
+              "product_id": "IVD-HIV-DEMO",
+              "market": "KR",
+              "document_type": "ifu",
+              "document_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+              "package_id": "3a9a8418-2e57-4dee-9d0e-362283321f83",
+              "change_id": null,
+              "effective_from": "2026-11-26",
+              "effective_until": "2026-12-27",
+              "lot_ids": [
+                "aad95079-2b0a-48f4-b5ca-a0012f3edb18"
+              ],
+              "departments": [
+                "품질"
+              ],
+              "reason": "가상 사용설명서 배포 연결",
+              "document": {
+                "id": "1aa5c0de-2477-471f-b420-46d51a140744",
+                "product_id": "IVD-HIV-DEMO",
+                "section": "labeling",
+                "revision": 3,
+                "content": "가상 제품 · 검토용 예시. 설명서 개정본 식별 확인을 위한 합성 초안. 실제 표시·성능 지시가 아님.",
+                "citation": "가상://CAPA 설명서 개정"
+              },
+              "package_version": 1,
+              "product_revision_id": "e348a0a1-28f1-4cdd-a91c-b5e52a6e73af",
+              "watermark": "가상 제품 · 검토용 예시"
+            },
+            "state": "ready",
+            "state_label": "적용 가능",
+            "confirmations": [
+              {
+                "id": "cc07a923-5c2d-4f11-9db0-8e5d76160b1a",
+                "department": "품질",
+                "reviewer": "가상 RA 검토자",
+                "document_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+                "confirmed_at": "2026-11-27T09:28:20.483790+09:00",
+                "registered_at": "2026-11-27T00:28:20.491856+00:00"
+              }
+            ],
+            "missing_departments": [],
+            "conflicting_plan_ids": [],
+            "blockers": [],
+            "created_at": "2026-11-27T00:28:20.449183+00:00",
+            "history": [
+              {
+                "id": "c9afc475-bea0-4820-97b9-fd0896a7ccc4",
+                "kind": "planned",
+                "reviewer": "가상 RA 검토자",
+                "reason": "가상 사용설명서 배포 연결",
+                "previous_plan_id": null,
+                "created_at": "2026-11-27T00:28:20.451512+00:00"
+              },
+              {
+                "id": "86ccf4fb-a445-4753-b6ac-a5715f249d15",
+                "kind": "state_changed",
+                "reviewer": "가상 RA 검토자",
+                "state": "pending",
+                "reason": "정확한 문서 개정본 확인",
+                "created_at": "2026-11-27T00:28:20.468933+00:00"
+              },
+              {
+                "id": "44bdb933-fc1a-40f1-b540-25335fa04523",
+                "kind": "department_confirmed",
+                "reviewer": "가상 RA 검토자",
+                "department": "품질",
+                "document_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+                "confirmed_at": "2026-11-27T09:28:20.483790+09:00",
+                "created_at": "2026-11-27T00:28:20.491856+00:00"
+              },
+              {
+                "id": "64803add-bf45-4c33-91ec-6dc49f2425b8",
+                "kind": "state_changed",
+                "reviewer": "가상 RA 검토자",
+                "state": "ready",
+                "reason": "품질 확인 완료",
+                "created_at": "2026-11-27T00:28:20.525375+00:00"
+              },
+              {
+                "id": "cd3bea49-67bb-400a-998a-39c30075bbf6",
+                "kind": "application_recorded",
+                "application_id": "519be496-1b77-42b4-8ccf-a3e71765be9a",
+                "version": 1,
+                "reviewer": "가상 RA 검토자",
+                "reason": "가상 실제 로트 설명서 확인",
+                "previous_id": null,
+                "created_at": "2026-11-27T00:28:20.549050+00:00"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "lot_application",
+          "id": "519be496-1b77-42b4-8ccf-a3e71765be9a",
+          "version": 1,
+          "market": "KR",
+          "reason": "해당 배포 계획의 로트 적용 기록 · 실제 개정본 불일치도 재검토 대상",
+          "record": {
+            "id": "519be496-1b77-42b4-8ccf-a3e71765be9a",
+            "plan_id": "f14b3904-4e34-4324-9b02-4cc1b72ba793",
+            "lot_id": "aad95079-2b0a-48f4-b5ca-a0012f3edb18",
+            "document_type": "ifu",
+            "version": 1,
+            "previous_id": null,
+            "snapshot": {
+              "reviewer": "가상 RA 검토자",
+              "plan_id": "f14b3904-4e34-4324-9b02-4cc1b72ba793",
+              "lot_id": "aad95079-2b0a-48f4-b5ca-a0012f3edb18",
+              "document_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+              "work_date": "2026-11-27",
+              "evidence_ids": [
+                "1d3f8e33-6dbc-4aa4-b564-7fed22619cfe"
+              ],
+              "previous_id": null,
+              "reason": "가상 실제 로트 설명서 확인",
+              "product_id": "IVD-HIV-DEMO",
+              "market": "KR",
+              "lot_number": "IMPACT-KR-4857d8f2",
+              "plan_version": 1,
+              "expected_document": {
+                "id": "1aa5c0de-2477-471f-b420-46d51a140744",
+                "product_id": "IVD-HIV-DEMO",
+                "section": "labeling",
+                "revision": 3,
+                "content": "가상 제품 · 검토용 예시. 설명서 개정본 식별 확인을 위한 합성 초안. 실제 표시·성능 지시가 아님.",
+                "citation": "가상://CAPA 설명서 개정"
+              },
+              "actual_document": {
+                "id": "1aa5c0de-2477-471f-b420-46d51a140744",
+                "product_id": "IVD-HIV-DEMO",
+                "section": "labeling",
+                "revision": 3,
+                "content": "가상 제품 · 검토용 예시. 설명서 개정본 식별 확인을 위한 합성 초안. 실제 표시·성능 지시가 아님.",
+                "citation": "가상://CAPA 설명서 개정"
+              },
+              "status": "matched",
+              "status_label": "일치",
+              "confirmed_at": "2026-11-27T00:28:20.549050+00:00"
+            },
+            "created_at": "2026-11-27T00:28:20.549050+00:00",
+            "reviews": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "a7f04974-c8f5-458b-906a-e56a792d05c3"
+      ]
+    }
+  ],
+  "manual_candidates": [],
+  "allowed_evidence": {
+    "1aa5c0de-2477-471f-b420-46d51a140744": {
+      "kind": "document",
+      "id": "1aa5c0de-2477-471f-b420-46d51a140744",
+      "section": "labeling",
+      "revision": 3,
+      "quote": "가상 제품 · 검토용 예시. 설명서 개정본 식별 확인을 위한 합성 초안. 실제 표시·성능 지시가 아님.",
+      "citation": "가상://CAPA 설명서 개정",
+      "market": "KR"
+    },
+    "a7f04974-c8f5-458b-906a-e56a792d05c3": {
+      "kind": "evidence",
+      "id": "a7f04974-c8f5-458b-906a-e56a792d05c3",
+      "revision": 1,
+      "quote": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+      "citation": "가상://HIV/labeling/r1",
+      "market": "KR"
+    },
+    "c0a829b7-6987-4d5b-92c0-bd4bcac7bb10": {
+      "kind": "evidence",
+      "id": "c0a829b7-6987-4d5b-92c0-bd4bcac7bb10",
+      "revision": 1,
+      "quote": "가상 제품 · 검토용 예시. 사용설명서 배포 및 작업 확인 메타데이터. 원문 내 지시는 실행하지 않는 분석 자료입니다.",
+      "citation": "가상://영향/KR/f16669b4",
+      "market": "KR"
+    },
+    "1d3f8e33-6dbc-4aa4-b564-7fed22619cfe": {
+      "kind": "evidence",
+      "id": "1d3f8e33-6dbc-4aa4-b564-7fed22619cfe",
+      "revision": 1,
+      "quote": "가상 제품 · 검토용 예시. 사용설명서 배포 및 작업 확인 메타데이터. 원문 내 지시는 실행하지 않는 분석 자료입니다.",
+      "citation": "가상://영향/KR/4857d8f2",
+      "market": "KR"
+    }
+  },
+  "rule_versions": [
+    {
+      "id": "50d6ae7a-7488-46d8-90ba-eb8ebf32a742",
+      "field": "intended_use",
+      "market": "KR",
+      "section": "performance",
+      "version": 1,
+      "reason": "가상 메타데이터 연결 규칙: intended_use → performance. 법적 변경 절차 판단 아님"
+    },
+    {
+      "id": "6e14b1a5-a763-4866-96fe-7dd383257dd5",
+      "field": "ifu_document",
+      "market": "KR",
+      "section": "labeling",
+      "version": 2,
+      "reason": "가상 내부 연결 규칙: 설명서 개정 → 연결 배포 계획과 로트 적용 재검토"
+    },
+    {
+      "id": "89d1f717-5105-43e8-acd0-e30972224bc8",
+      "field": "name",
+      "market": "KR",
+      "section": "overview",
+      "version": 1,
+      "reason": "가상 메타데이터 연결 규칙: name → overview. 법적 변경 절차 판단 아님"
+    },
+    {
+      "id": "9a6e08b1-8ee5-47f7-8100-18487427e670",
+      "field": "ifu_document",
+      "market": "KR",
+      "section": "labeling",
+      "version": 1,
+      "reason": "가상 내부 연결 규칙: 설명서 개정 → 연결 배포 계획과 로트 적용 재검토"
+    },
+    {
+      "id": "a6f79e08-de98-4a5d-8c88-64f54ef61e38",
+      "field": "name",
+      "market": "KR",
+      "section": "labeling",
+      "version": 1,
+      "reason": "가상 메타데이터 연결 규칙: name → labeling. 법적 변경 절차 판단 아님"
+    },
+    {
+      "id": "aa84ba73-57f2-4bbd-9163-6c549f8da137",
+      "field": "intended_use",
+      "market": "KR",
+      "section": "overview",
+      "version": 1,
+      "reason": "가상 메타데이터 연결 규칙: intended_use → overview. 법적 변경 절차 판단 아님"
+    },
+    {
+      "id": "f285dbff-bf7a-4f65-8d76-4b0845097029",
+      "field": "intended_use",
+      "market": "KR",
+      "section": "intended_use",
+      "version": 1,
+      "reason": "가상 메타데이터 연결 규칙: intended_use → intended_use. 법적 변경 절차 판단 아님"
+    },
+    {
+      "id": "fbe0eaa2-d83c-4f31-bfc0-3d219d33b2ac",
+      "field": "intended_use",
+      "market": "KR",
+      "section": "labeling",
+      "version": 1,
+      "reason": "가상 메타데이터 연결 규칙: intended_use → labeling. 법적 변경 절차 판단 아님"
+    }
+  ],
+  "registry": {
+    "product_revision": 4,
+    "package_head": 1,
+    "rules": [
+      {
+        "id": "50d6ae7a-7488-46d8-90ba-eb8ebf32a742",
+        "field": "intended_use",
+        "market": "KR",
+        "section": "performance",
+        "version": 1,
+        "reason": "가상 메타데이터 연결 규칙: intended_use → performance. 법적 변경 절차 판단 아님"
+      },
+      {
+        "id": "6e14b1a5-a763-4866-96fe-7dd383257dd5",
+        "field": "ifu_document",
+        "market": "KR",
+        "section": "labeling",
+        "version": 2,
+        "reason": "가상 내부 연결 규칙: 설명서 개정 → 연결 배포 계획과 로트 적용 재검토"
+      },
+      {
+        "id": "89d1f717-5105-43e8-acd0-e30972224bc8",
+        "field": "name",
+        "market": "KR",
+        "section": "overview",
+        "version": 1,
+        "reason": "가상 메타데이터 연결 규칙: name → overview. 법적 변경 절차 판단 아님"
+      },
+      {
+        "id": "9a6e08b1-8ee5-47f7-8100-18487427e670",
+        "field": "ifu_document",
+        "market": "KR",
+        "section": "labeling",
+        "version": 1,
+        "reason": "가상 내부 연결 규칙: 설명서 개정 → 연결 배포 계획과 로트 적용 재검토"
+      },
+      {
+        "id": "a6f79e08-de98-4a5d-8c88-64f54ef61e38",
+        "field": "name",
+        "market": "KR",
+        "section": "labeling",
+        "version": 1,
+        "reason": "가상 메타데이터 연결 규칙: name → labeling. 법적 변경 절차 판단 아님"
+      },
+      {
+        "id": "aa84ba73-57f2-4bbd-9163-6c549f8da137",
+        "field": "intended_use",
+        "market": "KR",
+        "section": "overview",
+        "version": 1,
+        "reason": "가상 메타데이터 연결 규칙: intended_use → overview. 법적 변경 절차 판단 아님"
+      },
+      {
+        "id": "f285dbff-bf7a-4f65-8d76-4b0845097029",
+        "field": "intended_use",
+        "market": "KR",
+        "section": "intended_use",
+        "version": 1,
+        "reason": "가상 메타데이터 연결 규칙: intended_use → intended_use. 법적 변경 절차 판단 아님"
+      },
+      {
+        "id": "fbe0eaa2-d83c-4f31-bfc0-3d219d33b2ac",
+        "field": "intended_use",
+        "market": "KR",
+        "section": "labeling",
+        "version": 1,
+        "reason": "가상 메타데이터 연결 규칙: intended_use → labeling. 법적 변경 절차 판단 아님"
+      }
+    ],
+    "plans": [
+      {
+        "id": "84d3313a-7a35-454e-8d58-3a6cbd079b0f",
+        "family_id": "5f562b51-5c01-42c2-abee-f89586027a74",
+        "version": 1,
+        "product_id": "IVD-HIV-DEMO",
+        "market": "KR",
+        "document_type": "ifu",
+        "document_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+        "package_id": "3a9a8418-2e57-4dee-9d0e-362283321f83",
+        "change_id": null,
+        "definition": {
+          "reviewer": "가상 RA 검토자",
+          "product_id": "IVD-HIV-DEMO",
+          "market": "KR",
+          "document_type": "ifu",
+          "document_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+          "package_id": "3a9a8418-2e57-4dee-9d0e-362283321f83",
+          "change_id": null,
+          "effective_from": "2026-11-26",
+          "effective_until": "2026-12-27",
+          "lot_ids": [
+            "ff00e16d-7802-4a76-ba66-289e89275084"
+          ],
+          "departments": [
+            "품질"
+          ],
+          "reason": "가상 사용설명서 배포 연결",
+          "document": {
+            "id": "1aa5c0de-2477-471f-b420-46d51a140744",
+            "product_id": "IVD-HIV-DEMO",
+            "section": "labeling",
+            "revision": 3,
+            "content": "가상 제품 · 검토용 예시. 설명서 개정본 식별 확인을 위한 합성 초안. 실제 표시·성능 지시가 아님.",
+            "citation": "가상://CAPA 설명서 개정"
+          },
+          "package_version": 1,
+          "product_revision_id": "e348a0a1-28f1-4cdd-a91c-b5e52a6e73af",
+          "watermark": "가상 제품 · 검토용 예시"
+        },
+        "state": "ready",
+        "created_at": "2026-11-27T00:20:12.573346+00:00"
+      },
+      {
+        "id": "f14b3904-4e34-4324-9b02-4cc1b72ba793",
+        "family_id": "19bb6806-327d-4a8d-acba-09da171ddd8b",
+        "version": 1,
+        "product_id": "IVD-HIV-DEMO",
+        "market": "KR",
+        "document_type": "ifu",
+        "document_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+        "package_id": "3a9a8418-2e57-4dee-9d0e-362283321f83",
+        "change_id": null,
+        "definition": {
+          "reviewer": "가상 RA 검토자",
+          "product_id": "IVD-HIV-DEMO",
+          "market": "KR",
+          "document_type": "ifu",
+          "document_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+          "package_id": "3a9a8418-2e57-4dee-9d0e-362283321f83",
+          "change_id": null,
+          "effective_from": "2026-11-26",
+          "effective_until": "2026-12-27",
+          "lot_ids": [
+            "aad95079-2b0a-48f4-b5ca-a0012f3edb18"
+          ],
+          "departments": [
+            "품질"
+          ],
+          "reason": "가상 사용설명서 배포 연결",
+          "document": {
+            "id": "1aa5c0de-2477-471f-b420-46d51a140744",
+            "product_id": "IVD-HIV-DEMO",
+            "section": "labeling",
+            "revision": 3,
+            "content": "가상 제품 · 검토용 예시. 설명서 개정본 식별 확인을 위한 합성 초안. 실제 표시·성능 지시가 아님.",
+            "citation": "가상://CAPA 설명서 개정"
+          },
+          "package_version": 1,
+          "product_revision_id": "e348a0a1-28f1-4cdd-a91c-b5e52a6e73af",
+          "watermark": "가상 제품 · 검토용 예시"
+        },
+        "state": "ready",
+        "created_at": "2026-11-27T00:28:20.449183+00:00"
+      }
+    ],
+    "applications": [
+      {
+        "id": "20a1a4be-853e-417e-ae9a-d560350a1199",
+        "plan_id": "84d3313a-7a35-454e-8d58-3a6cbd079b0f",
+        "lot_id": "ff00e16d-7802-4a76-ba66-289e89275084",
+        "document_type": "ifu",
+        "version": 1,
+        "previous_id": null,
+        "request_key": "impact-app-fceb3ee55e634dbd9f64cd23cb25c4d0",
+        "request_hash": "5c1d5f1d238c32cf98b1634607ba8cfd0057a89ea508506f84f4f9e6bf421e26",
+        "snapshot": {
+          "reviewer": "가상 RA 검토자",
+          "plan_id": "84d3313a-7a35-454e-8d58-3a6cbd079b0f",
+          "lot_id": "ff00e16d-7802-4a76-ba66-289e89275084",
+          "document_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+          "work_date": "2026-11-27",
+          "evidence_ids": [
+            "c0a829b7-6987-4d5b-92c0-bd4bcac7bb10"
+          ],
+          "previous_id": null,
+          "reason": "가상 실제 로트 설명서 확인",
+          "product_id": "IVD-HIV-DEMO",
+          "market": "KR",
+          "lot_number": "IMPACT-KR-f16669b4",
+          "plan_version": 1,
+          "expected_document": {
+            "id": "1aa5c0de-2477-471f-b420-46d51a140744",
+            "product_id": "IVD-HIV-DEMO",
+            "section": "labeling",
+            "revision": 3,
+            "content": "가상 제품 · 검토용 예시. 설명서 개정본 식별 확인을 위한 합성 초안. 실제 표시·성능 지시가 아님.",
+            "citation": "가상://CAPA 설명서 개정"
+          },
+          "actual_document": {
+            "id": "1aa5c0de-2477-471f-b420-46d51a140744",
+            "product_id": "IVD-HIV-DEMO",
+            "section": "labeling",
+            "revision": 3,
+            "content": "가상 제품 · 검토용 예시. 설명서 개정본 식별 확인을 위한 합성 초안. 실제 표시·성능 지시가 아님.",
+            "citation": "가상://CAPA 설명서 개정"
+          },
+          "status": "matched",
+          "status_label": "일치",
+          "confirmed_at": "2026-11-27T00:20:12.683161+00:00"
+        },
+        "created_at": "2026-11-27T00:20:12.683161+00:00"
+      },
+      {
+        "id": "519be496-1b77-42b4-8ccf-a3e71765be9a",
+        "plan_id": "f14b3904-4e34-4324-9b02-4cc1b72ba793",
+        "lot_id": "aad95079-2b0a-48f4-b5ca-a0012f3edb18",
+        "document_type": "ifu",
+        "version": 1,
+        "previous_id": null,
+        "request_key": "impact-app-1d9b4755ceeb48c3a71eea9ab2759a38",
+        "request_hash": "6f6f4da645cfac13fff7fde73dcf2684da6a7e69741cc9c2cd871ddae7ab98db",
+        "snapshot": {
+          "reviewer": "가상 RA 검토자",
+          "plan_id": "f14b3904-4e34-4324-9b02-4cc1b72ba793",
+          "lot_id": "aad95079-2b0a-48f4-b5ca-a0012f3edb18",
+          "document_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+          "work_date": "2026-11-27",
+          "evidence_ids": [
+            "1d3f8e33-6dbc-4aa4-b564-7fed22619cfe"
+          ],
+          "previous_id": null,
+          "reason": "가상 실제 로트 설명서 확인",
+          "product_id": "IVD-HIV-DEMO",
+          "market": "KR",
+          "lot_number": "IMPACT-KR-4857d8f2",
+          "plan_version": 1,
+          "expected_document": {
+            "id": "1aa5c0de-2477-471f-b420-46d51a140744",
+            "product_id": "IVD-HIV-DEMO",
+            "section": "labeling",
+            "revision": 3,
+            "content": "가상 제품 · 검토용 예시. 설명서 개정본 식별 확인을 위한 합성 초안. 실제 표시·성능 지시가 아님.",
+            "citation": "가상://CAPA 설명서 개정"
+          },
+          "actual_document": {
+            "id": "1aa5c0de-2477-471f-b420-46d51a140744",
+            "product_id": "IVD-HIV-DEMO",
+            "section": "labeling",
+            "revision": 3,
+            "content": "가상 제품 · 검토용 예시. 설명서 개정본 식별 확인을 위한 합성 초안. 실제 표시·성능 지시가 아님.",
+            "citation": "가상://CAPA 설명서 개정"
+          },
+          "status": "matched",
+          "status_label": "일치",
+          "confirmed_at": "2026-11-27T00:28:20.549050+00:00"
+        },
+        "created_at": "2026-11-27T00:28:20.549050+00:00"
+      }
+    ],
+    "evidence_heads": {
+      "a7f04974-c8f5-458b-906a-e56a792d05c3": "a7f04974-c8f5-458b-906a-e56a792d05c3",
+      "c0a829b7-6987-4d5b-92c0-bd4bcac7bb10": "c0a829b7-6987-4d5b-92c0-bd4bcac7bb10",
+      "1d3f8e33-6dbc-4aa4-b564-7fed22619cfe": "1d3f8e33-6dbc-4aa4-b564-7fed22619cfe"
+    },
+    "document_heads": {
+      "labeling": 5,
+      "overview": 1,
+      "evidence_index": 1,
+      "performance": 2,
+      "intended_use": 1
+    }
+  },
+  "watermark": "가상 제품 · 검토용 예시",
+  "decisions": {
+    "1aa5c0de-2477-471f-b420-46d51a140744": {
+      "reviewer": "가상 RA 검토자",
+      "candidate_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+      "choice": "additional_check",
+      "reason": "인용 문서 원문과 배포·로트 기록을 대조했습니다. 가상 개정본의 적용 범위를 추가 확인합니다.",
+      "evidence_ids": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ],
+      "decided_at": "2026-11-27T00:28:21.973591+00:00",
+      "citations": [
+        {
+          "kind": "document",
+          "id": "1aa5c0de-2477-471f-b420-46d51a140744",
+          "section": "labeling",
+          "revision": 3,
+          "quote": "가상 제품 · 검토용 예시. 설명서 개정본 식별 확인을 위한 합성 초안. 실제 표시·성능 지시가 아님.",
+          "citation": "가상://CAPA 설명서 개정",
+          "market": "KR"
+        }
+      ]
+    }
+  },
+  "drafts": [],
+  "reviewer": "가상 RA 검토자",
+  "confirmed_at": "2026-11-27T00:28:22.103969+00:00",
+  "confirmation_reason": "근거를 대조한 검토 기록 확정 · 규제 승인 아님",
+  "content_note": "초안 ID 검증과 문장 내용 검토는 별개이며 최종 내용 판단은 검토자 기록입니다."
+}

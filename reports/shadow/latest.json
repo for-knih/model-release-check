@@ -1,0 +1,392 @@
+{
+  "directory": "C:\\Users\\정준하\\Documents\\Codex\\2026-11-22\\model-release-check-ai-ai-1\\outputs\\model-release-check\\reports\\shadow\\demo-3a864e64",
+  "result": {
+    "watermark": "합성 데이터 · 모의 평가",
+    "method": "real local ASGI + isolated subprocess / mock adapter",
+    "human_review_status": "리뷰 미실시",
+    "external_model_calls": 0,
+    "review_id": "e9b22f2b-e6d3-46cf-be1c-9f2da1d62b6a",
+    "baseline_id": "fefea04e-3a61-4806-995a-6e52f533c260",
+    "candidate_a_id": "14a8de7c-c020-4c55-9d7f-27d9bfda97dd",
+    "candidate_b_id": "e9ffc0e5-4d3c-4ef5-8f5a-c4db35c29ff4",
+    "regression_baseline_pass": 1,
+    "regression_candidate_a_pass": 2,
+    "mandatory_case_id": "b9c70f8a-015f-4582-b993-2c2fde4a629d",
+    "request_ids": [
+      "f83f19dc-950f-4b15-beb1-61373aede720",
+      "9be3f37c-c952-40ee-93c3-d7e4784e5cbf"
+    ],
+    "first_comparison": {
+      "baseline": {
+        "missing_impact_ids": [],
+        "extra_impact_ids": [],
+        "invalid_evidence_count": 0,
+        "mandatory_missing_ids": [],
+        "processing_ms": 80.67140000639483,
+        "wall_ms": null
+      },
+      "candidate": {
+        "missing_impact_ids": [
+          "04dae368-5d78-4204-a259-942fab461eba"
+        ],
+        "extra_impact_ids": [],
+        "invalid_evidence_count": 0,
+        "mandatory_missing_ids": [
+          "04dae368-5d78-4204-a259-942fab461eba"
+        ],
+        "processing_ms": 5.851800029631704,
+        "wall_ms": 2992.579100013245
+      },
+      "difference": {
+        "missing": [
+          "04dae368-5d78-4204-a259-942fab461eba"
+        ],
+        "extra": []
+      },
+      "basis": "고정 서버 후보 대비 구조화된 포함 ID 비교; 설명 의미의 자동 판정 아님",
+      "input_digest": "f666d59ff3e9cfba249c6ec68f062a70c532877fcdf7ae9abf7dcb9cca30f7c3"
+    },
+    "minimum_sample_status": "판정 보류",
+    "normal_summary": {
+      "policy_id": "f8a2ee1e-2142-4b44-83eb-c78f7983322a",
+      "policy_version": 1,
+      "product_id": "IVD-HIV-DEMO",
+      "market": "EU",
+      "candidate_version_id": "14a8de7c-c020-4c55-9d7f-27d9bfda97dd",
+      "period": {
+        "start": null,
+        "end": null,
+        "timezone": "UTC"
+      },
+      "groups": [
+        {
+          "baseline_version_id": "fefea04e-3a61-4806-995a-6e52f533c260",
+          "candidate_version_id": "14a8de7c-c020-4c55-9d7f-27d9bfda97dd",
+          "market": "EU",
+          "registered_requests": 2,
+          "target_count": 2,
+          "comparison_completed_count": 2,
+          "comparison_metric_denominator": 2,
+          "candidate_failed_count": 0,
+          "candidate_executed_denominator": 2,
+          "candidate_failure_rate": 0.0,
+          "qa_completed_count": 1,
+          "not_executed_count": 0,
+          "cancelled_count": 0,
+          "candidate_pending_count": 0,
+          "candidate_missing_item_count": 2,
+          "candidate_extra_item_count": 0,
+          "candidate_invalid_evidence_count": 0,
+          "candidate_mandatory_missing_count": 2,
+          "candidate_average_processing_ms": 5.897349998122081,
+          "quality_status": "내부 검토 필요",
+          "quality_reason": "고정 후보·근거 ID 기준의 내부 검토 지표",
+          "failure_rate_status": "기준 충족"
+        }
+      ],
+      "evidence_cases": [
+        {
+          "request_id": "f83f19dc-950f-4b15-beb1-61373aede720",
+          "pair_id": "df490d40-e058-4a69-bec3-199dace56289",
+          "state": "succeeded",
+          "reason": null,
+          "baseline_version_id": "fefea04e-3a61-4806-995a-6e52f533c260",
+          "comparison": {
+            "baseline": {
+              "missing_impact_ids": [],
+              "extra_impact_ids": [],
+              "invalid_evidence_count": 0,
+              "mandatory_missing_ids": [],
+              "processing_ms": 80.67140000639483,
+              "wall_ms": null
+            },
+            "candidate": {
+              "missing_impact_ids": [
+                "04dae368-5d78-4204-a259-942fab461eba"
+              ],
+              "extra_impact_ids": [],
+              "invalid_evidence_count": 0,
+              "mandatory_missing_ids": [
+                "04dae368-5d78-4204-a259-942fab461eba"
+              ],
+              "processing_ms": 5.851800029631704,
+              "wall_ms": 2992.579100013245
+            },
+            "difference": {
+              "missing": [
+                "04dae368-5d78-4204-a259-942fab461eba"
+              ],
+              "extra": []
+            },
+            "basis": "고정 서버 후보 대비 구조화된 포함 ID 비교; 설명 의미의 자동 판정 아님",
+            "input_digest": "f666d59ff3e9cfba249c6ec68f062a70c532877fcdf7ae9abf7dcb9cca30f7c3"
+          }
+        },
+        {
+          "request_id": "9be3f37c-c952-40ee-93c3-d7e4784e5cbf",
+          "pair_id": "42d1d9d7-0fef-47e5-84eb-ee06d10fd331",
+          "state": "succeeded",
+          "reason": null,
+          "baseline_version_id": "fefea04e-3a61-4806-995a-6e52f533c260",
+          "comparison": {
+            "baseline": {
+              "missing_impact_ids": [],
+              "extra_impact_ids": [],
+              "invalid_evidence_count": 0,
+              "mandatory_missing_ids": [],
+              "processing_ms": 80.50109999021515,
+              "wall_ms": null
+            },
+            "candidate": {
+              "missing_impact_ids": [
+                "04dae368-5d78-4204-a259-942fab461eba"
+              ],
+              "extra_impact_ids": [],
+              "invalid_evidence_count": 0,
+              "mandatory_missing_ids": [
+                "04dae368-5d78-4204-a259-942fab461eba"
+              ],
+              "processing_ms": 5.942899966612458,
+              "wall_ms": 2864.177400013432
+            },
+            "difference": {
+              "missing": [
+                "04dae368-5d78-4204-a259-942fab461eba"
+              ],
+              "extra": []
+            },
+            "basis": "고정 서버 후보 대비 구조화된 포함 ID 비교; 설명 의미의 자동 판정 아님",
+            "input_digest": "217ac67ff20881f36f706f4b931637097d510e90d0c4226e370a79d02c391649"
+          }
+        }
+      ],
+      "not_executed_reasons": {},
+      "historical_failed_attempts": 0,
+      "empty_status": null,
+      "watermark": "합성 데이터 · 모의 평가"
+    },
+    "timeout_summary": {
+      "policy_id": "056db514-1a3e-4353-b164-9f7557cf990d",
+      "policy_version": 2,
+      "product_id": "IVD-HIV-DEMO",
+      "market": "EU",
+      "candidate_version_id": "14a8de7c-c020-4c55-9d7f-27d9bfda97dd",
+      "period": {
+        "start": null,
+        "end": null,
+        "timezone": "UTC"
+      },
+      "groups": [
+        {
+          "baseline_version_id": "e9ffc0e5-4d3c-4ef5-8f5a-c4db35c29ff4",
+          "candidate_version_id": "14a8de7c-c020-4c55-9d7f-27d9bfda97dd",
+          "market": "EU",
+          "registered_requests": 1,
+          "target_count": 1,
+          "comparison_completed_count": 0,
+          "comparison_metric_denominator": 0,
+          "candidate_failed_count": 1,
+          "candidate_executed_denominator": 1,
+          "candidate_failure_rate": 1.0,
+          "qa_completed_count": 0,
+          "not_executed_count": 0,
+          "cancelled_count": 0,
+          "candidate_pending_count": 0,
+          "candidate_missing_item_count": 0,
+          "candidate_extra_item_count": 0,
+          "candidate_invalid_evidence_count": 0,
+          "candidate_mandatory_missing_count": 0,
+          "candidate_average_processing_ms": null,
+          "quality_status": "판정 보류",
+          "quality_reason": "최소 비교 표본 1건 미달",
+          "failure_rate_status": "내부 검토 필요"
+        },
+        {
+          "baseline_version_id": "fefea04e-3a61-4806-995a-6e52f533c260",
+          "candidate_version_id": "14a8de7c-c020-4c55-9d7f-27d9bfda97dd",
+          "market": "EU",
+          "registered_requests": 2,
+          "target_count": 2,
+          "comparison_completed_count": 0,
+          "comparison_metric_denominator": 0,
+          "candidate_failed_count": 2,
+          "candidate_executed_denominator": 2,
+          "candidate_failure_rate": 1.0,
+          "qa_completed_count": 0,
+          "not_executed_count": 0,
+          "cancelled_count": 0,
+          "candidate_pending_count": 0,
+          "candidate_missing_item_count": 0,
+          "candidate_extra_item_count": 0,
+          "candidate_invalid_evidence_count": 0,
+          "candidate_mandatory_missing_count": 0,
+          "candidate_average_processing_ms": null,
+          "quality_status": "판정 보류",
+          "quality_reason": "최소 비교 표본 1건 미달",
+          "failure_rate_status": "내부 검토 필요"
+        }
+      ],
+      "evidence_cases": [
+        {
+          "request_id": "97333cf3-5d35-4c85-ad9f-1e0692dc8cb9",
+          "pair_id": "0532b5c3-d1ea-4bdc-9244-cd15e8a2311e",
+          "state": "failed",
+          "reason": "timeout",
+          "baseline_version_id": "fefea04e-3a61-4806-995a-6e52f533c260",
+          "comparison": null
+        },
+        {
+          "request_id": "596626f8-c3df-4dba-a60c-65fa7f140562",
+          "pair_id": "9af5e57c-ad4e-455a-a1e8-6abbffd9c833",
+          "state": "failed",
+          "reason": "timeout",
+          "baseline_version_id": "e9ffc0e5-4d3c-4ef5-8f5a-c4db35c29ff4",
+          "comparison": null
+        },
+        {
+          "request_id": "d703f8d1-7d63-4f35-9271-5ad7f3f89ceb",
+          "pair_id": "a69450b7-db1a-44b9-9a70-2804e33872e1",
+          "state": "failed",
+          "reason": "timeout",
+          "baseline_version_id": "fefea04e-3a61-4806-995a-6e52f533c260",
+          "comparison": null
+        }
+      ],
+      "not_executed_reasons": {},
+      "historical_failed_attempts": 3,
+      "empty_status": null,
+      "watermark": "합성 데이터 · 모의 평가"
+    },
+    "timeout_business_preserved": true,
+    "hold_decision_id": "2ee5b185-1bed-4ba0-9215-662b9514b8d9",
+    "signal_id": "8f7575d3-af32-45b2-9a49-3a294b8cd35d",
+    "report_id": "36606d92-a168-43dc-af06-4057998b55f2",
+    "frozen_report_preserved_after_activation_and_rollback": true,
+    "work_version_ids": [
+      "fefea04e-3a61-4806-995a-6e52f533c260",
+      "e9ffc0e5-4d3c-4ef5-8f5a-c4db35c29ff4",
+      "fefea04e-3a61-4806-995a-6e52f533c260"
+    ],
+    "transitions": [
+      {
+        "id": "7ddef4f1-1832-48ed-8eb6-c419965823c5",
+        "scope_id": "4963ed32-bf2e-4583-aa67-e7e28b3c8810",
+        "from_version_id": null,
+        "to_version_id": "fefea04e-3a61-4806-995a-6e52f533c260",
+        "decision_id": "bc6c65a3-8629-4ff6-8ac7-7a53f600fdd7",
+        "kind": "activate",
+        "epoch": 1,
+        "snapshot": {
+          "from_version_id": null,
+          "to_version_id": "fefea04e-3a61-4806-995a-6e52f533c260",
+          "to_config": {
+            "model_id": "mock-impact-G",
+            "prompt_revision": "prompt-G",
+            "prompt_text": "가상 검토용 근거 기반 설명",
+            "response_schema_version": "impact-draft-v1",
+            "inference": {
+              "provider": "mock",
+              "variant": "only_lot",
+              "mock_delay_ms": 80,
+              "temperature": 0.0,
+              "max_tokens": 1000
+            }
+          },
+          "config_hash": "e9ed8c7fbeef09094582c81fdda1eaacecbe9748f2fafa0075b82905438c1822",
+          "reviewer": "synthetic-qa",
+          "reason": "승인 근거 재확인 후 활성화",
+          "decided_at": "2026-11-29T00:14:34.932215+00:00",
+          "product_id": "IVD-HIV-DEMO",
+          "market": "EU",
+          "approval_id": "bc6c65a3-8629-4ff6-8ac7-7a53f600fdd7",
+          "evaluation_id": "768fd88f-0687-4b32-8b1b-6d73decf5592",
+          "review_token": "5021c3294698b8aeb4234cd3d12e60c822b26bbcd3cbd37c42e2933c484523c5"
+        },
+        "request_key": "fefea04e-3a61-4806-995a-6e52f533c260-activate",
+        "request_hash": "0993a2e13295f8a32db99346402007ed01cba648e1d7706220c857626d9c0055",
+        "created_at": "2026-11-29T00:14:34.932215+00:00"
+      },
+      {
+        "id": "88e28bda-ac90-4849-973f-5a852abf4cf4",
+        "scope_id": "4963ed32-bf2e-4583-aa67-e7e28b3c8810",
+        "from_version_id": "fefea04e-3a61-4806-995a-6e52f533c260",
+        "to_version_id": "e9ffc0e5-4d3c-4ef5-8f5a-c4db35c29ff4",
+        "decision_id": "6d7e63ce-07da-41f0-80cc-85279fbbfa25",
+        "kind": "activate",
+        "epoch": 2,
+        "snapshot": {
+          "from_version_id": "fefea04e-3a61-4806-995a-6e52f533c260",
+          "to_version_id": "e9ffc0e5-4d3c-4ef5-8f5a-c4db35c29ff4",
+          "to_config": {
+            "model_id": "mock-impact-B",
+            "prompt_revision": "prompt-B",
+            "prompt_text": "가상 검토용 근거 기반 설명",
+            "response_schema_version": "impact-draft-v1",
+            "inference": {
+              "provider": "mock",
+              "variant": "complete",
+              "mock_delay_ms": 5,
+              "temperature": 0.0,
+              "max_tokens": 1000
+            }
+          },
+          "config_hash": "83fad9419211445a7a894dcfbc99d50ecaf439bf066f18182b48d653038bdbad",
+          "reviewer": "synthetic-qa",
+          "reason": "승인 근거 재확인 후 활성화",
+          "decided_at": "2026-11-29T00:14:54.137203+00:00",
+          "product_id": "IVD-HIV-DEMO",
+          "market": "EU",
+          "approval_id": "6d7e63ce-07da-41f0-80cc-85279fbbfa25",
+          "evaluation_id": "13c36f0b-7734-4de9-b2d4-32f082824d81",
+          "review_token": "ddfd65ee9c16556af01b4ecaca6303937928efb1c18a02f981e709bd1fc9b4f5"
+        },
+        "request_key": "e9ffc0e5-4d3c-4ef5-8f5a-c4db35c29ff4-activate",
+        "request_hash": "c8ab551d1003bff0510fa6eb7eea92a125103c1a290d81cb2c22281443235447",
+        "created_at": "2026-11-29T00:14:54.137203+00:00"
+      },
+      {
+        "id": "5e395d65-bda1-43de-9a6b-759649b7e93b",
+        "scope_id": "4963ed32-bf2e-4583-aa67-e7e28b3c8810",
+        "from_version_id": "e9ffc0e5-4d3c-4ef5-8f5a-c4db35c29ff4",
+        "to_version_id": "fefea04e-3a61-4806-995a-6e52f533c260",
+        "decision_id": "bc6c65a3-8629-4ff6-8ac7-7a53f600fdd7",
+        "kind": "rollback",
+        "epoch": 3,
+        "snapshot": {
+          "from_version_id": "e9ffc0e5-4d3c-4ef5-8f5a-c4db35c29ff4",
+          "to_version_id": "fefea04e-3a61-4806-995a-6e52f533c260",
+          "to_config": {
+            "model_id": "mock-impact-G",
+            "prompt_revision": "prompt-G",
+            "prompt_text": "가상 검토용 근거 기반 설명",
+            "response_schema_version": "impact-draft-v1",
+            "inference": {
+              "provider": "mock",
+              "variant": "only_lot",
+              "mock_delay_ms": 80,
+              "temperature": 0.0,
+              "max_tokens": 1000
+            }
+          },
+          "config_hash": "e9ed8c7fbeef09094582c81fdda1eaacecbe9748f2fafa0075b82905438c1822",
+          "reviewer": "synthetic-qa",
+          "reason": "이전 승인 버전으로 모의 복귀",
+          "decided_at": "2026-11-29T00:14:58.464600+00:00",
+          "product_id": "IVD-HIV-DEMO",
+          "market": "EU",
+          "issue_id": "c7ec88c6-dc34-48fb-8773-91b888ec6096",
+          "issue_case_ids": [
+            "b9c70f8a-015f-4582-b993-2c2fde4a629d"
+          ],
+          "original_approval_id": "bc6c65a3-8629-4ff6-8ac7-7a53f600fdd7",
+          "evaluation_id": "768fd88f-0687-4b32-8b1b-6d73decf5592"
+        },
+        "request_key": "shadow-rollback",
+        "request_hash": "91188f2b6406cd75d18a58c111d2ab14dfc7c7f3c38b7c6bcde75e5eafd88769",
+        "created_at": "2026-11-29T00:14:58.464600+00:00"
+      }
+    ],
+    "cross_market_export_denied": true,
+    "sampling_replay_reused": true
+  }
+}

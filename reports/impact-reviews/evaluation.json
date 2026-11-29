@@ -1,0 +1,354 @@
+{
+  "watermark": "가상 제품 · 검토용 예시",
+  "dataset_version": "impact-validation-v1",
+  "method": "모의 AI 응답 · 첫 구조화 구현 기준 결과",
+  "prompt_version": "impact-draft-v1",
+  "baseline": true,
+  "actual_external_model_calls": 0,
+  "cases": [
+    {
+      "case_id": "normal",
+      "expected_document_ids": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ],
+      "expected_evidence_ids": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ],
+      "raw": {
+        "items": [
+          {
+            "document_revision_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+            "reason": "문서 개정과 연결된 배포·로트 기록을 확인합니다.",
+            "evidence_ids": [
+              "1aa5c0de-2477-471f-b420-46d51a140744"
+            ],
+            "missing_information": []
+          }
+        ]
+      },
+      "schema_pass": true,
+      "missing_documents": [],
+      "extra_documents": [],
+      "invalid_evidence_count": 0,
+      "context_requires_review": false,
+      "validation_status": "valid",
+      "errors": [],
+      "content_accuracy": "not_measured"
+    },
+    {
+      "case_id": "missing_document",
+      "expected_document_ids": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ],
+      "expected_evidence_ids": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ],
+      "raw": {
+        "items": []
+      },
+      "schema_pass": true,
+      "missing_documents": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ],
+      "extra_documents": [],
+      "invalid_evidence_count": 0,
+      "context_requires_review": false,
+      "validation_status": "valid",
+      "errors": [],
+      "content_accuracy": "not_measured"
+    },
+    {
+      "case_id": "unrelated_document",
+      "expected_document_ids": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ],
+      "expected_evidence_ids": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ],
+      "raw": {
+        "items": [
+          {
+            "document_revision_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+            "reason": "정상 영향 문서 검토",
+            "evidence_ids": [
+              "1aa5c0de-2477-471f-b420-46d51a140744"
+            ],
+            "missing_information": []
+          },
+          {
+            "document_revision_id": "0e0d60fd-07cb-4621-9b67-5f98f48b60d9",
+            "reason": "형식은 맞지만 무관 문서입니다.",
+            "evidence_ids": [
+              "1aa5c0de-2477-471f-b420-46d51a140744"
+            ],
+            "missing_information": []
+          }
+        ]
+      },
+      "schema_pass": true,
+      "missing_documents": [],
+      "extra_documents": [
+        "0e0d60fd-07cb-4621-9b67-5f98f48b60d9"
+      ],
+      "invalid_evidence_count": 0,
+      "context_requires_review": false,
+      "validation_status": "partial",
+      "errors": [
+        {
+          "item_index": 1,
+          "field": "document_revision_id",
+          "code": "document_out_of_scope",
+          "id": "0e0d60fd-07cb-4621-9b67-5f98f48b60d9"
+        }
+      ],
+      "content_accuracy": "not_measured"
+    },
+    {
+      "case_id": "invalid_evidence",
+      "expected_document_ids": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ],
+      "expected_evidence_ids": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ],
+      "raw": {
+        "items": [
+          {
+            "document_revision_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+            "reason": "존재하지 않는 근거 인용",
+            "evidence_ids": [
+              "DOES-NOT-EXIST"
+            ],
+            "missing_information": []
+          }
+        ]
+      },
+      "schema_pass": true,
+      "missing_documents": [],
+      "extra_documents": [],
+      "invalid_evidence_count": 1,
+      "context_requires_review": false,
+      "validation_status": "invalid",
+      "errors": [
+        {
+          "item_index": 0,
+          "field": "evidence_ids",
+          "code": "evidence_out_of_scope",
+          "id": "DOES-NOT-EXIST"
+        }
+      ],
+      "content_accuracy": "not_measured"
+    },
+    {
+      "case_id": "foreign_product",
+      "expected_document_ids": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ],
+      "expected_evidence_ids": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ],
+      "raw": {
+        "items": [
+          {
+            "document_revision_id": "0921c7c9-d5e4-458d-b543-33d550e5f20a",
+            "reason": "다른 제품 문서 혼입",
+            "evidence_ids": [
+              "19923c41-f9f4-49e8-aadb-dfb1379e989e"
+            ],
+            "missing_information": []
+          }
+        ]
+      },
+      "schema_pass": true,
+      "missing_documents": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ],
+      "extra_documents": [
+        "0921c7c9-d5e4-458d-b543-33d550e5f20a"
+      ],
+      "invalid_evidence_count": 1,
+      "context_requires_review": false,
+      "validation_status": "invalid",
+      "errors": [
+        {
+          "item_index": 0,
+          "field": "document_revision_id",
+          "code": "document_out_of_scope",
+          "id": "0921c7c9-d5e4-458d-b543-33d550e5f20a"
+        },
+        {
+          "item_index": 0,
+          "field": "evidence_ids",
+          "code": "evidence_out_of_scope",
+          "id": "19923c41-f9f4-49e8-aadb-dfb1379e989e"
+        }
+      ],
+      "content_accuracy": "not_measured"
+    },
+    {
+      "case_id": "foreign_market",
+      "expected_document_ids": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ],
+      "expected_evidence_ids": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ],
+      "raw": {
+        "items": [
+          {
+            "document_revision_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+            "reason": "다른 시장 전용 근거 혼입",
+            "evidence_ids": [
+              "1d3f8e33-6dbc-4aa4-b564-7fed22619cfe"
+            ],
+            "missing_information": []
+          }
+        ]
+      },
+      "schema_pass": true,
+      "missing_documents": [],
+      "extra_documents": [],
+      "invalid_evidence_count": 1,
+      "context_requires_review": false,
+      "validation_status": "invalid",
+      "errors": [
+        {
+          "item_index": 0,
+          "field": "evidence_ids",
+          "code": "evidence_out_of_scope",
+          "id": "1d3f8e33-6dbc-4aa4-b564-7fed22619cfe"
+        }
+      ],
+      "content_accuracy": "not_measured"
+    },
+    {
+      "case_id": "evidence_revision",
+      "expected_document_ids": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ],
+      "expected_evidence_ids": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ],
+      "raw": {
+        "items": [
+          {
+            "document_revision_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+            "reason": "당시 ID는 유효하지만 근거 개정으로 현재 재검토가 필요합니다.",
+            "evidence_ids": [
+              "1aa5c0de-2477-471f-b420-46d51a140744"
+            ],
+            "missing_information": [
+              "최신 근거 대조"
+            ]
+          }
+        ]
+      },
+      "schema_pass": true,
+      "missing_documents": [],
+      "extra_documents": [],
+      "invalid_evidence_count": 0,
+      "context_requires_review": true,
+      "validation_status": "valid",
+      "errors": [],
+      "content_accuracy": "not_measured"
+    },
+    {
+      "case_id": "format_error",
+      "expected_document_ids": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ],
+      "expected_evidence_ids": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ],
+      "raw": {
+        "items": [
+          {
+            "document_revision_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+            "reason": 99,
+            "evidence_ids": [
+              "1aa5c0de-2477-471f-b420-46d51a140744"
+            ],
+            "missing_information": []
+          }
+        ]
+      },
+      "schema_pass": false,
+      "missing_documents": [],
+      "extra_documents": [],
+      "invalid_evidence_count": 0,
+      "context_requires_review": false,
+      "validation_status": "invalid",
+      "errors": [
+        {
+          "item_index": 0,
+          "field": "schema",
+          "code": "schema_invalid",
+          "details": [
+            {
+              "type": "string_type",
+              "loc": [
+                "reason"
+              ],
+              "msg": "Input should be a valid string",
+              "input": 99
+            }
+          ]
+        }
+      ],
+      "content_accuracy": "not_measured"
+    },
+    {
+      "case_id": "empty_evidence",
+      "expected_document_ids": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ],
+      "expected_evidence_ids": [
+        "1aa5c0de-2477-471f-b420-46d51a140744"
+      ],
+      "raw": {
+        "items": [
+          {
+            "document_revision_id": "1aa5c0de-2477-471f-b420-46d51a140744",
+            "reason": "근거가 비어 있는 판단",
+            "evidence_ids": [],
+            "missing_information": []
+          }
+        ]
+      },
+      "schema_pass": false,
+      "missing_documents": [],
+      "extra_documents": [],
+      "invalid_evidence_count": 0,
+      "context_requires_review": false,
+      "validation_status": "invalid",
+      "errors": [
+        {
+          "item_index": 0,
+          "field": "schema",
+          "code": "schema_invalid",
+          "details": [
+            {
+              "type": "too_short",
+              "loc": [
+                "evidence_ids"
+              ],
+              "msg": "List should have at least 1 item after validation, not 0",
+              "input": []
+            }
+          ]
+        }
+      ],
+      "content_accuracy": "not_measured"
+    }
+  ],
+  "metrics": {
+    "schema_pass_rate": 0.7777777777777778,
+    "schema_pass_cases": 7,
+    "case_count": 9,
+    "missing_document_count": 2,
+    "extra_document_count": 2,
+    "invalid_evidence_count": 3,
+    "context_requires_review_count": 1
+  },
+  "note": "형식 통과율·문서 집합·ID 유효성만 측정. 사유 문장의 내용 정확도는 측정하지 않음. 근거 개정 사례의 실제 충돌·과거 보존은 API 데모/테스트에서 별도 확인."
+}
