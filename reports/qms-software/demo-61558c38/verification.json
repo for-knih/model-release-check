@@ -1,0 +1,22 @@
+{
+  "checks": {
+    "head_0025": true,
+    "actual_boundary_failure": true,
+    "six_pass_after_new_revision": true,
+    "three_requirements_traced": true,
+    "weekend_holiday_due": true,
+    "missing_values_unconfirmed": true,
+    "decision_export_exact_snapshot": true,
+    "run_ids_match": true,
+    "approved_candidate_matches": true,
+    "separate_author_qa": true,
+    "approval_once": true,
+    "application_once": true,
+    "old_deadline_preserved": true,
+    "new_case_uses_candidate": true,
+    "actual_executed_source_hash": true
+  },
+  "passed": 15,
+  "total": 15,
+  "watermark": "가상 제품 · 내부 검증 예시"
+}

@@ -1,0 +1,13 @@
+{
+  "checks": {
+    "detail_authorized": true,
+    "actual_clock_live_pass": true,
+    "foreign_market_denied": true,
+    "anonymous_denied": true,
+    "markdown_export": true,
+    "json_export_closed": true
+  },
+  "passed": 6,
+  "total": 6,
+  "browser_clicks_tested": false
+}

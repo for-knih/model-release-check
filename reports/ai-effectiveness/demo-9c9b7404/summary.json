@@ -1,0 +1,56 @@
+{
+  "watermark": "합성 데이터 · 내부 검토 기준 예시",
+  "incident_id": "11a37e52-cf4d-4d1e-9228-7713db7d3156",
+  "capa_id": "de4ff475-ae62-4647-8a15-062b5713dba2",
+  "fixed_version_id": "3ee99281-d418-437f-8ecd-b50081770b3c",
+  "regression_evaluation_id": "68d82ea7-0e71-4555-91de-2acbce0d8946",
+  "plans": [
+    {
+      "id": "6ca5c108-2918-45e8-a9b6-eb8a81d3c8c7",
+      "revision": 1
+    },
+    {
+      "id": "4ac6ced2-a0d5-4299-b1d7-b20b279dc148",
+      "revision": 2
+    }
+  ],
+  "stages": [
+    {
+      "status": "pending",
+      "target_request_count": 3,
+      "qa_completed_count": 3,
+      "unreviewed_count": 0,
+      "recurrence_count": 0,
+      "recurrence_denominator": 3,
+      "recurrence_rate": 0.0,
+      "result_id": "f655257f-8dee-4a65-b8a3-cd8eb0004eba"
+    },
+    {
+      "status": "failed",
+      "target_request_count": 5,
+      "qa_completed_count": 5,
+      "unreviewed_count": 0,
+      "recurrence_count": 1,
+      "recurrence_denominator": 5,
+      "recurrence_rate": 0.2,
+      "result_id": "bbeed906-0c39-4ce7-83b0-aea610cfb5e3"
+    },
+    {
+      "status": "passed",
+      "target_request_count": 5,
+      "qa_completed_count": 5,
+      "unreviewed_count": 0,
+      "recurrence_count": 0,
+      "recurrence_denominator": 5,
+      "recurrence_rate": 0.0,
+      "result_id": "81fc198d-e463-4e8f-a709-ab973db07fa9"
+    }
+  ],
+  "closure_id": "a01f4552-321a-4881-b080-973a34fb4252",
+  "closure_result_id": "81fc198d-e463-4e8f-a709-ab973db07fa9",
+  "capa_status": "closed",
+  "recurrence_review_count": 1,
+  "actual_external_ai_calls": 0,
+  "clock": "server-side synthetic clock; no client as_of parameter",
+  "human_review": "리뷰 미실시 · 합성 QA 계정"
+}

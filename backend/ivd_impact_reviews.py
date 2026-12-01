@@ -133,6 +133,10 @@ class DraftInput(ivd.Actor):
     mock_omit_lot_reason:bool=False
 @router.post('/impact-reviews/{id}/drafts',status_code=201)
 def draft(id:str,body:DraftInput):
+    from . import rollout,security
+    with Session() as s:
+        r=ivd.get(s,ImpactReview,id);slot=rollout.slot_for(s,r.snapshot['product_id'],r.market)
+        if slot and slot.plan_id:raise HTTPException(409,'제한 적용 범위는 rollout-jobs로 작업을 등록하세요')
     return generate_draft(id,body)
 
 def generate_draft(id:str,body:DraftInput,pinned_settings=None,frozen_input=None,office_job_id=None):
@@ -156,7 +160,10 @@ def generate_draft(id:str,body:DraftInput,pinned_settings=None,frozen_input=None
         user=security.principal.get()
         if user:
             with Session() as s:
-                guard(s);review=ivd.get(s,ImpactReview,id);registered=shadow.register_direct(s,user,review,pinned_settings,snap)
+                guard(s);review=ivd.get(s,ImpactReview,id)
+                job=security.AIJob(id=ivd.uid(),account_id=user.id,review_id=id,version_id=pinned_settings['version_id'],settings_snapshot=copy.deepcopy(pinned_settings),status='running',result=None);s.add(job);s.flush()
+                office_job_id=job.id
+                registered=shadow.attach(s,user,job,review,input_snapshot=snap)
                 if registered:shadow_id=registered.id
                 s.commit()
     payload={'change':{'id':snap['change_id'],'product_id':snap['product_id'],'market':snap['market'],'changes':snap['changes'],'document_changes':snap['document_changes'],'reason':snap['reason']},'candidates':[{k:d[k] for k in ['document_revision_id','revision','market','reasons','rule_ids']} for d in snap['candidates']],'selected_documents':snap['selected_documents'],'references':snap['allowed_evidence']}
@@ -182,11 +189,16 @@ def generate_draft(id:str,body:DraftInput,pinned_settings=None,frozen_input=None
     if managed:result.update(model_id=pinned_settings['config']['model_id'],prompt_version=pinned_settings['config']['prompt_revision'],response_schema_version=pinned_settings['config']['response_schema_version'])
     recheck(id)
     with Session() as s:
+        guard(s)
         ai_versions.validate_pin(s,pinned_settings,snap)
         if frozen_input is not None:
             from .shadow import check_snapshot
             check_snapshot(s,snap,snap['product_id'],snap['market'])
+        from . import rollout
+        quarantined=rollout.store_result(s,office_job_id,result)
+        if quarantined:s.commit();return quarantined
         r=ivd.get(s,ImpactReview,id);d=ImpactDraft(id=ivd.uid(),review_id=id,provider=body.provider,snapshot=result,created_at=ivd.now());s.add(d)
+        s.flush();rollout.completed(s,office_job_id,d)
         if shadow_id:
             registered=ivd.get(s,shadow.ShadowRequest,shadow_id);job=ivd.get(s,security.AIJob,registered.job_id);job.result=copy.deepcopy(result);job.status='failed' if result['status']=='failed' else 'succeeded'
         changes.audit(s,ivd.get(s,ChangeRequest,r.change_id),body.reviewer,'structured_draft_validated',{'review_id':id,'provider':body.provider,'status':result['status']});s.commit();return {'id':d.id,**result,'needs_review':current(s,r)!=r.token}
@@ -206,7 +218,8 @@ def decide(id:str,body:Decision):
         candidates={d['candidate_id'] for d in r.snapshot['candidates']+r.snapshot['manual_candidates']}
         if body.candidate_id not in candidates:raise HTTPException(422,'서버 영향 후보에 없는 항목')
         if (not body.evidence_ids and body.choice!='additional_check') or not set(body.evidence_ids)<=set(r.snapshot['allowed_evidence']):raise HTTPException(422,'선택된 검토 범위의 유효한 근거가 필요합니다')
-        d={**body.model_dump(exclude={'expected_token'}),'decided_at':ivd.now(),'citations':[r.snapshot['allowed_evidence'][id] for id in body.evidence_ids]};r.decisions={**r.decisions,body.candidate_id:d};changes.audit(s,ivd.get(s,ChangeRequest,r.change_id),body.reviewer,'structured_item_decided',{'review_id':id,'decision':d});s.commit();return detail(s,r)
+        latest=s.scalar(select(ImpactDraft).where(ImpactDraft.review_id==id).order_by(ImpactDraft.created_at.desc()))
+        d={'draft_id':latest.id if latest else None,**body.model_dump(exclude={'expected_token'}),'decided_at':ivd.now(),'citations':[r.snapshot['allowed_evidence'][id] for id in body.evidence_ids]};r.decisions={**r.decisions,body.candidate_id:d};changes.audit(s,ivd.get(s,ChangeRequest,r.change_id),body.reviewer,'structured_item_decided',{'review_id':id,'decision':d});s.commit();return detail(s,r)
 class Confirm(ivd.Actor):
     expected_token:str
     reason:str=Field(min_length=1,max_length=3000)

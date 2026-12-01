@@ -1,0 +1,54 @@
+{
+  "watermark": "합성 데이터 · 모의 평가",
+  "incident_id": "58b928cc-7472-48f2-bc7a-c496b5c9f142",
+  "impact_count": 2,
+  "original_final_id": "496a3109-f0c2-4639-9ab5-b916ae026863",
+  "original_export_sha256": "e72cc42cadd0530b75757c3e36499f4672ebff3e8afabacb7de7c65023304afe",
+  "original_preserved": true,
+  "corrected_final_ids": [
+    "8e60d291-5e3b-4a30-9545-072384d150be"
+  ],
+  "regression_case_id": "3687aabf-c383-4176-aae1-7a95278f4764",
+  "dataset_id": "341a601f-4dba-4a57-9af2-cd9071d9492e",
+  "bad_evaluation_id": "bd0cf1f0-62e4-4e61-911a-809a966e45c3",
+  "bad_blockers": [
+    {
+      "code": "mandatory_case_failed",
+      "reason": "QA 필수 사례 실패",
+      "case_id": "3687aabf-c383-4176-aae1-7a95278f4764"
+    },
+    {
+      "code": "mandatory_regression",
+      "reason": "기준 통과 후 후보에서 필수 사례가 실패함",
+      "case_id": "3687aabf-c383-4176-aae1-7a95278f4764"
+    },
+    {
+      "code": "basis_review_pending",
+      "reason": "새 응답의 근거 부합 판단 대기",
+      "case_id": "3687aabf-c383-4176-aae1-7a95278f4764"
+    },
+    {
+      "code": "incident_mandatory_failed",
+      "case_id": "3687aabf-c383-4176-aae1-7a95278f4764",
+      "reason": "사고 필수 사례 미포함·실패·신규 회귀"
+    }
+  ],
+  "fixed_evaluation_id": "61d87ddb-18fc-4410-b0ae-1b8a8badcfe6",
+  "fixed_metrics": {
+    "case_count": 4,
+    "schema_pass_cases": 4,
+    "missing_impact_item_count": 0,
+    "extra_impact_item_count": 0,
+    "outside_evidence_count": 0,
+    "structural_pass_cases": 4
+  },
+  "approval_id": "1adc81a5-7b43-41df-b482-6431fdc82bf8",
+  "after_stop_version_id": "653329e6-d737-49e6-85d6-0bf0cd38303d",
+  "baseline_version_id": "653329e6-d737-49e6-85d6-0bf0cd38303d",
+  "plan_id": "140932bc-0982-4585-884d-fa2f23534c61",
+  "candidate_version_id": "70f0b7da-e64d-4ab6-8155-9b4ee8c6345d",
+  "scope_revision_count": 1,
+  "status": "closed",
+  "live_external_calls": 0,
+  "human_review": "리뷰 미실시 · 합성 QA 계정 시연"
+}

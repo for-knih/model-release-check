@@ -1,0 +1,47 @@
+{
+  "watermark": "합성 데이터 · 로컬 전환 리허설 측정값",
+  "checks": {
+    "replay_same_attempt": true,
+    "retry_preserves_parent": true,
+    "new_candidate_links_failed_run": true,
+    "failed_transition_not_approved": true,
+    "normal_candidate_approved": true,
+    "failed_successors_blocked": true,
+    "all_started_steps_have_end": true,
+    "three_separate_db_files": true,
+    "schema_compatible_restore": true,
+    "restored_original_records_preserved": true,
+    "failed_candidate_retained": true,
+    "sql_detected_evidence_loss": true,
+    "recovery_actual_api_all_pass": true,
+    "recovery_local_elapsed_recorded": true,
+    "recovered_new_case_registered": true,
+    "restoration_alone_not_business_recovery": true,
+    "normal_four_rows_no_mismatches": true,
+    "normal_actual_candidate_api_pass": true,
+    "idempotent_row_counts": true,
+    "qa_snapshot_matches_export": true,
+    "actual_cli_http_transport": true
+  },
+  "passed": 21,
+  "total": 21,
+  "row_counts": {
+    "ivd_rehearsals": 3,
+    "ivd_rehearsal_attempts": 4,
+    "ivd_rehearsal_steps": 33,
+    "ivd_rehearsal_reviews": 4
+  },
+  "restored_original_sql": {
+    "ivd_reporting_cases": 0,
+    "ivd_reporting_deadlines": 0,
+    "ivd_reporting_decisions": 0,
+    "ivd_evidence": 0
+  },
+  "failed_candidate_sql": {
+    "ivd_reporting_cases": 1,
+    "ivd_reporting_deadlines": 0,
+    "ivd_reporting_decisions": 0,
+    "ivd_evidence": 0
+  },
+  "recovery_elapsed_seconds": 2.7222903999499977
+}

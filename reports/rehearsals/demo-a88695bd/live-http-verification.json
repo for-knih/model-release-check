@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "failed_detail": true,
+    "fixed_detail": true,
+    "outage_detail": true,
+    "anonymous_denied": true,
+    "other_market_hidden": true,
+    "markdown_export": true,
+    "frozen_qa_export": true,
+    "static_ui_http": true
+  },
+  "passed": 8,
+  "total": 8,
+  "ui_clicks_verified": false
+}

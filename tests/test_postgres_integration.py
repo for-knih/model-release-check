@@ -26,7 +26,7 @@ def test_postgres_actual_migrations_roundtrip_preserves_prior_data():
             cfg=Config('alembic.ini');cfg.attributes['connection']=c
             command.upgrade(cfg,'0006')
             c.execute(text("INSERT INTO datasets (id,name,version) VALUES ('pg-preserved','가상 이전 데이터','v1')"));c.commit()
-            command.upgrade(cfg,'head');assert c.execute(text('SELECT version_num FROM alembic_version')).scalar()=='0021'
+            command.upgrade(cfg,'head');assert c.execute(text('SELECT version_num FROM alembic_version')).scalar()=='0027'
             command.downgrade(cfg,'0006');assert c.execute(text("SELECT name FROM datasets WHERE id='pg-preserved'")).scalar()=='가상 이전 데이터'
             command.upgrade(cfg,'head');assert c.execute(text("SELECT name FROM datasets WHERE id='pg-preserved'")).scalar()=='가상 이전 데이터'
     finally:

@@ -137,6 +137,8 @@ def check_snapshot(s,snap,product_id,market):
     return snap
 
 def attach(s,p,job,r,policy=None,request_key=None,input_snapshot=None):
+    from . import rollout
+    rollout.track_existing(s,p,job,r,input_snapshot)
     policy=policy or s.scalar(select(ShadowPolicy).where(ShadowPolicy.product_id==r.snapshot['product_id'],ShadowPolicy.market==r.market).order_by(ShadowPolicy.version.desc()).limit(1))
     if not policy:return None
     pin=job.settings_snapshot

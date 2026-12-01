@@ -1,0 +1,39 @@
+{
+  "checks": {
+    "upgrade_0024_to_0025": true,
+    "old_counts_preserved": true,
+    "old_effectiveness_snapshots_preserved": true,
+    "populated_downgrade_rejected": true,
+    "head_unchanged_after_rejection": true
+  },
+  "passed": 5,
+  "total": 5,
+  "before": {
+    "head": "0024",
+    "counts": {
+      "ivd_products": 2,
+      "ivd_documents": 11,
+      "ivd_ai_incidents": 1,
+      "ivd_capas": 1,
+      "ivd_ai_effectiveness_plans": 2,
+      "ivd_ai_effectiveness_results": 7,
+      "ivd_ai_effectiveness_closures": 1,
+      "security_events": 541
+    },
+    "result_hash": "76fdedf17a57cc05a29790af65208da3a475218800a3f94d3019aa2b8b93e19c"
+  },
+  "after": {
+    "head": "0025",
+    "counts": {
+      "ivd_products": 2,
+      "ivd_documents": 11,
+      "ivd_ai_incidents": 1,
+      "ivd_capas": 1,
+      "ivd_ai_effectiveness_plans": 2,
+      "ivd_ai_effectiveness_results": 7,
+      "ivd_ai_effectiveness_closures": 1,
+      "security_events": 541
+    },
+    "result_hash": "76fdedf17a57cc05a29790af65208da3a475218800a3f94d3019aa2b8b93e19c"
+  }
+}

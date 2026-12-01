@@ -13,3 +13,4 @@ reports/security/private-*/
 *.tokens.json
 
 pytest-cache-files-*/
+reports/migration-sandboxes/

@@ -109,8 +109,11 @@ def resolve(s,p,value):
     # No record data or unscoped identifier is returned to the client.
     global _lookup_cache
     if not isinstance(value,str):return []
-    from sqlalchemy import literal,bindparam,union_all
-    models={m.local_table.name:m for m in Base.registry.mappers if m.local_table.name.startswith('ivd_') and len(m.primary_key)==1 and m.primary_key[0].type.python_type is str}
+    from sqlalchemy import literal,bindparam,union_all,inspect
+    # Business-only candidate schema can omit later control-plane tables.
+    if 'security_available_tables' not in s.info:s.info['security_available_tables']=set(inspect(s.get_bind()).get_table_names())
+    available=s.info['security_available_tables']
+    models={m.local_table.name:m for m in Base.registry.mappers if m.local_table.name in available and m.local_table.name.startswith('ivd_') and len(m.primary_key)==1 and m.primary_key[0].type.python_type is str}
     signature=tuple(sorted(models))
     if _lookup_cache is None or _lookup_cache[0]!=signature:
         statement=union_all(*[select(literal(name)).select_from(m.local_table).where(m.primary_key[0]==bindparam('resource_id')) for name,m in sorted(models.items())])
@@ -323,7 +326,12 @@ def enqueue_job(body:dict,request:Request):
         if not r:raise HTTPException(404,'Not found')
         object_scope(s,p,r)
         from . import ai_versions,ivd_impact_reviews
-        ivd_impact_reviews.guard(s);settings=ai_versions.pin_active(s,r.snapshot['product_id'],r.market)
+        ivd_impact_reviews.guard(s)
+        from . import rollout
+        slot=rollout.slot_for(s,r.snapshot['product_id'],r.market)
+        if slot and slot.plan_id:
+            a=rollout.assign(s,p,r,body.get('request_id') or str(uuid4()),body.get('group_id'),body.get('assigned_reviewer_id'));s.commit();return {'id':a.job_id,'status':s.get(AIJob,a.job_id).status,'assignment_id':a.id}
+        settings=ai_versions.pin_active(s,r.snapshot['product_id'],r.market)
         job=AIJob(id=str(uuid4()),account_id=p.id,review_id=r.id,version_id=settings.get('version_id'),settings_snapshot=settings,status='queued',result=None);s.add(job);s.flush()
         from . import shadow
         shadow.attach(s,p,job,r)
@@ -334,6 +342,8 @@ def run_job(id):
     from .ivd_impact_reviews import generate_draft,DraftInput
     from . import shadow
     with Session() as s:
+        from . import ivd_impact_reviews,rollout
+        ivd_impact_reviews.guard(s)
         job=s.scalar(select(AIJob).where(AIJob.id==id).with_for_update())
         if not job or job.status!='queued':return
         from sqlalchemy import update
@@ -344,7 +354,7 @@ def run_job(id):
             permission(p,'author');object_scope(s,p,r)
         except HTTPException:job.status='cancelled';job.result=None;audit_as(s,p,'ai_cancelled',id,'denied');s.commit();return
         pt=principal.set(p)
-        try:result=generate_draft(r.id,DraftInput(provider='mock',reviewer=p.id),pinned_settings=job.settings_snapshot or {'mode':'legacy-unversioned','version_id':None},frozen_input=shadow.frozen_for_job(s,job.id),office_job_id=job.id)
+        try:result=generate_draft(r.id,DraftInput(provider='mock',reviewer=p.id),pinned_settings=job.settings_snapshot or {'mode':'legacy-unversioned','version_id':None},frozen_input=rollout.frozen_for_job(s,job.id) or shadow.frozen_for_job(s,job.id),office_job_id=job.id)
         except HTTPException:
             job.status='cancelled';job.result=None;audit(s,'ai_cancelled',id,'denied');s.commit();return
         finally:principal.reset(pt)

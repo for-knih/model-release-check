@@ -154,10 +154,14 @@ class CaseInput(ivd.Actor):
 def create_case(body:CaseInput):
     if body.received_on>pms.today() or (body.awareness_at and body.awareness_at>clock()):raise HTTPException(422,'접수일·인지 일시는 실제 기록 가능한 현재까지입니다')
     with Session() as s:
+        from . import qms_software,ivd_impact_reviews
+        ivd_impact_reviews.guard(s)
         obj,snap=source(s,body.source_kind,body.source_id)
         old=s.scalar(select(ReportingCase).where(ReportingCase.source_kind==body.source_kind,ReportingCase.source_id==body.source_id,ReportingCase.market==body.market))
         if old:return case_detail(s,old)
-        c=ReportingCase(id=ivd.uid(),product_id=obj.product_id,source_kind=body.source_kind,source_id=body.source_id,source_snapshot=snap,market=body.market,owner=body.owner,received_on=body.received_on.isoformat(),awareness_at=iso(body.awareness_at),decision='needs_review',evidence_ids=[],created_at=ivd.now());s.add(c);s.flush();event(s,c,body.reviewer,'review_referred',body.model_dump(mode='json'));s.commit();return case_detail(s,c)
+        c=ReportingCase(id=ivd.uid(),product_id=obj.product_id,source_kind=body.source_kind,source_id=body.source_id,source_snapshot=snap,market=body.market,owner=body.owner,received_on=body.received_on.isoformat(),awareness_at=iso(body.awareness_at),decision='needs_review',evidence_ids=[],created_at=ivd.now());s.add(c);s.flush();event(s,c,body.reviewer,'review_referred',body.model_dump(mode='json'))
+        if qms_software.deployed(s,c):qms_software.apply_to_case(s,c,body.reviewer,'QA 승인된 소프트웨어 규칙의 신규 건 적용')
+        s.commit();return case_detail(s,c)
 class CaseFacts(ivd.Actor):
     reason:str=Field(min_length=1,max_length=3000)
     received_on:date|None=None
@@ -228,7 +232,15 @@ def calculate_deadline(c,rule,override):
 def apply_deadline(case_id:str,body:DeadlineInput):
     if body.basis_override and body.basis_override>clock():raise HTTPException(422,'확인한 기산 시각은 현재까지의 기록만 적용하세요')
     with Session() as s:
-        c=lock(s,case_id);rule=ivd.get(s,ReportingRule,body.rule_id) if body.rule_id else None
+        from . import qms_software,ivd_impact_reviews
+        ivd_impact_reviews.guard(s)
+        c=lock(s,case_id)
+        if body.phase=='initial' and qms_software.deployed(s,c):
+            app=qms_software.deployed(s,c);selected=qms_software.choose(c,app.snapshot['configuration'])
+            old=qms_software.latest_deadline(s,c)
+            if not (old and old.snapshot.get('status')=='confirmed') and body.rule_id and body.rule_id!=selected['id']:raise HTTPException(409,'QA 적용된 규칙과 다른 개정본: 변경 검증 및 새 승인 필요')
+            qms_software.apply_to_case(s,c,body.reviewer,body.reason,app);s.commit();return case_detail(s,c)
+        rule=ivd.get(s,ReportingRule,body.rule_id) if body.rule_id else None
         if rule:
             if rule.market!=c.market:raise HTTPException(422,'다른 시장의 기한 규칙 거부')
             check_fictional(s,c,rule.snapshot)

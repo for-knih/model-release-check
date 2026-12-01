@@ -1,0 +1,7 @@
+{
+  "frontend_http": true,
+  "asset": "/assets/index-Btv9VCpF.js",
+  "incident_screen_in_bundle": true,
+  "incident_endpoint_in_bundle": true,
+  "click_tested": false
+}

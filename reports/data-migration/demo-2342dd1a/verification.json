@@ -1,0 +1,175 @@
+{
+  "checks": {
+    "all_original_tables_preserved": true,
+    "negative_deadline_change_detected": true,
+    "negative_case_evidence_change_detected": true,
+    "schema_0026": true,
+    "four_deadlines_no_duplicates": true,
+    "four_unique_provenance_rows": true,
+    "three_linked": true,
+    "unknown_preserved_not_guessed": true,
+    "separate_restore_exists": true,
+    "backup_hash_matches": true,
+    "restored_hash_matches": true,
+    "restored_original_tables_match": true,
+    "restored_provenance_rows_match": true,
+    "new_case_actual_api_passed": true,
+    "preflight_source_unchanged": true,
+    "recorded_validation_code_matches": true,
+    "only_good_qa_approved": true,
+    "approved_snapshot_export_matches": true
+  },
+  "passed": 18,
+  "total": 18,
+  "normal_sql": {
+    "ivd_reporting_cases": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_reporting_deadlines": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_reporting_decisions": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_internal_reports": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_reporting_submissions": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_reporting_rules": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_reporting_bases": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_evidence": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_sw_changes": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_sw_validation_runs": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_sw_decisions": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_sw_applications": {
+      "changed_or_lost": 0,
+      "added": 0
+    }
+  },
+  "negative_sql": {
+    "ivd_reporting_cases": {
+      "changed_or_lost": 1,
+      "added": 0
+    },
+    "ivd_reporting_deadlines": {
+      "changed_or_lost": 1,
+      "added": 0
+    },
+    "ivd_reporting_decisions": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_internal_reports": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_reporting_submissions": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_reporting_rules": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_reporting_bases": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_evidence": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_sw_changes": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_sw_validation_runs": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_sw_decisions": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_sw_applications": {
+      "changed_or_lost": 0,
+      "added": 0
+    }
+  },
+  "restored_sql": {
+    "ivd_reporting_cases": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_reporting_deadlines": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_reporting_decisions": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_internal_reports": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_reporting_submissions": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_reporting_rules": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_reporting_bases": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_evidence": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_sw_changes": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_sw_validation_runs": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_sw_decisions": {
+      "changed_or_lost": 0,
+      "added": 0
+    },
+    "ivd_sw_applications": {
+      "changed_or_lost": 0,
+      "added": 0
+    }
+  },
+  "watermark": "가상 제품 · 데이터 전환 검증 예시"
+}

@@ -16,7 +16,7 @@ from backend import ivd_partial_release_models
 from backend import ivd_impact_review_models
 from backend import qa_feedback
 from backend import ai_versions
-from backend import shadow
+from backend import shadow,rollout,ai_incidents,ai_effectiveness,qms_software,migration_validation,rehearsals
 config = context.config
 url = os.getenv('DATABASE_URL', config.get_main_option('sqlalchemy.url'))
 def migrate(connection):

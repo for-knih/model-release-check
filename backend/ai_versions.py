@@ -102,7 +102,7 @@ router=APIRouter(prefix='/ivd',tags=['영향평가 AI 후보 승인·복귀'])
 
 class Inference(ivd.Strict):
     provider:Literal['mock']='mock'
-    variant:Literal['complete','only_lot','omit_lot','extra','invalid_evidence','malformed']='complete'
+    variant:Literal['complete','only_lot','omit_lot','extra','invalid_evidence','malformed','conditional_omit_lot']='complete'
     mock_delay_ms:int=Field(default=0,ge=0,le=5000)
     temperature:float=Field(default=0,ge=0,le=2)
     max_tokens:int=Field(default=1000,ge=1,le=4000)
@@ -221,6 +221,8 @@ def gate(s,v,ev,check_active=True):
             if id not in judgments:block('basis_review_pending','새 응답의 근거 부합 판단 대기',id)
         for id,j in judgments.items():
             if j['snapshot']['verdict']!='supports':block('basis_review_insufficient','근거 판단이 미충족으로 남아 있음',id)
+    from . import ai_incidents
+    blocks.extend(ai_incidents.gate_blocks(s,v,ev))
     token=fingerprint({'version_config':v.config,'evaluation':qa.serialized(ev) if ev else None,'judgements':judgments,'scope':qa.serialized(scope),'blocks':blocks})
     return {'can_apply':not blocks,'blockers':blocks,'review_token':token,'active_version_id':scope.active_version_id,'active_epoch':scope.epoch,'judgements':judgments}
 

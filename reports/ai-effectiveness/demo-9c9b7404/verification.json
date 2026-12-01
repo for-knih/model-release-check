@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "migration_head_0024": true,
+    "pending_persisted": true,
+    "pending_counts": true,
+    "pending_unique_units": true,
+    "failed_persisted": true,
+    "failed_counts": true,
+    "failed_unique_units": true,
+    "passed_persisted": true,
+    "passed_counts": true,
+    "passed_unique_units": true,
+    "zero_denominator_not_zero_percent": true,
+    "one_recurrence_review": true,
+    "one_closure_after_retry": true,
+    "closure_uses_current_pass": true,
+    "capa_closed": true,
+    "new_plan_links_previous": true,
+    "confirmed_before_start": true,
+    "execution_evidence_separate": true,
+    "retry_not_extra_request": true,
+    "qa_correction_new_result": true
+  },
+  "passed": 20,
+  "total": 20,
+  "watermark": "합성 데이터 · 내부 검토 기준 예시"
+}

@@ -1,0 +1,13 @@
+{
+  "checks": {
+    "live_detail": true,
+    "foreign_market_denied": true,
+    "anonymous_denied": true,
+    "markdown_export": true,
+    "fresh_migration_head": true
+  },
+  "passed": 5,
+  "total": 5,
+  "api": "127.0.0.1:8000",
+  "browser_clicks_tested": false
+}

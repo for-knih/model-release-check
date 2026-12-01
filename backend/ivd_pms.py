@@ -201,7 +201,7 @@ class ActionInput(ivd.Actor):
 @router.post('/capas/{capa_id}/actions',status_code=201)
 def create_action(capa_id:str,body:ActionInput):
     with Session() as s:
-        c=editable_capa(s,capa_id);a=CapaAction(id=ivd.uid(),capa_id=c.id,kind=body.kind,description=body.description,owner=body.owner,due_date=body.due_date.isoformat(),mandatory=body.mandatory);s.add(a);capa_event(s,c,body.reviewer,'action_created',body.model_dump(mode='json'));s.commit();return capa_detail(s,c)
+        c=editable_capa(s,capa_id);a=CapaAction(id=ivd.uid(),capa_id=c.id,kind=body.kind,description=body.description,owner=body.owner,due_date=body.due_date.isoformat(),mandatory=body.mandatory);s.add(a);capa_event(s,c,body.reviewer,'action_created',body.model_dump(mode='json'));s.commit();return {**capa_detail(s,c),'created_action_id':a.id}
 
 class PlanInput(ivd.Actor):
     metric:Literal['same_type_incidents_per_1000']='same_type_incidents_per_1000'
@@ -238,10 +238,15 @@ def complete_action(capa_id:str,action_id:str,body:ActionExecution):
         c=editable_capa(s,capa_id);a=ivd.get(s,CapaAction,action_id)
         if a.capa_id!=c.id:raise HTTPException(422,'다른 CAPA 조치입니다')
         latest=plans(s,c)
-        if not latest or a.id not in latest[-1].covered_action_ids:raise HTTPException(409,'이 조치 완료 전에 적용할 평가 계획 버전을 등록하세요')
+        from . import ai_effectiveness
+        ai_plan=ai_effectiveness.latest_plan(s,c.id)
+        if ai_plan:
+            if ai_plan.status!='confirmed' or a.id not in ai_plan.definition['covered_action_ids']:raise HTTPException(409,'조치를 포함한 AI 평가 계획의 사전 QA 확정 필요')
+            if ai_effectiveness.now()>=ai_effectiveness.dt(ai_plan.definition['observation_start']):raise HTTPException(409,'관찰 시작 전 조치 실행 필요: 새 계획에서 재검토하세요')
+        elif not latest or a.id not in latest[-1].covered_action_ids:raise HTTPException(409,'이 조치 완료 전에 적용할 평가 계획 버전을 등록하세요')
         check_evidence(s,c.product_id,body.evidence_ids)
         if a.execution:raise HTTPException(409,'실행 증빙은 완료 후 덮어쓸 수 없습니다')
-        a.execution={**body.model_dump(),'completed_at':ivd.now(),'plan_id':latest[-1].id};capa_event(s,c,body.reviewer,'action_completed',{'action_id':a.id,**a.execution});s.commit();return capa_detail(s,c)
+        a.execution={**body.model_dump(),'completed_at':ivd.now(),'plan_id':ai_plan.id if ai_plan else latest[-1].id};capa_event(s,c,body.reviewer,'action_completed',{'action_id':a.id,**a.execution});s.commit();return capa_detail(s,c)
 
 class DistributionInput(ivd.Actor):
     lot_ids:list[str]=Field(min_length=1,max_length=50)
@@ -333,6 +338,8 @@ def capa_blockers(s,c):
         if not a.execution:pending.append({'id':a.id,'reason':'필수 조치 실행 증빙 미완료'})
     for link in s.scalars(select(CapaChange).where(CapaChange.capa_id==c.id)):
         if ivd.get(s,ChangeRequest,link.change_id).status!='internal_complete':pending.append({'id':link.change_id,'reason':'연결 변경 요청 진행 중'})
+    from . import ai_effectiveness
+    if ai_effectiveness.latest_plan(s,c.id):return pending+ai_effectiveness.closure_blockers(s,c)
     ps,rs=plans(s,c),evaluations(s,c)
     if not rs or rs[-1].status!='passed' or not ps or rs[-1].plan_id!=ps[-1].id:pending.append({'id':rs[-1].id if rs else c.id,'reason':'최신 계획의 효과성 평가가 통과하지 않았습니다'})
     return pending
@@ -340,14 +347,18 @@ def capa_blockers(s,c):
 @router.post('/capas/{capa_id}/close')
 def close_capa(capa_id:str,body:ivd.CloseInput):
     with Session() as s:
+        from . import ivd_impact_reviews,ai_effectiveness
+        ivd_impact_reviews.guard(s)
         c=s.get(Capa,capa_id,with_for_update=True)
         if not c:raise HTTPException(404,'CAPA 없음')
         if c.status=='closed':return capa_detail(s,c)
+        if ai_effectiveness.latest_plan(s,c.id):raise HTTPException(409,{'message':'AI 효과성 평가의 명시적 근거로 종결하세요','endpoint':'/ivd/capas/'+c.id+'/ai-effectiveness-close','blockers':capa_blockers(s,c)})
         pending=capa_blockers(s,c)
         if pending:raise HTTPException(409,{'message':'CAPA 종결 제한','blockers':pending})
         c.status='closed';c.closed_review={**body.model_dump(),'closed_at':ivd.now()};capa_event(s,c,body.reviewer,'closed',c.closed_review);s.commit();return capa_detail(s,c)
 
 def capa_detail(s,c):
+    from . import ai_effectiveness
     changed=[]
     for link in s.scalars(select(CapaChange).where(CapaChange.capa_id==c.id)):
         change=ivd.get(s,ChangeRequest,link.change_id)
@@ -358,7 +369,7 @@ def capa_detail(s,c):
         'actions':[{'id':a.id,'kind':a.kind,'description':a.description,'owner':a.owner,'due_date':a.due_date,'mandatory':a.mandatory,'trigger_evaluation_id':a.trigger_evaluation_id,'execution':a.execution} for a in actions(s,c)],
         'plans':[{'id':p.id,'version':p.version,'definition':p.definition,'covered_action_ids':p.covered_action_ids,'registered_by':p.registered_by,'created_at':p.created_at} for p in plans(s,c)],
         'distributions':[{'id':d.id,'lot_ids':d.lot_ids,'period_start':d.period_start,'period_end':d.period_end,'quantity':d.quantity,'source':d.source,'evidence_ids':d.evidence_ids} for d in s.scalars(select(Distribution).where(Distribution.capa_id==c.id).order_by(Distribution.created_at))],
-        'evaluations':[evaluation_dict(r) for r in evaluations(s,c)],'changes':changed,'blockers':[] if c.status=='closed' else capa_blockers(s,c),
+        'ai_effectiveness_plans':[{'id':p.id,'revision':p.revision,'status':p.status} for p in s.scalars(select(ai_effectiveness.AIPlan).where(ai_effectiveness.AIPlan.capa_id==c.id))],'evaluations':[evaluation_dict(r) for r in evaluations(s,c)],'changes':changed,'blockers':[] if c.status=='closed' else capa_blockers(s,c),
         'history':[{'id':e.id,'actor':e.actor,'action':e.action,'payload':e.payload,'created_at':e.created_at} for e in s.scalars(select(CapaEvent).where(CapaEvent.capa_id==c.id).order_by(CapaEvent.id))]}
 
 def complaint_detail(s,c):

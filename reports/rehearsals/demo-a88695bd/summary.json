@@ -1,0 +1,67 @@
+{
+  "watermark": "합성 데이터 · 로컬 전환 리허설 측정값",
+  "control_database": "C:\\Users\\정준하\\Documents\\Codex\\2026-11-22\\model-release-check-ai-ai-1\\outputs\\model-release-check\\reports\\migration-sandboxes\\environment-45f0b7170c6f40c2a418d8aed20ccc25\\control.db",
+  "software_change_id": "4056b36f-0a80-4039-87f7-72f3430bd812",
+  "sandbox_id": "7c35420d-7a8b-4909-8ae6-57efc8c52537",
+  "failed": {
+    "run_id": "9e26050e-7a85-4a66-9254-d08b2d3dc56c",
+    "attempt_id": "6d9c287c-c0fc-4936-b9eb-598a0c91da00",
+    "attempt_version": 1,
+    "transition_status": "failed",
+    "recovery_status": "complete",
+    "status": "전환 실패 · 복구 완료",
+    "recovery_elapsed_seconds": 2.7222903999499977,
+    "output_dir": "C:\\Users\\정준하\\Documents\\Codex\\2026-11-22\\model-release-check-ai-ai-1\\outputs\\model-release-check\\reports\\rehearsals\\demo-a88695bd\\failed-v1",
+    "watermark": "합성 데이터 · 로컬 전환 리허설 측정값"
+  },
+  "replay": {
+    "run_id": "9e26050e-7a85-4a66-9254-d08b2d3dc56c",
+    "attempt_id": "6d9c287c-c0fc-4936-b9eb-598a0c91da00",
+    "attempt_version": 1,
+    "transition_status": "failed",
+    "recovery_status": "complete",
+    "status": "전환 실패 · 복구 완료",
+    "recovery_elapsed_seconds": 2.7222903999499977,
+    "output_dir": "C:\\Users\\정준하\\Documents\\Codex\\2026-11-22\\model-release-check-ai-ai-1\\outputs\\model-release-check\\reports\\rehearsals\\demo-a88695bd\\failed-replay",
+    "watermark": "합성 데이터 · 로컬 전환 리허설 측정값"
+  },
+  "retry": {
+    "run_id": "9e26050e-7a85-4a66-9254-d08b2d3dc56c",
+    "attempt_id": "96e92d83-9883-43a9-8b90-911b41b6f946",
+    "attempt_version": 2,
+    "transition_status": "failed",
+    "recovery_status": "complete",
+    "status": "전환 실패 · 복구 완료",
+    "recovery_elapsed_seconds": 2.9354447000660002,
+    "output_dir": "C:\\Users\\정준하\\Documents\\Codex\\2026-11-22\\model-release-check-ai-ai-1\\outputs\\model-release-check\\reports\\rehearsals\\demo-a88695bd\\retry-v1",
+    "watermark": "합성 데이터 · 로컬 전환 리허설 측정값"
+  },
+  "fixed": {
+    "run_id": "dc19ecae-8dde-4deb-914e-730311167b23",
+    "attempt_id": "625872a5-cf09-4a52-8d13-567e4f32372b",
+    "attempt_version": 1,
+    "transition_status": "passed",
+    "recovery_status": "not_needed",
+    "status": "QA 승인 완료",
+    "recovery_elapsed_seconds": null,
+    "output_dir": "C:\\Users\\정준하\\Documents\\Codex\\2026-11-22\\model-release-check-ai-ai-1\\outputs\\model-release-check\\reports\\rehearsals\\demo-a88695bd\\fixed-v2",
+    "watermark": "합성 데이터 · 로컬 전환 리허설 측정값"
+  },
+  "recovery_api_outage": {
+    "run_id": "5af33a09-c8a0-426d-b7de-971c9ada0cf0",
+    "attempt_id": "8c025d95-6663-49ae-bb06-cfdda034b11b",
+    "attempt_version": 1,
+    "transition_status": "failed",
+    "recovery_status": "failed",
+    "status": "전환 실패 · 업무 복구 실패",
+    "recovery_elapsed_seconds": null,
+    "output_dir": "C:\\Users\\정준하\\Documents\\Codex\\2026-11-22\\model-release-check-ai-ai-1\\outputs\\model-release-check\\reports\\rehearsals\\demo-a88695bd\\recovery-api-outage",
+    "watermark": "합성 데이터 · 로컬 전환 리허설 측정값"
+  },
+  "baseline_app": "reporting-baseline-0025.1 (reporting/evidence compatibility build)",
+  "previous_schema": "0025",
+  "candidate_schema": "0026",
+  "migration_revision": "0026",
+  "transport": "actual CLI → localhost Uvicorn HTTP → isolated business API processes",
+  "human_review": "리뷰 미실시 · 합성 QA 계정"
+}

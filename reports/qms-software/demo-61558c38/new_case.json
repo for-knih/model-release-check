@@ -1,0 +1,403 @@
+{
+  "id": "bc4094c6-c2b6-409f-aae0-e97f6cac1469",
+  "product_id": "IVD-HIV-DEMO",
+  "market": "KR",
+  "owner": "QA",
+  "source_kind": "complaint",
+  "source_id": "054bdfb1-4003-4105-9e83-526fccdadb49",
+  "source_snapshot": {
+    "id": "054bdfb1-4003-4105-9e83-526fccdadb49",
+    "watermark": "가상 제품 · 검토용 예시",
+    "product_id": "IVD-HIV-DEMO",
+    "market": "KR",
+    "received_on": "2026-11-24",
+    "claimed_lot": null,
+    "status": "needs_confirmation",
+    "status_label": "확인 필요",
+    "lot": null,
+    "problem_type": "outdated_ifu",
+    "description": "가상 제품 · 내부 검증 예시",
+    "evidence_ids": [],
+    "owner": "담당자",
+    "due_date": "2026-12-30",
+    "observed_facts": "가상 변경 검증",
+    "hypothesis": null,
+    "confirmed_cause": null,
+    "reporting_review": {
+      "status": "검토 필요",
+      "deadline": null,
+      "deadline_status": "미확정"
+    },
+    "duplicate_of": null,
+    "synthetic": true,
+    "related": {
+      "raw_receipts": 1,
+      "distinct_incidents": 1,
+      "items": [
+        {
+          "id": "054bdfb1-4003-4105-9e83-526fccdadb49",
+          "received_on": "2026-11-24",
+          "duplicate_of": null,
+          "description": "가상 제품 · 내부 검증 예시"
+        }
+      ]
+    },
+    "capas": [],
+    "recalls": [],
+    "history": [
+      {
+        "id": 2,
+        "actor": "qms-author",
+        "action": "received",
+        "payload": {
+          "reviewer": "qms-author",
+          "received_on": "2026-11-24",
+          "product_id": "IVD-HIV-DEMO",
+          "market": "KR",
+          "lot_number": null,
+          "problem_type": "outdated_ifu",
+          "description": "가상 제품 · 내부 검증 예시",
+          "observed_facts": "가상 변경 검증",
+          "evidence_ids": [],
+          "owner": "담당자",
+          "due_date": "2026-12-30",
+          "synthetic": true
+        },
+        "created_at": "2026-11-30T06:01:36.055068+00:00"
+      }
+    ]
+  },
+  "received_on": "2026-11-24",
+  "awareness_at": "2026-11-24T01:00:00+00:00",
+  "decision": "needs_review",
+  "decision_label": "검토 필요",
+  "followup_pending": false,
+  "evidence_ids": [],
+  "watermark": "가상 제품 · 검토용 예시",
+  "decisions": [],
+  "deadlines": [
+    {
+      "id": "b44b81dd-b4c0-4566-a341-6af8501154c2",
+      "version": 1,
+      "phase": "initial",
+      "status": "confirmed",
+      "label": "검토 승인 기준으로 산정",
+      "missing": [],
+      "basis_at": "2026-11-24T10:00:00+09:00",
+      "basis_source": "awareness",
+      "basis_overridden": false,
+      "due_at": "2026-11-26T10:00:00+09:00",
+      "due_at_utc": "2026-11-26T01:00:00+00:00",
+      "time_inputs": {
+        "received_on": "2026-11-24",
+        "awareness_at": "2026-11-24T01:00:00+00:00"
+      },
+      "rule": {
+        "id": "ab89127a-a2d8-48ce-9ebc-2d001b34f4ec",
+        "definition": {
+          "reviewer": "fixture-qa",
+          "code": "QMS-RULE-KR",
+          "version": 3,
+          "market": "KR",
+          "basis_id": "d941d6d5-643b-4c93-bc12-4a41a49a0a5b",
+          "effective_from": "2026-11-24",
+          "effective_until": "2035-12-31",
+          "anchor": "awareness",
+          "period_days": 2,
+          "day_kind": "business",
+          "timezone": "Asia/Seoul",
+          "calendar_id": "b5f9931e-523b-48d7-9e96-fac674937457",
+          "approval_reason": "가상 제품 · 내부 검증 예시",
+          "fictional": true
+        },
+        "basis": {
+          "id": "d941d6d5-643b-4c93-bc12-4a41a49a0a5b",
+          "definition": {
+            "reviewer": "QA",
+            "code": "BASIS-KR",
+            "version": 1,
+            "market": "KR",
+            "source_id": "KR-MFDS",
+            "clause_or_page": "가상 내부 검토 기준 §1",
+            "application_reason": "가상 제품 내부 검토 예시",
+            "checked_on": "2026-11-30",
+            "reporting_scope_verified": false,
+            "fictional": true
+          },
+          "source": {
+            "market": "KR",
+            "number": "식품의약품안전처고시 제2026-58호",
+            "title": "체외진단의료기기 허가ㆍ신고ㆍ심사 등에 관한 규정",
+            "url": "https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000283814",
+            "publisher_url": "https://www.mfds.go.kr/law/board/boardDetail.do?brdId=data0008&menuKey=28&seq=15186",
+            "version": "제2026-58호; 시행 2026-08-10",
+            "checked_on": "2026-11-24",
+            "verification": "partial",
+            "verified_scope": "국가법령정보센터의 제목·고시번호·시행일 및 식약처 개정 공고 확인. 공고의 제25~27조 변경 설명 확인",
+            "unverified": [
+              "첨부 전문의 조항별 원문·별표 대조",
+              "제품별 국내 품목·등급·제출 경로",
+              "개별 제출자료 면제 및 적용성"
+            ]
+          },
+          "label": "가상 내부 근거 · 실제 규제 판단 아님",
+          "registered_at": "2026-11-30T06:01:23.911544+00:00"
+        },
+        "calendar": {
+          "id": "b5f9931e-523b-48d7-9e96-fac674937457",
+          "definition": {
+            "reviewer": "fixture-qa",
+            "code": "QMS-HOLIDAYS",
+            "version": 1,
+            "market": "KR",
+            "timezone": "Asia/Seoul",
+            "coverage_from": "2020-01-01",
+            "coverage_until": "2035-12-31",
+            "holidays": [
+              "2026-11-30"
+            ],
+            "reason": "가상 제품 · 내부 검증 예시: 월요일 가상 휴일",
+            "fictional": true
+          },
+          "label": "가상 휴일 달력",
+          "registered_at": "2026-11-30T06:01:23.920010+00:00"
+        },
+        "label": "가상 내부 규칙",
+        "registered_at": "2026-11-30T06:01:23.945813+00:00"
+      },
+      "selected_rule_id": "ab89127a-a2d8-48ce-9ebc-2d001b34f4ec",
+      "preserved": false,
+      "reviewer": "qms-author",
+      "change_reason": "QA 승인된 소프트웨어 규칙의 신규 건 적용",
+      "approved_at": "2026-11-30T06:01:36.315447+00:00",
+      "software_application_id": "3ca5fbef-1a26-43e8-a8dc-2a8c895f33cb",
+      "software_change_id": "36d0617f-1c4e-4ece-bea7-720ae1ddab02"
+    }
+  ],
+  "current_deadlines": {
+    "initial": {
+      "id": "b44b81dd-b4c0-4566-a341-6af8501154c2",
+      "version": 1,
+      "phase": "initial",
+      "status": "confirmed",
+      "label": "검토 승인 기준으로 산정",
+      "missing": [],
+      "basis_at": "2026-11-24T10:00:00+09:00",
+      "basis_source": "awareness",
+      "basis_overridden": false,
+      "due_at": "2026-11-26T10:00:00+09:00",
+      "due_at_utc": "2026-11-26T01:00:00+00:00",
+      "time_inputs": {
+        "received_on": "2026-11-24",
+        "awareness_at": "2026-11-24T01:00:00+00:00"
+      },
+      "rule": {
+        "id": "ab89127a-a2d8-48ce-9ebc-2d001b34f4ec",
+        "definition": {
+          "reviewer": "fixture-qa",
+          "code": "QMS-RULE-KR",
+          "version": 3,
+          "market": "KR",
+          "basis_id": "d941d6d5-643b-4c93-bc12-4a41a49a0a5b",
+          "effective_from": "2026-11-24",
+          "effective_until": "2035-12-31",
+          "anchor": "awareness",
+          "period_days": 2,
+          "day_kind": "business",
+          "timezone": "Asia/Seoul",
+          "calendar_id": "b5f9931e-523b-48d7-9e96-fac674937457",
+          "approval_reason": "가상 제품 · 내부 검증 예시",
+          "fictional": true
+        },
+        "basis": {
+          "id": "d941d6d5-643b-4c93-bc12-4a41a49a0a5b",
+          "definition": {
+            "reviewer": "QA",
+            "code": "BASIS-KR",
+            "version": 1,
+            "market": "KR",
+            "source_id": "KR-MFDS",
+            "clause_or_page": "가상 내부 검토 기준 §1",
+            "application_reason": "가상 제품 내부 검토 예시",
+            "checked_on": "2026-11-30",
+            "reporting_scope_verified": false,
+            "fictional": true
+          },
+          "source": {
+            "market": "KR",
+            "number": "식품의약품안전처고시 제2026-58호",
+            "title": "체외진단의료기기 허가ㆍ신고ㆍ심사 등에 관한 규정",
+            "url": "https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000283814",
+            "publisher_url": "https://www.mfds.go.kr/law/board/boardDetail.do?brdId=data0008&menuKey=28&seq=15186",
+            "version": "제2026-58호; 시행 2026-08-10",
+            "checked_on": "2026-11-24",
+            "verification": "partial",
+            "verified_scope": "국가법령정보센터의 제목·고시번호·시행일 및 식약처 개정 공고 확인. 공고의 제25~27조 변경 설명 확인",
+            "unverified": [
+              "첨부 전문의 조항별 원문·별표 대조",
+              "제품별 국내 품목·등급·제출 경로",
+              "개별 제출자료 면제 및 적용성"
+            ]
+          },
+          "label": "가상 내부 근거 · 실제 규제 판단 아님",
+          "registered_at": "2026-11-30T06:01:23.911544+00:00"
+        },
+        "calendar": {
+          "id": "b5f9931e-523b-48d7-9e96-fac674937457",
+          "definition": {
+            "reviewer": "fixture-qa",
+            "code": "QMS-HOLIDAYS",
+            "version": 1,
+            "market": "KR",
+            "timezone": "Asia/Seoul",
+            "coverage_from": "2020-01-01",
+            "coverage_until": "2035-12-31",
+            "holidays": [
+              "2026-11-30"
+            ],
+            "reason": "가상 제품 · 내부 검증 예시: 월요일 가상 휴일",
+            "fictional": true
+          },
+          "label": "가상 휴일 달력",
+          "registered_at": "2026-11-30T06:01:23.920010+00:00"
+        },
+        "label": "가상 내부 규칙",
+        "registered_at": "2026-11-30T06:01:23.945813+00:00"
+      },
+      "selected_rule_id": "ab89127a-a2d8-48ce-9ebc-2d001b34f4ec",
+      "preserved": false,
+      "reviewer": "qms-author",
+      "change_reason": "QA 승인된 소프트웨어 규칙의 신규 건 적용",
+      "approved_at": "2026-11-30T06:01:36.315447+00:00",
+      "software_application_id": "3ca5fbef-1a26-43e8-a8dc-2a8c895f33cb",
+      "software_change_id": "36d0617f-1c4e-4ece-bea7-720ae1ddab02"
+    },
+    "followup": {
+      "status": "unconfirmed",
+      "label": "기한 미확정",
+      "missing": [
+        "해당 보고 단계의 기한 기록 누락"
+      ]
+    }
+  },
+  "reports": [],
+  "alerts": [],
+  "history": [
+    {
+      "id": 3,
+      "actor": "qms-author",
+      "action": "review_referred",
+      "record": {
+        "reviewer": "qms-author",
+        "source_kind": "complaint",
+        "source_id": "054bdfb1-4003-4105-9e83-526fccdadb49",
+        "market": "KR",
+        "owner": "QA",
+        "received_on": "2026-11-24",
+        "awareness_at": "2026-11-24T10:00:00+09:00"
+      },
+      "created_at": "2026-11-30T06:01:36.276277+00:00"
+    },
+    {
+      "id": 4,
+      "actor": "qms-author",
+      "action": "validated_software_deadline",
+      "record": {
+        "deadline_id": "b44b81dd-b4c0-4566-a341-6af8501154c2",
+        "status": "confirmed",
+        "label": "검토 승인 기준으로 산정",
+        "missing": [],
+        "basis_at": "2026-11-24T10:00:00+09:00",
+        "basis_source": "awareness",
+        "basis_overridden": false,
+        "due_at": "2026-11-26T10:00:00+09:00",
+        "due_at_utc": "2026-11-26T01:00:00+00:00",
+        "time_inputs": {
+          "received_on": "2026-11-24",
+          "awareness_at": "2026-11-24T01:00:00+00:00"
+        },
+        "rule": {
+          "id": "ab89127a-a2d8-48ce-9ebc-2d001b34f4ec",
+          "definition": {
+            "reviewer": "fixture-qa",
+            "code": "QMS-RULE-KR",
+            "version": 3,
+            "market": "KR",
+            "basis_id": "d941d6d5-643b-4c93-bc12-4a41a49a0a5b",
+            "effective_from": "2026-11-24",
+            "effective_until": "2035-12-31",
+            "anchor": "awareness",
+            "period_days": 2,
+            "day_kind": "business",
+            "timezone": "Asia/Seoul",
+            "calendar_id": "b5f9931e-523b-48d7-9e96-fac674937457",
+            "approval_reason": "가상 제품 · 내부 검증 예시",
+            "fictional": true
+          },
+          "basis": {
+            "id": "d941d6d5-643b-4c93-bc12-4a41a49a0a5b",
+            "definition": {
+              "reviewer": "QA",
+              "code": "BASIS-KR",
+              "version": 1,
+              "market": "KR",
+              "source_id": "KR-MFDS",
+              "clause_or_page": "가상 내부 검토 기준 §1",
+              "application_reason": "가상 제품 내부 검토 예시",
+              "checked_on": "2026-11-30",
+              "reporting_scope_verified": false,
+              "fictional": true
+            },
+            "source": {
+              "market": "KR",
+              "number": "식품의약품안전처고시 제2026-58호",
+              "title": "체외진단의료기기 허가ㆍ신고ㆍ심사 등에 관한 규정",
+              "url": "https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000283814",
+              "publisher_url": "https://www.mfds.go.kr/law/board/boardDetail.do?brdId=data0008&menuKey=28&seq=15186",
+              "version": "제2026-58호; 시행 2026-08-10",
+              "checked_on": "2026-11-24",
+              "verification": "partial",
+              "verified_scope": "국가법령정보센터의 제목·고시번호·시행일 및 식약처 개정 공고 확인. 공고의 제25~27조 변경 설명 확인",
+              "unverified": [
+                "첨부 전문의 조항별 원문·별표 대조",
+                "제품별 국내 품목·등급·제출 경로",
+                "개별 제출자료 면제 및 적용성"
+              ]
+            },
+            "label": "가상 내부 근거 · 실제 규제 판단 아님",
+            "registered_at": "2026-11-30T06:01:23.911544+00:00"
+          },
+          "calendar": {
+            "id": "b5f9931e-523b-48d7-9e96-fac674937457",
+            "definition": {
+              "reviewer": "fixture-qa",
+              "code": "QMS-HOLIDAYS",
+              "version": 1,
+              "market": "KR",
+              "timezone": "Asia/Seoul",
+              "coverage_from": "2020-01-01",
+              "coverage_until": "2035-12-31",
+              "holidays": [
+                "2026-11-30"
+              ],
+              "reason": "가상 제품 · 내부 검증 예시: 월요일 가상 휴일",
+              "fictional": true
+            },
+            "label": "가상 휴일 달력",
+            "registered_at": "2026-11-30T06:01:23.920010+00:00"
+          },
+          "label": "가상 내부 규칙",
+          "registered_at": "2026-11-30T06:01:23.945813+00:00"
+        },
+        "selected_rule_id": "ab89127a-a2d8-48ce-9ebc-2d001b34f4ec",
+        "preserved": false,
+        "reviewer": "qms-author",
+        "change_reason": "QA 승인된 소프트웨어 규칙의 신규 건 적용",
+        "approved_at": "2026-11-30T06:01:36.315447+00:00",
+        "software_application_id": "3ca5fbef-1a26-43e8-a8dc-2a8c895f33cb",
+        "software_change_id": "36d0617f-1c4e-4ece-bea7-720ae1ddab02"
+      },
+      "created_at": "2026-11-30T06:01:36.319442+00:00"
+    }
+  ]
+}

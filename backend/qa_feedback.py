@@ -211,7 +211,7 @@ def new_version(id:str,body:NewVersion):
 
 EVALUATOR_VERSION='qa-regression-v1'
 class MockConfig(ivd.Strict):
-    variant:Literal['complete','only_lot','omit_lot','extra','invalid_evidence','malformed']='complete'
+    variant:Literal['complete','only_lot','omit_lot','extra','invalid_evidence','malformed','conditional_omit_lot']='complete'
     model_version:str=Field(default='mock-v1',min_length=1,max_length=100)
     prompt_version:str=Field(default='mock-prompt-v1',min_length=1,max_length=100)
 class RunInput(ivd.Actor):
@@ -223,11 +223,12 @@ def mock_provider(snap,config):
     # Fault injection only. This adapter never receives QA expected answers.
     if config.variant=='malformed':return {'items':'not-a-list'}
     rows=[]
+    omit=config.variant=='omit_lot' or (config.variant=='conditional_omit_lot' and '[LIMITED-LOT]' in snap.get('reason',''))
     for d in snap['candidates']:
         if config.variant=='only_lot' and not any(x['kind']=='lot_application' for x in d['linked_records']):continue
         if d['document_revision_id'] not in snap['selected_document_ids']:continue
-        linked=[x['id'] for x in d['linked_records'] if config.variant!='omit_lot' or x['kind']!='lot_application']
-        rows.append({'document_revision_id':d['document_revision_id'],'impact_item_ids':[d['document_revision_id']]+linked+(['MOCK-UNRELATED-IMPACT'] if config.variant=='extra' else []),'reason':'배포 계획 검토' if config.variant=='omit_lot' else '배포 계획과 로트 적용 기록의 문서 개정본 재검토','evidence_ids':list(snap['allowed_evidence'])+(['MOCK-OUTSIDE-EVIDENCE'] if config.variant=='invalid_evidence' else []),'missing_information':[]})
+        linked=[x['id'] for x in d['linked_records'] if not omit or x['kind']!='lot_application']
+        rows.append({'document_revision_id':d['document_revision_id'],'impact_item_ids':[d['document_revision_id']]+linked+(['MOCK-UNRELATED-IMPACT'] if config.variant=='extra' else []),'reason':'배포 계획 검토' if omit else '배포 계획과 로트 적용 기록의 문서 개정본 재검토','evidence_ids':list(snap['allowed_evidence'])+(['MOCK-OUTSIDE-EVIDENCE'] if config.variant=='invalid_evidence' else []),'missing_information':[]})
     return {'items':rows}
 def evaluate_case(c,config):
     snap=c['source']['input'];expected=c['expected'];errors=[]

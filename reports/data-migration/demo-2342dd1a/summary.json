@@ -1,0 +1,105 @@
+{
+  "watermark": "가상 제품 · 데이터 전환 검증 예시",
+  "control_database": "C:\\Users\\정준하\\Documents\\Codex\\2026-11-22\\model-release-check-ai-ai-1\\outputs\\model-release-check\\reports\\migration-sandboxes\\environment-eb858a37088246b39023f56406c69453\\control.db",
+  "software_change_id": "3ab4e435-62b0-413d-a054-b5f5736769a8",
+  "sandboxes": {
+    "bad": "f02fc015-d8d4-47fe-8ef8-583beb78a55a",
+    "good": "16bc538e-7c4d-4cd0-885a-13bff63b94bd"
+  },
+  "source_schema": "0025",
+  "target_schema": "0026",
+  "source_deadline_count": 4,
+  "known_reference_count": 3,
+  "historical_review_needed_count": 1,
+  "bad_reconciliation_id": "a733ee76-78d1-4ac8-973a-095d2ec25289",
+  "bad_mismatch_count": 4,
+  "bad_mismatches": [
+    {
+      "target_id": "8ce9663f-066c-47c8-a94e-12acaeb4be3b",
+      "field": "case.evidence_ids",
+      "expected": [
+        "1869ff72-1916-4206-8404-c97386583287"
+      ],
+      "actual": [
+        "BROKEN-EVIDENCE"
+      ]
+    },
+    {
+      "target_id": "8ce9663f-066c-47c8-a94e-12acaeb4be3b",
+      "field": "evidence_catalog",
+      "expected": [
+        {
+          "id": "1869ff72-1916-4206-8404-c97386583287",
+          "product_id": "IVD-HIV-DEMO",
+          "evidence_key": "legacy-calc-proof",
+          "revision": 1,
+          "title": "가상 산정 증빙",
+          "summary": "가상 제품 · 내부 검증 예시",
+          "citation": "synthetic://calculation",
+          "previous_id": null
+        }
+      ],
+      "actual": [
+        {
+          "id": "1869ff72-1916-4206-8404-c97386583287",
+          "product_id": "IVD-HIV-DEMO",
+          "evidence_key": "legacy-calc-proof",
+          "revision": 1,
+          "title": "가상 산정 증빙",
+          "summary": "가상 제품 · 내부 검증 예시",
+          "citation": "synthetic://calculation",
+          "previous_id": null
+        },
+        {
+          "id": "BROKEN-EVIDENCE",
+          "missing_or_invalid_scope": true
+        }
+      ]
+    },
+    {
+      "target_id": "9ab5ae66-5915-42c8-8755-cda72a886d54",
+      "field": "deadline.snapshot.due_at",
+      "expected": "2026-11-24T10:00:00+09:00",
+      "actual": "2099-01-01T10:00:00+09:00"
+    },
+    {
+      "target_id": "216c5695-491f-4183-85fd-9ef4bcff8e2f",
+      "field": "evidence_ids",
+      "expected": "유효한 동일 건·범위의 참조",
+      "actual": "BROKEN-EVIDENCE",
+      "reason": "끊어졌거나 다른 건의 승인·근거 참조"
+    }
+  ],
+  "good_reconciliation_id": "783f4cd5-cdf9-4d02-8170-ef125cae7dc6",
+  "good_mismatch_count": 0,
+  "recovery_id": "6f020c59-86d3-4ffd-93a9-920717d8276b",
+  "actually_restored": true,
+  "recovery_passed": true,
+  "approval_id": "0e9c44aa-c603-4328-8856-99f423e2c8af",
+  "unknown_deadline_id": "f1200b24-3067-4204-916c-e982e5895eb7",
+  "unknown_due_at": "2026-11-24T10:00:00+09:00",
+  "new_case_api": {
+    "passed": true,
+    "actual": {
+      "status": "confirmed",
+      "due_at": "2026-11-26T10:00:00+09:00",
+      "rule_id": "e027e8ca-10c8-4215-8d57-17d6a6464478"
+    },
+    "expected": {
+      "status": "confirmed",
+      "due_at": "2026-11-26T10:00:00+09:00",
+      "rule_id": "e027e8ca-10c8-4215-8d57-17d6a6464478"
+    },
+    "case_id": "61fa0df6-50d7-4042-af4f-d4f640801ee4",
+    "deadline_id": "8680907d-e55f-497b-a0c6-9c4e8bd15b6d",
+    "request_path": "POST /ivd/reporting-cases",
+    "method": "actual FastAPI TestClient in isolated process",
+    "watermark": "가상 제품 · 데이터 전환 검증 예시",
+    "process_exit_code": 0,
+    "database_file": "probe-783f4cd5-cdf9-4d02-8170-ef125cae7dc6.db",
+    "database_sha256": "1bd5c8cdc1a1de5a485938c308e7b14695471df1d157a981172a7cf2ec3f3f8c"
+  },
+  "validation_code_sha256": "27830cd7b153eb66a5c66d539b6ccd69aebe7681b0260cb34644679619c858e6",
+  "actual_external_calls": 0,
+  "human_review": "리뷰 미실시 · 합성 QA 계정"
+}

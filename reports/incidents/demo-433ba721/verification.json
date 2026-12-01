@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "head_0023": true,
+    "distinct_targets": true,
+    "original_export_snapshot_preserved": true,
+    "original_sha256": true,
+    "corrected_final_is_new_revision": true,
+    "fixed_pass_4_of_4": true,
+    "incident_case_mandatory": true,
+    "all_targets_completed": true,
+    "new_assignments_baseline": true,
+    "old_drafts_retained": true,
+    "incident_closed": true
+  },
+  "passed": 11,
+  "total": 11,
+  "watermark": "합성 데이터 · 모의 평가"
+}

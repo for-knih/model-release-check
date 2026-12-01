@@ -1,0 +1,37 @@
+{
+  "checks": {
+    "upgrade_0023_to_0024": true,
+    "old_counts_preserved": true,
+    "old_document_revisions_preserved": true,
+    "nonempty_downgrade_rejected": true,
+    "head_preserved_after_rejection": true
+  },
+  "passed": 5,
+  "total": 5,
+  "before": {
+    "head": "0023",
+    "counts": {
+      "ivd_products": 2,
+      "ivd_documents": 11,
+      "ivd_evidence": 10,
+      "ivd_ai_incidents": 1,
+      "ivd_ai_incident_scopes": 1,
+      "ivd_ai_incident_targets": 2,
+      "security_events": 331
+    },
+    "documents_sha256": "e33bba20399427730d472526b27eacd5e6712f30dc1c127324da2d739d0084bb"
+  },
+  "after": {
+    "head": "0024",
+    "counts": {
+      "ivd_products": 2,
+      "ivd_documents": 11,
+      "ivd_evidence": 10,
+      "ivd_ai_incidents": 1,
+      "ivd_ai_incident_scopes": 1,
+      "ivd_ai_incident_targets": 2,
+      "security_events": 331
+    },
+    "documents_sha256": "e33bba20399427730d472526b27eacd5e6712f30dc1c127324da2d739d0084bb"
+  }
+}

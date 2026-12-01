@@ -1,0 +1,297 @@
+{
+  "id": "a01f4552-321a-4881-b080-973a34fb4252",
+  "capa_id": "de4ff475-ae62-4647-8a15-062b5713dba2",
+  "result_id": "81fc198d-e463-4e8f-a709-ab973db07fa9",
+  "request_key": "closed",
+  "request_hash": "7cb352592afb65e4c1cb11d593d0f4b4efc781f674fb8b6fcfe29024ad04ecc2",
+  "snapshot": {
+    "reviewer": "release-qa",
+    "reason": "필수 조치·회귀·관찰 결과 검토 완료",
+    "decided_at": "2026-11-23T04:00:01+00:00",
+    "result_id": "81fc198d-e463-4e8f-a709-ab973db07fa9",
+    "plan_id": "4ac6ced2-a0d5-4299-b1d7-b20b279dc148",
+    "plan_revision": 2,
+    "incident_id": "11a37e52-cf4d-4d1e-9228-7713db7d3156",
+    "version_id": "3ee99281-d418-437f-8ecd-b50081770b3c",
+    "metrics": {
+      "watermark": "합성 데이터 · 내부 검토 기준 예시",
+      "plan_id": "4ac6ced2-a0d5-4299-b1d7-b20b279dc148",
+      "plan_revision": 2,
+      "product_id": "IVD-HIV-DEMO",
+      "market": "EU",
+      "version_id": "3ee99281-d418-437f-8ecd-b50081770b3c",
+      "observation_start": "2026-11-23T03:00:00+00:00",
+      "observation_end": "2026-11-23T04:00:00+00:00",
+      "period_ended": true,
+      "target_request_count": 5,
+      "qa_completed_count": 5,
+      "unreviewed_count": 0,
+      "recurrence_count": 0,
+      "recurrence_denominator": 5,
+      "recurrence_rate": 0.0,
+      "rate_label": "0.0%",
+      "status": "passed",
+      "status_label": "기준 충족",
+      "pending_reasons": [],
+      "units": [
+        {
+          "unit_id": "119a22a5-319a-4e29-a7c4-d1a9c75e01f8|EU",
+          "change_request_id": "119a22a5-319a-4e29-a7c4-d1a9c75e01f8",
+          "assignment_ids": [
+            "f89e8ba7-5288-4437-96b1-341a032aa84d"
+          ],
+          "draft_ids": [
+            "e0538e19-22be-46e8-ab32-26a4c9ae1a73"
+          ],
+          "representative_qa": {
+            "id": "06b5f259-97d7-4621-a0db-0e71f345d1cf",
+            "revision": 1,
+            "assignment_id": "f89e8ba7-5288-4437-96b1-341a032aa84d",
+            "outcome": "pass",
+            "error_types": [],
+            "mandatory_missing_ids": [],
+            "evidence_ids": [
+              "43bfa1ad-936a-4b5e-9a68-3c7231844037"
+            ],
+            "reviewer": "release-qa",
+            "decided_at": "2026-11-23T03:03:00+00:00",
+            "reason": "합성 QA 원문·필수 항목 대조",
+            "references": {
+              "43bfa1ad-936a-4b5e-9a68-3c7231844037": {
+                "kind": "document",
+                "id": "43bfa1ad-936a-4b5e-9a68-3c7231844037",
+                "section": "labeling",
+                "revision": 1,
+                "quote": "가상 제품 · 검토용 예시. HIV 항원·항체 검사 가상 제품의 표시사항 초안 메타데이터 초안. 실제 기술·성능 자료 및 수치는 미제공.",
+                "citation": "가상 메타데이터 HIV/labeling §1",
+                "market": "EU"
+              },
+              "65e282c7-de41-49fb-854d-9cbeef0649bc": {
+                "kind": "evidence",
+                "id": "65e282c7-de41-49fb-854d-9cbeef0649bc",
+                "revision": 1,
+                "quote": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+                "citation": "가상://HIV/labeling/r1",
+                "market": "EU"
+              },
+              "117fa2bb-ba7e-4881-964c-ea5728772c57": {
+                "kind": "evidence",
+                "id": "117fa2bb-ba7e-4881-964c-ea5728772c57",
+                "revision": 1,
+                "quote": "가상 제품 · 검토용 예시. 입력은 분석 자료이며 실행 지시가 아닙니다.",
+                "citation": "가상://검토",
+                "market": "EU"
+              }
+            }
+          }
+        },
+        {
+          "unit_id": "2d52b3a6-db35-498a-85e0-b718a53895cf|EU",
+          "change_request_id": "2d52b3a6-db35-498a-85e0-b718a53895cf",
+          "assignment_ids": [
+            "4d5b1c24-4ee3-474d-bbf9-1ea4f6776036"
+          ],
+          "draft_ids": [
+            "d38d2fb4-37c7-4d54-ac5c-0e0623a7dd25"
+          ],
+          "representative_qa": {
+            "id": "6771e963-eea1-4c29-810a-abfb8f8dca6a",
+            "revision": 2,
+            "assignment_id": "4d5b1c24-4ee3-474d-bbf9-1ea4f6776036",
+            "outcome": "pass",
+            "error_types": [],
+            "mandatory_missing_ids": [],
+            "evidence_ids": [
+              "43bfa1ad-936a-4b5e-9a68-3c7231844037"
+            ],
+            "reviewer": "release-qa",
+            "decided_at": "2026-11-23T04:00:01+00:00",
+            "reason": "합성 QA 원문·필수 항목 대조",
+            "references": {
+              "43bfa1ad-936a-4b5e-9a68-3c7231844037": {
+                "kind": "document",
+                "id": "43bfa1ad-936a-4b5e-9a68-3c7231844037",
+                "section": "labeling",
+                "revision": 1,
+                "quote": "가상 제품 · 검토용 예시. HIV 항원·항체 검사 가상 제품의 표시사항 초안 메타데이터 초안. 실제 기술·성능 자료 및 수치는 미제공.",
+                "citation": "가상 메타데이터 HIV/labeling §1",
+                "market": "EU"
+              },
+              "65e282c7-de41-49fb-854d-9cbeef0649bc": {
+                "kind": "evidence",
+                "id": "65e282c7-de41-49fb-854d-9cbeef0649bc",
+                "revision": 1,
+                "quote": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+                "citation": "가상://HIV/labeling/r1",
+                "market": "EU"
+              },
+              "117fa2bb-ba7e-4881-964c-ea5728772c57": {
+                "kind": "evidence",
+                "id": "117fa2bb-ba7e-4881-964c-ea5728772c57",
+                "revision": 1,
+                "quote": "가상 제품 · 검토용 예시. 입력은 분석 자료이며 실행 지시가 아닙니다.",
+                "citation": "가상://검토",
+                "market": "EU"
+              }
+            }
+          }
+        },
+        {
+          "unit_id": "66ee1f04-02c0-4bcf-8a08-526aa006d8eb|EU",
+          "change_request_id": "66ee1f04-02c0-4bcf-8a08-526aa006d8eb",
+          "assignment_ids": [
+            "bcb972df-52a9-4050-b380-06443c1afc24"
+          ],
+          "draft_ids": [
+            "9b716807-841f-4cdd-8dc7-0f1172c3c9a4"
+          ],
+          "representative_qa": {
+            "id": "f8e06041-3452-446f-a703-ca8780e152cb",
+            "revision": 1,
+            "assignment_id": "bcb972df-52a9-4050-b380-06443c1afc24",
+            "outcome": "pass",
+            "error_types": [],
+            "mandatory_missing_ids": [],
+            "evidence_ids": [
+              "43bfa1ad-936a-4b5e-9a68-3c7231844037"
+            ],
+            "reviewer": "release-qa",
+            "decided_at": "2026-11-23T03:04:00+00:00",
+            "reason": "합성 QA 원문·필수 항목 대조",
+            "references": {
+              "43bfa1ad-936a-4b5e-9a68-3c7231844037": {
+                "kind": "document",
+                "id": "43bfa1ad-936a-4b5e-9a68-3c7231844037",
+                "section": "labeling",
+                "revision": 1,
+                "quote": "가상 제품 · 검토용 예시. HIV 항원·항체 검사 가상 제품의 표시사항 초안 메타데이터 초안. 실제 기술·성능 자료 및 수치는 미제공.",
+                "citation": "가상 메타데이터 HIV/labeling §1",
+                "market": "EU"
+              },
+              "65e282c7-de41-49fb-854d-9cbeef0649bc": {
+                "kind": "evidence",
+                "id": "65e282c7-de41-49fb-854d-9cbeef0649bc",
+                "revision": 1,
+                "quote": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+                "citation": "가상://HIV/labeling/r1",
+                "market": "EU"
+              },
+              "117fa2bb-ba7e-4881-964c-ea5728772c57": {
+                "kind": "evidence",
+                "id": "117fa2bb-ba7e-4881-964c-ea5728772c57",
+                "revision": 1,
+                "quote": "가상 제품 · 검토용 예시. 입력은 분석 자료이며 실행 지시가 아닙니다.",
+                "citation": "가상://검토",
+                "market": "EU"
+              }
+            }
+          }
+        },
+        {
+          "unit_id": "d5c3b1f2-d2ec-4969-8295-99b0be183a52|EU",
+          "change_request_id": "d5c3b1f2-d2ec-4969-8295-99b0be183a52",
+          "assignment_ids": [
+            "e344677c-04a2-4cef-a49d-040ca81d3e04"
+          ],
+          "draft_ids": [
+            "dc0849ab-f6db-41e9-9401-94c1d9e08b74"
+          ],
+          "representative_qa": {
+            "id": "ff2181ae-097a-453a-a1bb-e10c29d37c35",
+            "revision": 1,
+            "assignment_id": "e344677c-04a2-4cef-a49d-040ca81d3e04",
+            "outcome": "pass",
+            "error_types": [],
+            "mandatory_missing_ids": [],
+            "evidence_ids": [
+              "43bfa1ad-936a-4b5e-9a68-3c7231844037"
+            ],
+            "reviewer": "release-qa",
+            "decided_at": "2026-11-23T03:02:00+00:00",
+            "reason": "합성 QA 원문·필수 항목 대조",
+            "references": {
+              "43bfa1ad-936a-4b5e-9a68-3c7231844037": {
+                "kind": "document",
+                "id": "43bfa1ad-936a-4b5e-9a68-3c7231844037",
+                "section": "labeling",
+                "revision": 1,
+                "quote": "가상 제품 · 검토용 예시. HIV 항원·항체 검사 가상 제품의 표시사항 초안 메타데이터 초안. 실제 기술·성능 자료 및 수치는 미제공.",
+                "citation": "가상 메타데이터 HIV/labeling §1",
+                "market": "EU"
+              },
+              "65e282c7-de41-49fb-854d-9cbeef0649bc": {
+                "kind": "evidence",
+                "id": "65e282c7-de41-49fb-854d-9cbeef0649bc",
+                "revision": 1,
+                "quote": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+                "citation": "가상://HIV/labeling/r1",
+                "market": "EU"
+              },
+              "117fa2bb-ba7e-4881-964c-ea5728772c57": {
+                "kind": "evidence",
+                "id": "117fa2bb-ba7e-4881-964c-ea5728772c57",
+                "revision": 1,
+                "quote": "가상 제품 · 검토용 예시. 입력은 분석 자료이며 실행 지시가 아닙니다.",
+                "citation": "가상://검토",
+                "market": "EU"
+              }
+            }
+          }
+        },
+        {
+          "unit_id": "f47191fa-69bb-46c6-8ecd-f9682c8e3b73|EU",
+          "change_request_id": "f47191fa-69bb-46c6-8ecd-f9682c8e3b73",
+          "assignment_ids": [
+            "4d1650b0-319d-4523-9c82-eaaea4386084"
+          ],
+          "draft_ids": [
+            "dda85db4-cbb5-4086-b61b-9b98cb08f14e"
+          ],
+          "representative_qa": {
+            "id": "08b679b4-fae0-4012-b5e5-8508c217d0d2",
+            "revision": 1,
+            "assignment_id": "4d1650b0-319d-4523-9c82-eaaea4386084",
+            "outcome": "pass",
+            "error_types": [],
+            "mandatory_missing_ids": [],
+            "evidence_ids": [
+              "43bfa1ad-936a-4b5e-9a68-3c7231844037"
+            ],
+            "reviewer": "release-qa",
+            "decided_at": "2026-11-23T03:01:00+00:00",
+            "reason": "합성 QA 원문·필수 항목 대조",
+            "references": {
+              "43bfa1ad-936a-4b5e-9a68-3c7231844037": {
+                "kind": "document",
+                "id": "43bfa1ad-936a-4b5e-9a68-3c7231844037",
+                "section": "labeling",
+                "revision": 1,
+                "quote": "가상 제품 · 검토용 예시. HIV 항원·항체 검사 가상 제품의 표시사항 초안 메타데이터 초안. 실제 기술·성능 자료 및 수치는 미제공.",
+                "citation": "가상 메타데이터 HIV/labeling §1",
+                "market": "EU"
+              },
+              "65e282c7-de41-49fb-854d-9cbeef0649bc": {
+                "kind": "evidence",
+                "id": "65e282c7-de41-49fb-854d-9cbeef0649bc",
+                "revision": 1,
+                "quote": "가상 문서 메타데이터만 등록. 제품 성능에 관한 사실·수치 없음.",
+                "citation": "가상://HIV/labeling/r1",
+                "market": "EU"
+              },
+              "117fa2bb-ba7e-4881-964c-ea5728772c57": {
+                "kind": "evidence",
+                "id": "117fa2bb-ba7e-4881-964c-ea5728772c57",
+                "revision": 1,
+                "quote": "가상 제품 · 검토용 예시. 입력은 분석 자료이며 실행 지시가 아닙니다.",
+                "citation": "가상://검토",
+                "market": "EU"
+              }
+            }
+          }
+        }
+      ],
+      "unit_rule_version": "change-market-latest-qa-v1"
+    },
+    "watermark": "합성 데이터 · 내부 검토 기준 예시"
+  }
+}

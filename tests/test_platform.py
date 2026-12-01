@@ -12,7 +12,7 @@ from backend.models import DATA, LocalAdapter
 def client(monkeypatch):
     monkeypatch.setenv('APP_ENV','test')
     monkeypatch.setenv('SECURITY_MODE','legacy')
-    from backend import security,qa_feedback,ai_versions,shadow
+    from backend import security,qa_feedback,ai_versions,shadow,rollout,ai_incidents,ai_effectiveness,qms_software,migration_validation,rehearsals
     from sqlalchemy import create_engine
     from sqlalchemy.pool import StaticPool
     from sqlalchemy.schema import CreateSchema,DropSchema
@@ -32,6 +32,12 @@ def client(monkeypatch):
     monkeypatch.setattr(qa_feedback, 'Session', session)
     monkeypatch.setattr(ai_versions, 'Session', session)
     monkeypatch.setattr(shadow, 'Session', session)
+    monkeypatch.setattr(rollout, 'Session', session)
+    monkeypatch.setattr(ai_incidents, 'Session', session)
+    monkeypatch.setattr(ai_effectiveness, 'Session', session)
+    monkeypatch.setattr(qms_software, 'Session', session)
+    monkeypatch.setattr(migration_validation, 'Session', session)
+    monkeypatch.setattr(rehearsals, 'Session', session)
     monkeypatch.setattr(evaluation, 'Session', session)
     monkeypatch.setattr(traceability, 'Session', session)
     monkeypatch.setattr(ivd, 'Session', session)

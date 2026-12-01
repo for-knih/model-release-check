@@ -383,4 +383,16 @@ from .ai_versions import router as ai_versions_router
 app.include_router(ai_versions_router)
 from .shadow import router as shadow_router
 app.include_router(shadow_router)
+from .rollout import router as rollout_router
+app.include_router(rollout_router)
+from .ai_incidents import router as ai_incidents_router
+app.include_router(ai_incidents_router)
+from .ai_effectiveness import router as ai_effectiveness_router
+app.include_router(ai_effectiveness_router)
+from .qms_software import router as qms_software_router
+app.include_router(qms_software_router)
+from .migration_validation import router as migration_validation_router
+app.include_router(migration_validation_router)
+from .rehearsals import router as rehearsals_router
+app.include_router(rehearsals_router)
 security.install(app)

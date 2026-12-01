@@ -1,0 +1,17 @@
+"""Independent persisted validation-package integrity checks."""
+import json,sqlite3,hashlib,sys
+from pathlib import Path
+root=Path(sys.argv[1]);summary=json.loads((root/'summary.json').read_text(encoding='utf-8'));db=sqlite3.connect(root/'demo.db');db.row_factory=sqlite3.Row;checks={}
+checks['head_0025']=db.execute('select version_num from alembic_version').fetchone()[0]=='0025'
+failed=json.loads((root/'failed.json').read_text(encoding='utf-8'));passed=json.loads((root/'passed.json').read_text(encoding='utf-8'));boundary=next(t for t in failed['snapshot']['results'] if t['case_id']=='CUTOVER-ON')
+checks['actual_boundary_failure']=not boundary['passed'] and boundary['actual']['due_at']=='2026-11-25T10:00:00+09:00' and boundary['expected']['due_at']=='2026-11-26T10:00:00+09:00'
+checks['six_pass_after_new_revision']=len(passed['snapshot']['results'])==6 and all(t['passed'] for t in passed['snapshot']['results'])
+checks['three_requirements_traced']={t['requirement_id'] for t in passed['snapshot']['results']}=={'REQ-SW-DUE-001','REQ-SW-DUE-002','REQ-SW-DUE-003'}
+checks['weekend_holiday_due']=next(t for t in passed['snapshot']['results'] if t['case_id']=='WEEKEND-HOLIDAY')['actual']['due_at']=='2026-12-02T10:00:00+09:00'
+checks['missing_values_unconfirmed']=all(t['actual']=={'status':'unconfirmed','due_at':None} for t in passed['snapshot']['results'] if t['case_id'] in ('MISSING-RULE','MISSING-ANCHOR'))
+run=db.execute('select change_id,snapshot from ivd_sw_validation_runs where id=?',(summary['approved_run_id'],)).fetchone();decision=db.execute('select change_id,run_id,snapshot from ivd_sw_decisions where id=?',(summary['decision_id'],)).fetchone();frozen=json.loads(decision['snapshot']);file=json.loads((root/'validation-package.json').read_text(encoding='utf-8'))
+checks['decision_export_exact_snapshot']=frozen==file;checks['run_ids_match']=decision['run_id']==summary['approved_run_id'] and run['change_id']==decision['change_id']==summary['change_id'];checks['approved_candidate_matches']=json.loads(run['snapshot'])['configuration']['candidate']['id']==summary['approved_candidate_rule_id'];checks['separate_author_qa']=frozen['change']['creator']!=frozen['reviewer']
+checks['approval_once']=db.execute('select count(*) from ivd_sw_decisions').fetchone()[0]==1;checks['application_once']=db.execute('select count(*) from ivd_sw_applications').fetchone()[0]==1
+old=db.execute('select snapshot from ivd_reporting_deadlines where id=?',(summary['old_deadline_id'],)).fetchone();checks['old_deadline_preserved']=json.loads(old[0])['due_at']==summary['old_due_at']=='2026-11-24T10:00:00+09:00';new=db.execute('select snapshot from ivd_reporting_deadlines where case_id=?',(summary['new_case_id'],)).fetchone();checks['new_case_uses_candidate']=json.loads(new[0])['due_at']==summary['new_due_at']=='2026-11-26T10:00:00+09:00' and json.loads(new[0])['selected_rule_id']==summary['approved_candidate_rule_id']
+code=hashlib.sha256(Path('backend/qms_software.py').read_bytes()+Path('backend/ivd_reporting.py').read_bytes()).hexdigest();checks['actual_executed_source_hash']=summary['provenance']['code_sha256']==code
+result={'checks':checks,'passed':sum(checks.values()),'total':len(checks),'watermark':'가상 제품 · 내부 검증 예시'};(root/'verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8');print(json.dumps(result,ensure_ascii=False));assert all(checks.values())

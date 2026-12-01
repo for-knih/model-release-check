@@ -1522,3 +1522,747 @@ python scripts/verify_shadow.py
 SQL 집계는 정책·제품·시장·기간을 인가 후 필터링하고 기준 버전별로 분리합니다. 비교 지표 분모는 양쪽 성공 건수, 후보 실패율 분모는 실제 실행 건수입니다. 대기·한도 미실행·권한 취소는 별도 표시하고 실패를 누락 지표로 숨기지 않습니다. 최소 표본 미달은 판정 보류입니다.
 
 화면 `?shadow=1`, `?ai_versions=1` 및 실제 API JSON·SQL 예시, 상세 요구사항 표·ERD·3분 데모는 [섀도 평가 문서](docs/shadow.md)를 참고하세요. 테스트·분자/분모·전환 이력·미검증 범위는 `reports/shadow/validation.md`에 기록합니다. 실제 외부 모델 호출은 없으며 관리형 버전은 mock provider로 제한했습니다.
+
+## AI 품질 사고 추적과 재발 방지 (0022·0023)
+
+합성 데이터 · 모의 평가. 실제 현업 리뷰는 **리뷰 미실시**이며 실제 모델 호출은 하지 않습니다.
+제한 적용 배정은 요청 키와 계획 개정본으로 고정합니다. QA 필수 로트 항목 누락 확인 시
+동일 DB 잠금 경계에서 계획을 중단하고 대기 후보 작업을 취소합니다. 실행 중 결과는 업무
+초안에 넣지 않고 비교 기록으로 보존합니다. 중단 후 신규 요청은 기준 버전을 사용합니다.
+
+사고 영향 범위는 파일명·시각 추정 대신 배정 ID → 초안 ID → 항목 결정의 `draft_id` →
+확정본 ID·내보내기 ID를 따라갑니다. 같은 초안의 여러 이력은 표시하되 대상 수는 한 번
+계산합니다. 연결이 없는 결과는 `영향 범위 확인 필요`입니다. 범위 확정은 새 개정본을
+저장하며 이후 작업 완료·확정본 연결은 `new_discoveries`로 표시합니다. 검토자가 반영하기
+전에는 확정 범위를 바꾸지 않습니다.
+
+| 요구사항 | 구현 API / 검증 테스트 |
+|---|---|
+| 사고 등록·제품/시장 접근 분리 | `POST /ivd/ai-incidents`, `test_incident_scope_late_result_idempotency_close_and_permissions` |
+| 영향 대상 중복 방지·늦은 결과 | `POST /ai-incidents/{id}/scope`, 동일 테스트 |
+| 필수 누락 중단·기준 재배정·재생성 | `POST /rollout-assignments/{id}/reviews`, `test_stop_reassign_regenerate_and_regression_gate` |
+| 확정본·내보내기 원본 보존·정정 승인 | `test_exported_result_correction_preserves_original_and_late_links` |
+| 미완료 조치·신규 발견 종결 제한 | `POST /ai-incidents/{id}/close`, 첫 테스트 |
+| 사고 필수 회귀·수정 후보 평가 | `POST /ai-incident-targets/{id}/regression`, 두 번째 테스트 |
+| 근거 범위 검증·멱등 검토 | `POST /ai-incident-targets/{id}/reviews`, 첫 테스트 |
+
+```mermaid
+erDiagram
+  AIVersion ||--o{ Assignment : version
+  RolloutPlan ||--o{ PlanRevision : immutable
+  PlanRevision ||--o{ Assignment : pinned
+  Assignment ||--o| ImpactDraft : business_result
+  Assignment ||--o{ Regeneration : source_target_ids
+  ImpactDraft ||--o{ Target : unique_incident_draft
+  Incident ||--o{ ScopeRevision : frozen_targets_and_revisions
+  Incident ||--o{ Target : affected
+  Incident ||--o{ IncidentEvent : append_history
+  Target ||--o| Prevention : mandatory
+  Prevention }o--|| RegressionCase : expected_scope
+  Prevention }o--|| RegressionDataset : new_frozen_version
+  ImpactReview ||--o| ImpactReviewFinal : explicit_approval
+  ImpactReviewFinal ||--|| ChangeExport : preserved_snapshot
+```
+
+### API 예시
+
+아래 경로는 `/ivd` 접두어를 사용합니다. 인증은 기존 로컬 합성 계정의 Bearer 토큰을
+사용합니다. QA 권한과 제품·시장 할당을 서버에서 검사하며 일반 작성자·관리자는 QA
+권한을 자동으로 받지 않습니다. 사고 등록자 자신의 종결 승인은 기존 통제로 거부됩니다.
+
+```http
+POST /ivd/ai-incidents
+Authorization: Bearer <local-qa-token>
+Idempotency-Key: incident-hiv-001
+Content-Type: application/json
+
+{"product_id":"IVD-HIV-DEMO","market":"EU","version_id":"<candidate-id>","plan_revision_id":"<revision-id>","first_draft_id":"<draft-id>","error_type":"missing_impact","owner":"합성 조사 담당","due_date":"2026-12-10","reason":"필수 로트 적용 검토 누락","reviewer":"server-account"}
+```
+
+```http
+POST /ivd/ai-incidents/<incident-id>/scope
+Idempotency-Key: scope-001
+
+{"draft_ids":["<draft-id>"],"reason":"조사 범위 확정","reviewer":"server-account"}
+
+POST /ivd/ai-incident-targets/<target-id>/reviews
+Idempotency-Key: review-001
+
+{"state":"correction_needed","reason":"필수 영향 항목 누락","evidence_ids":["<allowed-revision-id>"],"reviewer":"server-account"}
+```
+
+- `GET /ai-incidents/{id}`: 확정 범위, 신규 발견, 원본·정정 이력, 회귀 링크, 수정 후보 평가 ID.
+- `POST /ai-incidents/{id}/investigation`: `observed_facts`, `cause_hypotheses`, `confirmed_cause`, `evidence_ids`, `capa_ids`. 원인 확정에는 근거 필수. 기존 CAPA API로 생성한 동일 제품·시장 CAPA를 연결합니다.
+- `POST /rollout-assignments/{id}/regenerate`: `request_id`로 기준 버전 작업을 멱등 생성. 원래 검토가 확정돼 있으면 원본 참조를 남긴 새 검토 개정본을 생성합니다.
+- `POST /ai-incident-targets/{id}/reviews`: `pending / correction_needed / no_impact / completed`; 이유·허용 근거 필수. 완료는 재생성 초안 또는 원본 참조가 있는 새 정정 확정본을 요구합니다.
+- `POST /ai-incident-targets/{id}/regression`: `feedback_id`, `parent_dataset_id`, `impact_item_ids`, `evidence_ids`, `reason`. QA 채택 피드백에서 기존 사례를 복사한 새 데이터셋 개정본을 동결합니다. 같은 대상의 중복 등록은 재사용합니다.
+- 기존 `/ai-release-policies`, `/ai-versions/{id}/evaluations` 사용. 사고 필수 사례 누락·실패·입력/근거 변경 시 후보 승인 게이트가 차단됩니다. 평가와 후보 활성화, 사고 종결은 별도 QA 행위입니다.
+- `POST /ai-incidents/{id}/close`: 미확정 신규 대상·미완료 재검토·미종결 CAPA·대기/실행 중 문제 버전 작업을 ID·사유로 반환합니다.
+- `GET /ai-incidents/{id}/export?format=json|markdown`: 합성 표시, 원본 연결, 범위 개정본, 정정/회귀/평가 이력.
+
+### 로컬 실행 및 3분 데모
+
+```bash
+python -m alembic upgrade head
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+# 별도 터미널 (기존 환경의 Python 의존성 설치 필요)
+python scripts/demo_ai_incidents.py
+python -m pytest tests/test_ai_incidents.py -q
+python -m pytest tests -q
+cd frontend
+npm run build
+```
+
+데모 스크립트는 `reports/incidents/demo-*/demo.db`에 별도 합성 DB를 만들고 실제 FastAPI
+라우트를 TestClient로 실행합니다. 기존 DB는 변경하지 않습니다. 큐 저장 작업은 기존
+`security.run_job` 워커 함수로 로컬 실행하며 외부 AI 키가 필요 없습니다.
+
+1. 0:00~0:45: 합성 HIV EU 설명서 요청, 사전 승인·섀도 기준을 통과한 조건부 모의 후보로
+   초안 두 개를 생성하고 한 결과를 QA 확정·내보냅니다. `[LIMITED-LOT]` 새 사례에서만
+   로트 항목을 누락하는 모의 오류입니다. 평가 뒤 후보 설정을 변경하지 않습니다.
+2. 0:45~1:30: QA 누락 확인으로 제한 적용 중단. 사고 범위에 미확정·확정 결과를 추가하고
+   다음 요청이 기준 버전으로 배정되는지 확인합니다. 화면 `?incidents=1`에서 신규 발견과
+   확정 범위, 당시 근거 원문·QA 결정을 확인합니다.
+3. 1:30~2:15: 기준 버전으로 재생성. 내보낸 결과는 새 개정본으로 QA 승인하고 원본 파일의
+   SHA-256 및 바이트가 보존되는지 검사합니다.
+4. 2:15~3:00: QA 채택 실패 사례를 새 데이터셋의 필수 사례로 등록하고 실패 후보 차단,
+   수정 후보 통과를 확인합니다. 별도 QA가 사고를 종결하고 Markdown·JSON을 내보냅니다.
+
+실행 결과는 `summary.json`, `incident-report.json`, `incident-report.md`,
+`original-export.json`, `corrected-final.json`, `corrective-evaluation.json`입니다.
+이 데모의 평가는 구조·ID 범위의 모의 회귀 평가입니다. 설명의 의미 적합성은 자동 정확도로
+계산하지 않으며 QA의 합성 판단을 별도로 표시합니다.
+
+제한 적용 및 사고 상태 전이:
+
+```mermaid
+stateDiagram-v2
+  [*] --> draft
+  draft --> active: 별도 QA 시작 승인·필수 회귀·섀도 통과
+  active --> active: 최소 표본·품질 확인 후 새 계획 개정본 확대
+  active --> stopped: QA 필수 영향 항목 누락 확정 또는 수동 중단
+  stopped --> investigating: 품질 사고 등록
+  investigating --> investigating: 범위 새 개정본·신규 발견·정정·회귀 평가
+  investigating --> closed: 별도 QA 종결·미완료 및 신규 대상 없음
+```
+
+처음부터 존재하던 모든 제한 적용 기능을 완료한 것으로 가정하지 않습니다. 이번 최소 연결은
+`impact_draft` 업무 범위, 모의 추론 설정, 하나의 활성 계획 슬롯을 사용합니다. 중단 후 슬롯을
+예약한 채 영향 대상 재검토를 진행합니다. 중단 계획의 자동 종료·슬롯 재개방은 이번 범위에
+포함하지 않습니다. 운영 인증/MFA, 실제 외부 모델, Redis 워커 배포, PostgreSQL 동시 잠금은
+별도 환경 검증이 필요합니다.
+
+데모를 화면에서 조회하려면 생성된 경로를 선택해 API를 실행합니다(기존 8000 프로세스가
+있으면 먼저 종료). 로컬 합성 QA 토큰은 `synthetic-release-qa`, 별도 종결 QA 역할이 있는
+작성자 토큰은 `synthetic-release-author`입니다. 실제 인증용 토큰으로 사용하지 않습니다.
+
+```bash
+# POSIX 예시; PowerShell에서는 $env:DATABASE_URL = 'sqlite:///reports/incidents/demo-<id>/demo.db'
+DATABASE_URL=sqlite:///reports/incidents/demo-<id>/demo.db SECURITY_MODE=enforce APP_ENV=local python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+python scripts/verify_ai_incidents.py reports/incidents/demo-<id>
+```
+
+프런트엔드 `?incidents=1`에서 사고 등록, 영향 대상 확정, 조사·CAPA 연결, QA 재검토,
+기준 버전 재생성 작업 등록, 필수 회귀 등록, 보고서 내보내기를 제공합니다. 작업 등록 후
+실행은 기존 워커 함수를 사용합니다. 스크립트 데모는 워커 실행까지 자동으로 수행합니다.
+
+종결한 사고에 추가 연결이 발견되면 `POST /ai-incidents/{id}/reopen`에 검토 사유와 멱등 키를
+보내 명시적으로 재개한 뒤 새 범위 개정본을 확정합니다. 기존 범위와 종결 이벤트는 보존됩니다.
+이번 구현의 상세 변경 파일·검증 규칙·데모 ID·미검증 항목은 `docs/AI_INCIDENT_REPORT.md`,
+최종 전체 테스트 결과는 `reports/incident-regression-final.txt`에 있습니다.
+
+## AI 품질 사고 CAPA 효과성 평가 · 재발 감시 (0024)
+
+**합성 데이터 · 내부 검토 기준 예시**. 이 기능의 평가 대상은 AI가 생성한 변경 영향평가
+초안의 품질입니다. 기존 제품 불만/유통 수량을 분모로 쓰는 효과성 평가와 별도로 저장하며,
+기존 CAPA 조치·실행 증빙·변경 연결·권한·감사 이력을 재사용합니다. 회귀 테스트를 통과해도
+관찰 평가가 대기 또는 미달이면 CAPA를 종결할 수 없습니다.
+
+### 집계 단위와 판정 규칙
+
+- 평가 단위는 **`변경 요청 ID + 시장`**입니다. 같은 요청에서 생성한 여러 초안·작업 재시도와
+  재생성 개정본은 한 단위로 집계합니다. 버전이 고정된 `Assignment`와 완료된 업무 초안의
+  참조를 사용합니다. 비교 전용 섀도 결과와 업무 초안이 없는 작업은 포함하지 않습니다.
+- 제품·시장·수정 버전 ID가 모두 같고 초안 작업 등록 시각이 관찰 구간 **`[시작, 종료)`**에
+  들어가는 자료만 선택합니다. 모든 비교는 시간대가 있는 UTC 시각으로 정규화합니다.
+- 단위 안의 가장 최근 QA 판정을 대표값으로 선택합니다. 정렬은 **QA 결정 시각 → QA 개정 번호
+  → QA ID**의 내림차순입니다. QA ID는 같은 시각의 동률을 일관되게 해소할 뿐 관계 추정에
+  사용하지 않습니다. 최신 판정이 `hold`이면 미검토로 계산합니다.
+- 관찰 종료 뒤 늦게 완료/정정된 QA 판정도 해당 관찰 구간의 초안에 대한 새 평가에는 반영합니다.
+  이미 확정한 평가에는 당시 대상 요청·배정·초안·대표 QA ID/개정본·근거를 그대로 보존합니다.
+- 새 관리형 일반 작업, 직접 초안 생성과 섀도 업무용 초안에도 배정 참조를 기록해 제한 적용
+  작업 외의 수정 버전 초안도 추적합니다. 과거 참조 없는 데이터를 추정해서 만들어 넣지 않습니다.
+
+```text
+대상 요청 수 = 관찰 구간에 포함된 서로 다른 (변경 요청 ID, 시장)의 수
+QA 완료 수 = 대표 QA 판정이 pass 또는 error인 단위 수
+미검토 수 = 대상 요청 수 - QA 완료 수
+동일 오류 확인 수 = 대표 QA가 error이며 대상 오류 유형을 확인한 단위 수
+재발률 = 동일 오류 확인 수 / QA 완료 수
+```
+
+분모가 0이면 `null / 산출 불가`입니다. 종료 전 또는 최소 QA 건수 미달이면 `평가 대기`입니다.
+종료 시각에 도달하고 표본이 충족되면 기준과 비교합니다. 기준 예시는 최소 QA 5건,
+재발률 0%이며 법정·제품 성능 기준이 아닙니다.
+
+QA의 필수 영향 항목 누락 재발은 관찰 중에도 `(계획 계열, 업무 단위, 오류 유형)`의 유일한
+재검토 항목을 생성해 사고에 연결합니다. 해당 배정에 활성 제한 적용 후보 계획이 있으면
+기존 중단 절차에도 연결합니다. 평가/QA 재시도로 같은 재검토 항목을 중복 생성하지 않습니다.
+
+### API·DB와 승인
+
+| 요구사항 | API / 근거 테스트 |
+|---|---|
+| 사고에 연결된 CAPA 생성 | `POST /ai-incidents/{id}/capas`, 기존 Capa 모델 재사용 |
+| 계획 등록·개정·관찰 전 QA 확정 | `POST /capas/{id}/ai-effectiveness-plans`, `POST /ai-effectiveness-plans/{id}/confirm`; `test_plan_boundaries_scope_and_missing_values` |
+| 분모 0·시간 경계·범위 제외 | `GET /ai-effectiveness-plans/{id}`; 위 테스트 및 전체 시나리오 테스트 |
+| 재시도/재생성 중복 제외 | `test_effectiveness_wait_failure_rework_pass_frozen_qa_and_close_retry` |
+| 필수 누락의 재발 재검토·중복 방지 | 기존 `/rollout-assignments/{id}/reviews`에 연결; 같은 테스트 |
+| 원본 평가 보존·QA 정정·오래된 근거 거부 | 같은 테스트의 실패 결과 보존 및 통과 결과 QA 개정 이후 종결 거부 |
+| 재조치·새 기간·멱등 종결 | `POST /capas/{id}/actions`, 실행 확인 API 재사용, `POST /capas/{id}/ai-effectiveness-close`; 같은 테스트 |
+| 제품·시장별 조회/내보내기 제한 | 두 테스트의 다른 시장 404 확인 |
+
+새 테이블은 `ivd_ai_effectiveness_plans`, `ivd_ai_effectiveness_results`,
+`ivd_ai_effectiveness_recurrences`, `ivd_ai_effectiveness_closures`입니다. 일반 CAPA의
+제품·시장 및 조치 이력을 재사용합니다. 계획은 CAPA별 증가하는 개정 번호를 갖고 부모 계획과
+변경 사유를 남깁니다. 확정한 기준을 덮어쓰는 수정 API는 제공하지 않습니다.
+
+```mermaid
+erDiagram
+    Incident ||--o{ Capa : stored_capa_ids
+    Capa ||--o{ CapaAction : execution_evidence
+    Capa ||--o{ AIPlan : versioned_observation
+    AIVersion ||--o{ AIPlan : fixed_version
+    VersionEvaluation ||--o{ AIPlan : mandatory_regression
+    AIPlan ||--o{ AIResult : frozen_units_and_qa_revisions
+    AIPlan ||--o{ Recurrence : incident_and_stop_links
+    Assignment ||--o{ RolloutReview : append_qa_revisions
+    ImpactReview ||--o{ Assignment : business_request
+    AIResult ||--o| Closure : explicit_qa_decision
+    Capa ||--o| Closure : unique_capa
+```
+
+등록·확정·평가·종결은 서버의 QA 권한과 제품·시장 할당을 검사합니다. 기존 권한 통제에 따라
+계획 작성자는 자신의 확정을 승인할 수 없고, CAPA 작성자의 자기 종결도 거부합니다. 조치 작성과
+별도 QA 실행 확인도 분리합니다. 계획 확정은 서버 시각 기준 관찰 시작 전이어야 하며 클라이언트가
+`as_of`를 지정해 종료 시점을 앞당길 수 없습니다. 종결 트랜잭션에서 최신 계획·필수 조치·회귀 근거·
+현재 대표 QA와 선택한 확정 결과를 재확인합니다. QA 변경, 신규 계획 및 종결은 기존 잠금과
+트랜잭션 경계를 사용합니다. 종결 요청의 같은 멱등 키는 기존 결정을 반환하고 다른 본문은 409입니다.
+
+```http
+POST /ivd/capas/<capa-id>/ai-effectiveness-plans
+Authorization: Bearer <local-author-with-qa-role>
+Content-Type: application/json
+
+{"incident_id":"<incident-id>","version_id":"<fixed-version-id>","evaluation_id":"<regression-evaluation-id>","parent_id":null,"error_type":"missing_impact","observation_start":"2026-12-02T00:00:00+00:00","observation_end":"2026-12-09T00:00:00+00:00","minimum_reviews":5,"maximum_recurrence_rate":0,"owner":"합성 QA 담당","reason":"필수 로트 적용 누락 재발 감시","reviewer":"server-account"}
+
+POST /ivd/ai-effectiveness-plans/<plan-id>/confirm
+Idempotency-Key: confirm-plan-001
+Authorization: Bearer <separate-local-qa>
+
+{"reason":"관찰 시작 전 필수 회귀·기준 확인","reviewer":"server-account"}
+
+POST /ivd/ai-effectiveness-plans/<plan-id>/evaluate
+Authorization: Bearer <local-qa>
+
+{"reason":"대상 요청과 대표 QA를 확인해 결과 확정","reviewer":"server-account"}
+```
+
+평가 응답의 `snapshot.metrics` 예시:
+
+```json
+{"target_request_count":5,"qa_completed_count":5,"unreviewed_count":0,"recurrence_count":1,"recurrence_denominator":5,"recurrence_rate":0.2,"status":"failed","status_label":"기준 미달"}
+```
+
+```http
+POST /ivd/capas/<capa-id>/ai-effectiveness-close
+Idempotency-Key: close-capa-001
+Authorization: Bearer <separate-local-qa>
+
+{"result_id":"<latest-passed-result-id>","reason":"필수 조치·필수 회귀·관찰 근거 확인","reviewer":"server-account"}
+```
+
+기존 `/capas/{id}/close`는 AI 관찰이 연결된 열린 CAPA의 효과성 검사를 우회할 수 없습니다.
+필수 조치 미완료, 연계 변경 진행, 관찰 대기/미달, 최신 QA·회귀 근거가 반영되지 않은 경우
+차단 ID와 이유를 응답합니다. `GET /capas/{id}/ai-effectiveness/export?format=json|markdown`
+및 기존 사고 내보내기에 사고 → CAPA → 수정 버전 → 효과성 평가 → 종결 결정이 포함됩니다.
+
+### 실행·마이그레이션·3분 데모
+
+```bash
+python -m alembic upgrade head
+python -m pytest tests/test_ai_effectiveness.py -q -p no:cacheprovider
+python -m pytest tests -q -p no:cacheprovider
+python scripts/demo_ai_effectiveness.py
+python scripts/verify_ai_effectiveness.py reports/ai-effectiveness/demo-<id>
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+cd frontend
+npm run build
+```
+
+생성 경로는 `reports/ai-effectiveness/demo-*/`입니다. 데모는 별도 합성 DB에 실제 API와 기존
+워커 함수를 실행합니다. 장기간 관찰을 기다리지 않도록 테스트 프로세스에서 서버 시계를 주입해
+과거의 합성 관찰 기간을 진행합니다. 일반 API에는 시계 변경 또는 종료일 우회 기능이 없습니다.
+감사 등록 시각은 실제 실행 시각이며 합성 업무 시각과 구분합니다. 실제 외부 모델 호출은 없습니다.
+
+1. **0:00~0:45**: 가상 HIV 설명서 변경의 필수 로트 누락 사고 → CAPA와 필수 조치 → 필수 회귀를
+   통과한 수정 버전 → 관찰 계획 QA 사전 확정 → 별도 QA의 실행 증빙 확인.
+2. **0:45~1:20**: 관찰 중 QA 완료 **3건, 재발 0건**에서 평가 대기 및 종결 제한 확인.
+   같은 변경 요청의 재시도 초안을 추가해도 분모가 늘지 않는지 확인.
+3. **1:20~2:00**: 기간 종료 시 QA **5건, 재발 1건 = 20%**로 기준 미달.
+   중복 없는 재발 재검토 항목과 원래 사고를 조회. QA 정정은 새 판정 개정본으로 저장하며
+   실패한 확정 결과가 그대로 남는지 확인.
+4. **2:00~3:00**: 재조치와 새 관찰 계획 개정본 확정 → 새 기간 QA **5건, 재발 0건 = 0%** →
+   QA가 최신 근거로 CAPA 종결. 같은 종결 요청 재전송 시 결정 ID가 하나인지 확인.
+
+`?ai_effectiveness=1` 화면에서 계획별 분자·분모·미검토, 조치 실행 증빙, 회귀 결과와 관찰 결과,
+대표 QA 개정본, 재발 항목 및 초기/재평가를 비교합니다. 합성 QA 토큰은 기존 데모와 같이
+`synthetic-release-qa`이며 계획 제안/조치 등록은 `synthetic-release-author`를 사용합니다.
+선택한 데모 DB를 `DATABASE_URL=sqlite:///reports/ai-effectiveness/demo-<id>/demo.db`로 API에
+연결하세요. 실제 현업 리뷰는 **리뷰 미실시**입니다.
+
+## QMS 소프트웨어 변경 검증 패키지 (0025)
+
+**가상 제품 · 내부 검증 예시**. 첫 적용 범위는 초기 보고 검토 건의 보고 기한 산정 규칙입니다.
+기존 `ivd_reporting.calculate_deadline`과 규칙·휴일 달력·기한 개정본, 제품·시장 권한,
+QA 역할, 감사 이벤트를 재사용합니다. 기존 환불 모델의 요구사항은 환불 정책과 결합돼 있어,
+소프트웨어 검증용 요구사항은 제품·시장별 안정적인 ID/버전으로 별도 저장했습니다.
+
+이번 자동 검증 프로파일은 가상 **1영업일 → 2영업일**, 적용 시작일 **2026-11-24**,
+휴일 **2026-11-30(월)**, 시간대 **Asia/Seoul**입니다. 일반 법정 보고 기한을 제시하는 기능이
+아닙니다. 다른 변경은 해당 변경에 맞는 자동 사례/기대값 프로파일을 추가해 검증해야 합니다.
+
+| 요구사항 ID · 버전 | 필수 검증 조건 | 자동 사례 | 근거 pytest |
+|---|---|---|---|
+| REQ-SW-DUE-001 v1 | 시작일 직전에는 기준, 당일부터 신규 건에는 후보 사용 | CUTOVER-BEFORE, CUTOVER-ON, WEEKEND-HOLIDAY | `test_qms_failed_cutover_new_revision_qa_apply_and_preserved_deadline` |
+| REQ-SW-DUE-002 v1 | 기존 확정 기한 ID·개정본·산정 근거 보존 | PRESERVE-CONFIRMED | 같은 테스트의 기존 API·새 API/DB 보존 검사 |
+| REQ-SW-DUE-003 v1 | 규칙 또는 기산 일시 누락 시 미확정, 기한 null | MISSING-RULE, MISSING-ANCHOR | 같은 테스트 및 기존 `test_ivd_reporting.py` |
+| 승인 증빙 일치 | 미실행·실패·이전 후보 증빙·변경된 규칙 차단 | 부분 실행, 이전 run_id, 후보 변조 | 위 테스트 및 `test_qms_candidate_drift_and_run_idempotency` |
+| 별도 QA·멱등 | 자기 승인 거부, 같은 승인/적용 재전송은 기존 ID | QA 역할/작성자 비교·유일 전환 | 첫 테스트 |
+
+### 실제 실행 증빙과 승인
+
+`POST /software-changes/{id}/runs`는 클라이언트가 올린 pass 값을 저장하는 API가 아닙니다.
+서버가 실제 규칙 선택과 기존 기한 계산 함수를 호출하고, 고정 날짜·가상 달력·등록한 기존
+확정 기한으로 기대값/실제값을 비교합니다. 각 실행에는 실행 ID, 사례 ID, 요구사항 ID,
+코드 HEAD 커밋 SHA, 실제 실행 소스 SHA-256, 후보/기준/달력 개정본, 실행자와 시각을 저장합니다.
+실행 방식은 `server-contract-tests-v1`이며 별도 pytest 통합 테스트도 실행합니다.
+
+현재 작업에는 미커밋 변경이 있으므로 HEAD만으로 실행 소스를 주장하지 않습니다.
+`working_tree_note`와 두 실행 파일(`qms_software.py`, `ivd_reporting.py`)의 바이트 해시를 함께
+저장하고, 실행 이후 코드나 후보 규칙이 바뀌면 재검증을 요구합니다. 실제 pytest 결과는
+`reports/qms-targeted-final.txt`, 전체 결과는 `reports/qms-regression.txt`에 남깁니다.
+
+- 새 후보는 기존 변경을 덮어쓰지 않고 새 변경 개정본으로 등록합니다.
+- 필수 사례가 미실행/실패이면 API와 화면에 요구사항 ID·사례 ID·사유를 반환합니다.
+- 이전 후보 실행을 다른 후보 승인 근거로 사용할 수 없습니다. 확정 시 규칙/달력과 실행 코드
+  해시를 재확인하며 검토 중 후보·증빙이 바뀌면 409입니다.
+- 작성자와 다른 QA가 승인/보류합니다. 관리자는 QA 권한을 자동으로 받지 않습니다.
+  수동 검토에는 기록자·시각·사례 ID·기준/후보 근거 ID·사유를 남기며 자동 실패를 덮어쓰지 않습니다.
+- QA 승인과 규칙 적용은 각각 기록합니다. 적용 시 현재 범위 epoch·최신 QA 결정·승인 근거를
+  재확인하고, 같은 멱등 키의 승인/적용은 이력을 중복 생성하지 않습니다.
+- 적용 이력에는 승인 당시 규칙/달력을 동결합니다. 새 건은 시스템 등록 시각을 규칙의 시간대로
+  변환한 **현지 등록 날짜**로 적용 시작일을 판단합니다. 기산 일시는 별도로 기존 계산기에 전달합니다.
+- 기존 확정 초기 기한은 자동 재계산하지 않습니다. 기존 수동 기한 API도 활성 소프트웨어 검증
+  정책을 우회해 확정 기한을 바꿀 수 없습니다. 후속 보고 기한은 기존 별도 검토 흐름을 유지합니다.
+- 승인 당시 패키지는 `/software-decisions/{id}/export`에서 고정 스냅샷으로 받습니다.
+  현재 진행 상태인 `/software-changes/{id}/export`와 구분합니다.
+
+```mermaid
+erDiagram
+    SWRequirement ||--o{ SWChange : requirement_id_version_snapshots
+    ReportingRule ||--o{ SWChange : baseline_candidate
+    SWChange ||--o{ SWRun : actual_contract_execution
+    SWChange ||--o{ SWManual : reviewer_evidence
+    SWRun ||--o{ SWDecision : frozen_test_evidence
+    SWDecision ||--o| SWApplication : separate_qa_application
+    SWSetting ||--o{ SWApplication : scope_epoch_history
+    ReportingCase ||--o{ ReportingDeadline : immutable_revisions
+    SWApplication ||--o{ ReportingDeadline : applied_rule_snapshot
+```
+
+### API 예시
+
+모든 아래 경로는 `/ivd` 접두어입니다. 기존 Bearer 인증과 제품·시장 할당을 적용합니다.
+
+```http
+POST /ivd/software-changes
+Authorization: Bearer <local-author>
+Content-Type: application/json
+
+{"product_id":"IVD-HIV-DEMO","market":"KR","baseline_rule_id":"<rule-v1-id>","candidate_rule_id":"<rule-v2-id>","effective_from":"2026-11-24","feature":"reporting_initial_deadline","reason":"1영업일에서 2영업일로 변경 검증","preservation_case_ids":["<confirmed-case-id>"],"reviewer":"server-account"}
+
+POST /ivd/software-changes/<change-id>/runs
+Idempotency-Key: validation-run-001
+
+{"case_ids":["CUTOVER-BEFORE","CUTOVER-ON","WEEKEND-HOLIDAY","PRESERVE-CONFIRMED","MISSING-RULE","MISSING-ANCHOR"],"reviewer":"server-account"}
+```
+
+`GET /software-changes/{id}`의 `gate`에 승인 가능 여부, 요구사항별 차단 사유,
+최신 검토 토큰과 범위 epoch가 있습니다.
+
+```http
+POST /ivd/software-changes/<change-id>/decisions
+Authorization: Bearer <separate-local-qa>
+Idempotency-Key: qa-decision-001
+
+{"run_id":"<run-id>","expected_token":"<gate-review-token>","choice":"approve","reason":"필수 요구사항과 실행 증빙 확인","reviewer":"server-account"}
+
+POST /ivd/software-changes/<change-id>/apply
+Authorization: Bearer <separate-local-qa>
+Idempotency-Key: rule-apply-001
+
+{"decision_id":"<approved-decision-id>","expected_epoch":0,"reason":"승인한 개정본 적용","reviewer":"server-account"}
+```
+
+- `POST /software-changes/{id}/versions`: `candidate_rule_id`, `reason`으로 새 후보 검증 개정본.
+- `POST /software-changes/{id}/manual-reviews`: `case_ids`, `evidence_rule_ids`, `reason`.
+- 신규 `/reporting-cases`는 검증된 적용 이력이 있으면 초기 기한을 자동 산정합니다.
+- `POST /reporting-cases/{id}/validated-deadline`: 기존 확정 기한 보존 또는 승인된 규칙 산정.
+- `GET /software-decisions/{id}/export?format=json|markdown`: 승인 당시 고정 패키지.
+- `GET /software-changes/{id}/export?format=json|markdown`: 현재 요구사항·실행·결정·적용 추적표.
+
+### 마이그레이션·실행과 3분 데모
+
+```bash
+python -m alembic upgrade head
+python -m pytest tests/test_qms_software.py tests/test_ivd_reporting.py -q -p no:cacheprovider
+python -m pytest tests -q -p no:cacheprovider
+python scripts/demo_qms_software.py
+python scripts/verify_qms_software.py reports/qms-software/demo-<id>
+# 생성한 DB를 선택한 뒤 기존 API를 실행
+# PowerShell: $env:DATABASE_URL='sqlite:///reports/qms-software/demo-<id>/demo.db'
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+cd frontend
+npm run build
+```
+
+별도 합성 DB에 실제 API/마이그레이션/자동 테스트를 실행합니다. AI 키나 외부 전송은 필요 없습니다.
+화면 `?software_validation=1`에서 `synthetic-qms-author`(변경 작성자), `synthetic-qms-qa`(별도 QA)
+합성 계정을 사용합니다. 실제 인증용으로 사용하지 않습니다.
+
+1. **0:00~0:45**: 기준 v1=1영업일, 후보 v2=2영업일. 변경 적용 시작일은 11/24지만 후보가
+   11/25부터 적용되게 등록된 오류를 확인합니다. 자동 `CUTOVER-ON`은 실제 기한 **11/25**, 기대
+   **11/26**으로 실패하며 REQ-SW-DUE-001로 QA 승인 제한을 표시합니다.
+2. **0:45~1:30**: 후보 규칙 v3의 시작일을 11/24로 수정하고 새 변경 개정본을 생성합니다.
+   이전 실행 증빙 재사용과 일부 테스트만 실행한 승인이 거부되는지 확인합니다.
+3. **1:30~2:15**: 실제 자동 사례 **6/6 통과**. 주말·가상 월요일 휴일을 건넌 금요일 11/27의
+   2영업일 기한은 **12/02 10:00 KST**입니다. 규칙/기산 일시 누락은 기한 미확정입니다.
+   작성자의 자기 승인은 거부하고 별도 QA가 승인·적용합니다.
+4. **2:15~3:00**: 새 건의 기한 **11/26 10:00 KST**와 기존 확정 건 **11/24 10:00 KST**를
+   비교합니다. 기존 기한 ID/개정본/산정 근거가 보존되고 동일 승인/적용 재전송 시 이력이
+   하나인지 확인한 뒤 승인 당시 Markdown·JSON 패키지를 내려받습니다.
+
+산출물: `validation-package.md`, `validation-package.json`, `failed.json`, `missing.json`,
+`passed.json`, `decision.json`, `application.json`, `old_deadline.json`, `new_case.json`,
+`summary.json`, `verification.json`. 실제 현업 검토는 **리뷰 미실시 · 합성 QA 계정 시연**입니다.
+
+## 데이터 마이그레이션 사전 검증과 전환 후 대사 (0026)
+
+**가상 제품 · 데이터 전환 검증 예시**. 실제 업무/운영 DB에 접속하는 기능이 아닙니다.
+서버가 등록한 `reports/migration-sandboxes/<UUID>/` 아래 별도 합성 SQLite DB만 처리합니다.
+웹 API는 DB URL이나 파일 경로를 입력받지 않습니다.
+
+현재 스키마에는 이미 `ReportingDeadline.rule_id`와 산정 스냅샷이 있으므로 이를 덮어쓰지
+않습니다. 0026은 기한 개정본별 검증된 과거 근거를 1:1 자식 테이블
+`ivd_deadline_provenance`에 추가합니다. `rule_revision_id`, `basis_revision_id`,
+`evidence_revisions`, 검토 상태·사유를 기록합니다. 기존 FK/아카이브 규칙/근거 개정본을
+대조할 수 있는 경우만 연결합니다. 자료가 없으면 ‘과거 산정 근거 확인 필요’이며 기존 확정
+기한·상태·원문 JSON·원래 rule_id는 그대로 둡니다. 최신 규칙을 추측 연결하거나 재계산하지 않습니다.
+
+### 요구사항·테스트 추적
+
+| 요구사항 | 검증 | 근거 테스트 |
+|---|---|---|
+| REQ-MIG-001 원본 읽기 전용 | SQLite mode=ro + query_only, 사전/사후 파일 SHA-256 일치 | `test_migration_preflight_row_mismatch_unknown_rule_restore_and_retry` |
+| REQ-MIG-002 확정 기한·상태·승인/증빙 보존 | ID 기반 행 비교, 기존 열 전체/참조 카탈로그 SQL 대조 | 같은 테스트와 독립 `verify_data_migration.py` |
+| REQ-MIG-003 불명확 과거 근거 | 규칙 미확인 확정 건의 기한 유지, 새 참조 null/확인 필요 | 같은 테스트 |
+| REQ-MIG-004 불일치/참조 유실 시 제한 | 변경 기한·깨진 증빙·승인 참조·삭제 행 검출 | 위 테스트 및 `test_broken_approval_reference_and_record_loss_block_transition` |
+| REQ-MIG-005 재실행 안전 | Alembic head 재적용, 기한별 유일 메타데이터, 동일 대사/복구/승인 재사용 | 첫 테스트 |
+| REQ-MIG-006 실제 복원 | target DB → backup DB → 별도 restored DB, 재대사와 파일 해시 | 첫 테스트 및 독립 SQL 검증 |
+| REQ-MIG-007 신규 건 규칙 | 별도 복사 DB/프로세스에서 실제 FastAPI 신규 건 등록 | 대사 결과 `new_case_api`와 두 테스트 |
+| REQ-MIG-008 권한·별도 QA | 제품/시장 검사, 작성자 자기 승인 거부, 미확인 ID 명시적 검토 | 첫 테스트 |
+
+기준 합성 DB는 **0025**로 실제 생성합니다. 확정 기한 3건(규칙 확인 2건 + 미확인 1건),
+기한 미확정 1건, 합계 4건을 만듭니다. 규칙/산정 증빙/보고 판단 ID와 과거 QMS 검증·승인·
+적용 이력도 저장합니다. 원본의 QA 이력은 ‘합성 이전 이력’이며, 전환 QA 결정은 실제 API로
+작성자와 별도 합성 QA 계정이 실행합니다. 현업 리뷰는 미실시입니다.
+
+### 전환·대사·복구 구조
+
+```mermaid
+erDiagram
+    ReportingDeadline ||--o| DeadlineProvenance : unique_deadline_id
+    ReportingRule ||--o{ DeadlineProvenance : verified_historical_revision
+    ReportingBasis ||--o{ DeadlineProvenance : archived_basis_revision
+    SWChange ||--o{ Sandbox : existing_validation_package
+    Sandbox ||--o{ Inspection : readonly_before_manifest
+    Inspection ||--o{ Reconciliation : row_and_reference_comparison
+    Reconciliation ||--o{ Recovery : actual_backup_restore
+    Reconciliation ||--o{ TransitionDecision : qa_review
+    Recovery ||--o{ TransitionDecision : restoration_evidence
+```
+
+대사 상태는 **보존 / 예상된 변경 / 확인 필요 / 불일치**입니다. ‘예상된 변경’은 기한 변경이
+아니라 검증된 참조 자식 행의 추가를 의미합니다. 원래 기한·상태·근거 JSON은 별도로 동일성을
+검사합니다. 복원 대사에서는 같은 메타데이터도 보존 상태로 확인합니다.
+
+사전 목록과 전환 결과에는 시장별 건수, 원본 건/기한 ID·개정본, 확정/미확정 상태,
+원래 rule_id, 규칙·증빙 카탈로그, 보고 판단/보고서/제출 참조와 QMS 실행→승인→적용 참조를
+기록합니다. 불일치는 원본 ID·필드·기대값·실제값을 보존합니다.
+
+새 필드는 자식 테이블에 추가해 기존 부모 테이블의 역사적 마이그레이션 정의를 바꾸지 않습니다.
+`migration_v0026.py`는 0026의 고정된 참조 대조 함수이며 기한 계산기를 호출하지 않습니다.
+새 업무 기한에는 ORM flush 후 같은 메타데이터를 생성합니다. 복원·대사는 실제 DB 파일을
+사용하고, 데이터가 있는 0026 증빙 테이블의 다운그레이드는 기록 보존을 위해 제한합니다.
+
+### 대사용 SQL 예시 (SQLite)
+
+```sql
+ATTACH DATABASE 'source.db' AS before_db;
+-- 실제 검증기는 같은 ID의 모든 기존 열을 비교합니다. 아래는 핵심 기한 표시 예시입니다.
+SELECT b.id AS deadline_id,
+       json_extract(b.snapshot, '$.due_at') AS expected_due,
+       json_extract(a.snapshot, '$.due_at') AS actual_due
+FROM before_db.ivd_reporting_deadlines b
+LEFT JOIN main.ivd_reporting_deadlines a ON a.id = b.id
+WHERE a.id IS NULL
+   OR a.case_id IS NOT b.case_id
+   OR a.version IS NOT b.version
+   OR a.rule_id IS NOT b.rule_id
+   OR a.snapshot IS NOT b.snapshot;
+
+-- 깨진 증빙 ID 확인
+SELECT c.id AS case_id, proof.value AS broken_evidence_id
+FROM ivd_reporting_cases c, json_each(c.evidence_ids) proof
+LEFT JOIN ivd_evidence e ON e.id = proof.value
+WHERE e.id IS NULL OR e.product_id IS NOT c.product_id;
+
+-- 산정 승인 원본 참조 확인
+SELECT d.id AS deadline_id,
+       json_extract(d.snapshot, '$.calculation_decision_id') AS decision_id
+FROM ivd_reporting_deadlines d
+LEFT JOIN ivd_reporting_decisions r
+ ON r.id = json_extract(d.snapshot, '$.calculation_decision_id')
+WHERE json_extract(d.snapshot, '$.calculation_decision_id') IS NOT NULL
+  AND (r.id IS NULL OR r.case_id IS NOT d.case_id);
+```
+
+`verify_data_migration.py`는 서비스 대사 함수를 재호출하는 대신 `ATTACH`와 `LEFT JOIN` SQL로
+12개 원본 테이블을 독립 비교하고, 복원 DB와 새 근거 테이블도 직접 비교합니다.
+
+### API·실행·복구 명령
+
+```bash
+python -m alembic upgrade head
+python -m pytest tests/test_migration_validation.py tests/test_qms_software.py -q -p no:cacheprovider
+python -m pytest tests -q -p no:cacheprovider
+python scripts/demo_data_migration.py
+python scripts/verify_data_migration.py reports/data-migration/demo-<id>
+```
+
+데모가 출력한 `summary.json`의 `control_database`를 `DATABASE_URL`로 지정해 기존 API를
+실행합니다. 화면은 `?migration_validation=1`입니다. source/target/backup/restored DB 파일은
+합성 테스트 저장소에 두며 Git에서 제외합니다. 공개 다운로드 경로에 저장하지 않습니다.
+
+아래 API는 `/ivd` 접두어, 기존 Bearer 인증, 작성자/QA 역할 및 제품·시장 할당을 적용합니다.
+
+```http
+POST /ivd/migration-sandboxes/<sandbox-id>/preflight
+Authorization: Bearer synthetic-qms-author
+Content-Type: application/json
+
+{"reviewer":"server-account","reason":"원본을 수정하지 않는 사전 점검"}
+
+POST /ivd/migration-sandboxes/<sandbox-id>/migrate
+Authorization: Bearer synthetic-qms-author
+
+{"reviewer":"server-account","reason":"별도 테스트 DB에 Alembic 0026 적용"}
+
+POST /ivd/migration-sandboxes/<sandbox-id>/reconcile
+Authorization: Bearer synthetic-qms-qa
+
+{"reviewer":"server-account","reason":"ID별 기한·상태·규칙·승인·증빙 대조"}
+```
+
+복구 실행 명령 예시:
+
+```bash
+curl -X POST http://127.0.0.1:8000/ivd/migration-sandboxes/<sandbox-id>/recover \
+  -H 'Authorization: Bearer synthetic-qms-qa' -H 'Content-Type: application/json' \
+  -d '{"reviewer":"server-account","reason":"실제 백업을 별도 DB에 복원하고 재대사"}'
+```
+
+복구 API는 등록된 target DB의 현재 상태가 최신 대사와 같은지 확인한 뒤, 고유 파일명으로
+백업과 복원 DB를 각각 생성합니다. 같은 근거의 재요청은 기존 실제 실행 결과를 반환합니다.
+성공 표시는 파일 복사 예정 상태가 아니라 실제 복원·행 대사·파일 SHA-256 결과입니다.
+
+```http
+POST /ivd/migration-sandboxes/<sandbox-id>/approve
+Authorization: Bearer synthetic-qms-qa
+Idempotency-Key: data-transition-qa-001
+
+{"reviewer":"server-account","reason":"기한 보존과 실제 복구를 확인하고 과거 근거 미확인 건을 별도 추적","reconciliation_id":"<run-id>","recovery_id":"<recovery-id>","acknowledged_ids":["<historical-unknown-deadline-id>"]}
+```
+
+확정 기한 변경, 기록 유실, 끊어진 참조, 신규 API 검증 실패, 최신 복구 미실행,
+대사 이후 DB/백업 변경, 현재 코드의 기존 QMS 자동 검증 미충족은 전환 승인을 차단합니다.
+확인 필요 건은 QA가 ID와 사유를 명시적으로 기록해야 하며, 승인 후에도 그 근거를 추정
+연결하거나 확인 완료로 바꾸지 않습니다. 코드 승인과 테스트 DB의 데이터 전환 승인은 별도입니다.
+
+`GET /migration-sandboxes/{id}/export?format=json|markdown`은 현재 대사,
+`GET /migration-decisions/{id}/export?format=json|markdown`은 승인 당시 고정 패키지입니다.
+기존 QMS 변경 상세에도 전환 패키지와 차단 사유가 연결됩니다. 검증 코드에는 HEAD 커밋과
+미커밋 소스 해시를 함께 남기며, 스키마/비교/신규 API 검증 코드가 바뀌면 새 대사가 필요합니다.
+
+### 3분 데모
+
+1. **0:00~0:40**: 이전 스키마 0025의 4건을 읽기 전용 점검. 확정 3건/미확정 1건과
+   과거 규칙 미확인 1건, 원본 파일 해시·ID·승인·증빙 참조 확인.
+2. **0:40~1:20**: 첫 테스트 DB를 실제 전환하고 기한/증빙을 고의 변경. 대상 2건의
+   불일치 필드 4개와 QA 전환 승인 제한 확인.
+3. **1:20~2:10**: 새 테스트 DB에서 정상 0026 적용. 기존 4건 보존, 참조 연결 3건,
+   확인 필요 1건을 확인하고 재실행해도 새 근거 행이 4건인지 점검.
+4. **2:10~3:00**: 실제 백업→별도 DB 복원→SQL 재대사. 별도 복사 DB/프로세스에서 신규
+   보고 건 API가 새 규칙으로 11/26 10:00 KST를 산정하는지 확인. 기존 근거 미확인 확정 건은
+   11/24 10:00 KST 그대로 남깁니다. 별도 QA가 확인 필요 ID와 사유를 기록하고 고정 보고서 내보내기.
+
+백업/대사는 합성 로컬 SQLite에 한해 실행했습니다. PostgreSQL 전환·운영 중 동시 쓰기·
+구버전 애플리케이션 배포 롤백·실제 규제 제출은 검증하지 않았습니다. 외부 배포/원격 푸시는 하지 않습니다.
+
+## 로컬 전환 리허설과 업무 복구 (0027)
+
+합성 데이터 · 로컬 전환 리허설 측정값. 관리 DB는 Alembic `0027`이며,
+격리된 업무 DB의 전환 대상은 **0025 → 0026**입니다. 기존 데이터 마이그레이션의
+읽기 전용 SQL 매니페스트, 실제 SQLite backup/restore, 보고 API, 권한·감사·QA 흐름을 재사용합니다.
+운영 DB 경로나 임의 DB URL을 API로 받지 않고 등록된 합성 sandbox 하위 파일만 사용합니다.
+
+| 요구사항 | 구현·근거 테스트 |
+|---|---|
+| REQ-REH-001 버전·단계·시각 기록, 필수 단계 실패 후 진행 차단 | `test_failed_transition_recovery_retry_history_and_new_candidate_approval` |
+| REQ-REH-002 전환 직전 백업을 별도 DB로 복원, 원인 DB 보존 | 위 테스트, 독립 SQL/파일 검사 `verify_transition_rehearsal.py` |
+| REQ-REH-003 복원 SQL과 기존 조회·증빙·신규 등록 API가 모두 통과해야 업무 복구 완료 | `test_restore_pass_but_evidence_api_failure_is_business_recovery_failure` |
+| REQ-REH-004 복구 성공으로 실패 전환을 승인하지 않음 | 두 테스트의 승인 409 검사 |
+| REQ-REH-005 동일 요청 재사용, 새 시도와 새 후보의 이전 이력 보존 | 첫 테스트의 재전송·부모 ID·별도 QA·다른 시장 404 검사 |
+
+```mermaid
+flowchart TD
+ A[기준 버전과 기존 업무 API 확인] --> B[전환 직전 백업]
+ B --> C[별도 후보 DB에 0026 적용]
+ C --> D[SQL 행·참조 대사]
+ D -->|통과| E[후보 신규 업무 API]
+ E -->|통과| F[별도 QA 검토]
+ D -->|실패| G[후속 단계 차단 · 후보 DB 보존]
+ E -->|실패| G
+ G --> H[백업을 별도 DB로 복원]
+ H --> I[복원 SQL + 0025 기준 앱 API]
+ I -->|모두 통과| J[전환 실패 · 복구 완료]
+ I -->|하나라도 실패| K[전환 실패 · 업무 복구 실패]
+ J --> L[새 후보 버전 · 새 실행으로 재검증]
+ K --> L
+```
+
+```mermaid
+erDiagram
+ IVD_SW_CHANGES ||--o{ IVD_REHEARSALS : change_id
+ IVD_MIGRATION_SANDBOXES ||--o{ IVD_REHEARSALS : sandbox_id
+ IVD_REHEARSALS ||--o{ IVD_REHEARSAL_ATTEMPTS : rehearsal_id
+ IVD_REHEARSAL_ATTEMPTS ||--o{ IVD_REHEARSAL_STEPS : attempt_id
+ IVD_REHEARSAL_ATTEMPTS ||--o| IVD_REHEARSAL_REVIEWS : attempt_id_unique
+ IVD_REHEARSALS {
+  string id PK
+  string parent_id FK
+  string product_id FK
+  string market
+  string request_key UK
+  json snapshot "앱·스키마·마이그레이션 버전·코드 SHA"
+ }
+ IVD_REHEARSAL_ATTEMPTS {
+  string id PK
+  string parent_id FK
+  int version "UNIQUE rehearsal_id/version"
+  string request_key UK
+  string transition_status
+  string recovery_status
+  json snapshot "실패 감지·업무 복구 완료 시각과 실측 초"
+ }
+ IVD_REHEARSAL_STEPS {
+  string id PK
+  string name "UNIQUE attempt_id/name"
+  string status
+  string started_at
+  string ended_at
+  json snapshot "SQL·API 결과·실패 사유"
+ }
+ IVD_REHEARSAL_REVIEWS {
+  string id PK
+  string request_key UK
+  json snapshot "검토자·사유·결정·당시 전체 증빙"
+ }
+```
+
+새 시도는 실패 파일을 덮어쓰지 않고 새 폴더에 기준 확인·백업부터 다시 실행합니다.
+`retry_from`에 직전 실패 지점을 표시합니다. 같은 실행·시도·QA 멱등 키의 동일 요청은
+기존 ID를 돌려주고 다른 본문은 409입니다. 전환 상태와 복구 상태는 별도 필드입니다.
+QA 승인은 필수 단계, 후보 DB와 코드 해시, 작성자와 다른 QA 역할 및 시장 권한,
+과거 근거 미확인 기록의 명시적 확인을 다시 검사합니다. 원래 확정 기한은 재계산하지 않습니다.
+
+기준 앱 `backend/baseline_reporting_v0025.py`는 **0025 보고·증빙 호환 컴포넌트**입니다.
+당시 보고 계산 로직과 구 스키마 SQL을 고정했고 현재 `main`을 로드하지 않습니다.
+전체 과거 PMS 배포 바이너리를 복구한 검증은 아닙니다. 후보 v1/v2 명칭은 합성 장애
+프로파일 식별자이며 실제 코드 SHA도 함께 기록합니다. 실제 다른 배포 이미지로 오인하지 마세요.
+증빙 확인은 등록된 메타데이터와 개정본 조회이며 첨부 바이너리 복원 검증은 별도입니다.
+
+### 실행과 CLI
+
+기존 Python 의존성과 `PYTHONPATH` 설정을 사용합니다. 별도 합성 테스트 환경을 만드는 데모는
+로컬 API 프로세스를 잠시 띄우고 실제 CLI로 HTTP 호출한 뒤 해당 프로세스를 종료합니다.
+
+```powershell
+python -m alembic upgrade head
+python -m pytest tests/test_rehearsals.py -q
+python scripts/demo_transition_rehearsal.py
+python scripts/verify_transition_rehearsal.py reports/rehearsals/demo-a88695bd
+# 전체 회귀
+python -m pytest tests -q
+```
+
+이미 등록된 로컬 sandbox에서 수동 실행하는 예입니다. 토큰은 합성 로컬 계정만 사용합니다.
+QA 토큰과 결정을 명시하지 않으면 자동 승인이 되지 않습니다.
+
+```powershell
+$env:REHEARSAL_AUTHOR_TOKEN='synthetic-qms-author'
+$env:REHEARSAL_QA_TOKEN='synthetic-qms-qa'
+python scripts/run_transition_rehearsal.py --sandbox-id SANDBOX_ID --candidate-version candidate-0026-v1-fault-profile --run-key interview-v1 --attempt-key interview-v1-first --fault missing_evidence --qa-choice hold --output-dir reports/rehearsals/interview-v1
+# 동일 인자 재실행: 기존 실행·시도·결정 재사용. 새 attempt-key: 실패 이력 보존 후 새 시도.
+python scripts/run_transition_rehearsal.py --run-id RUN_ID --attempt-key interview-v1-retry --qa-choice hold --output-dir reports/rehearsals/interview-retry
+python scripts/run_transition_rehearsal.py --sandbox-id SANDBOX_ID --candidate-version candidate-0026-v2-clean-profile --parent-run-id FAILED_RUN_ID --run-key interview-v2 --attempt-key interview-v2-first --qa-choice approve --acknowledge-historical-unknowns --output-dir reports/rehearsals/interview-v2
+```
+
+CLI 종료 코드: **0 QA 승인 완료 / 1 전환 실패(복구 성공 포함) / 2 오류 또는 QA 대기**.
+과거 근거 확인 옵션은 데모의 미확인 ID를 검토한 뒤 선택하는 명시적 확인입니다.
+완전 자동 운영 승인 용도로 사용하지 않습니다.
+
+API (`/ivd`, 인증 필요, OpenAPI 실제 스키마 제공):
+
+- `POST /rehearsals`: `{"sandbox_id":"...","candidate_app_version":"candidate-0026-v2-clean-profile","fault":"none","parent_id":null,"reviewer":"server-account","reason":"새 후보 전환 검증"}` + `Idempotency-Key`.
+- `POST /rehearsals/{id}/attempts`, `POST /rehearsal-attempts/{id}/execute`: `{"reviewer":"server-account","reason":"격리 환경 검증"}`. 시도 등록에는 멱등 키 필요.
+- `GET /rehearsals`, `GET /rehearsal-attempts/{id}`: 단계별 SQL, API, 버전과 복구 측정값 조회.
+- `POST /rehearsal-attempts/{id}/decisions`: `{"reviewer":"server-account","choice":"hold","reason":"증빙 연결 대사 실패","acknowledged_ids":[]}` + 멱등 키. 실제 검토자는 인증 계정에서 결정.
+- `GET /rehearsal-attempts/{id}/export?format=markdown` 및 `format=json`: 현재 실행 증빙.
+- `GET /rehearsal-reviews/{id}/export`: QA 당시 고정 증빙. 이후 실행과 구분.
+
+### 3분 데모
+
+1. **0:00~0:45** `?rehearsal=1`에서 실패 v1을 선택합니다. 4건 중 증빙 연결 1건을
+   의도적으로 누락시켜 SQL 불일치가 발생하고 후보 API/QA 단계가 차단된 것을 봅니다.
+2. **0:45~1:30** 전환 직전 0025 백업 → 별도 복원 DB → 기준 앱의 기존 확정 기한,
+   증빙 개정본 조회와 합성 신규 등록을 봅니다. 약 2.72초는 **로컬 측정값**이며,
+   ‘전환 실패 · 복구 완료’ 상태와 QA 보류가 유지됩니다. 복원 증빙 API 503 사례는
+   SQL 복원 성공에도 ‘업무 복구 실패’입니다.
+3. **1:30~2:15** 새 후보 v2의 별도 실행에서 기존 4건 대사 불일치 0건,
+   기존 11/24 10:00 KST 기한 보존, 신규 건의 11/26 10:00 KST를 실제 API 결과로 확인합니다.
+4. **2:15~3:00** 작성자와 다른 합성 QA 계정으로 승인된 이력과 Markdown/JSON을 확인합니다.
+   이전 실패·재시도·새 후보 부모 ID는 유지됩니다. 실제 전문 QA 리뷰는 미실시입니다.
+
+검증 결과와 한계: `docs/TRANSITION_REHEARSAL_REPORT.md`.
